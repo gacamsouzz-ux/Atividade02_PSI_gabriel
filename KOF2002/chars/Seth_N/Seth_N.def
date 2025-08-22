@@ -1,0 +1,36 @@
+[Info]
+name ="Seth"        
+displayname ="Seth 2002" 
+versiondate =01,16,2003    
+mugenversion =04,14,2001   
+author ="Nyankoro"        
+pal.defaults =1     
+
+[Files]
+cmd  =seth_N.cmd
+cns  =seth_N0.cns   
+st  =seth_N0.cns  
+stcommon  =common1.cns 
+sprite  =seth_N.sff   
+anim  =seth_N.air  
+sound  =seth_N.snd   
+pal1=act/seth_N01.act
+pal2=act/seth_N02.act
+pal3=act/seth_N03.act
+pal4=act/seth_N04.act
+pal5=act/seth_N05.act
+pal6=act/seth_N06.act
+pal7=act/seth_N07.act
+pal8=act/seth_N08.act
+pal9=act/seth_N09.act
+pal10=act/seth_N10.act
+pal11=act/seth_N11.act
+pal12=act/seth_N12.act
+st1=seth_N0.cns
+st2=seth_N1.cns
+st3=seth_N2.cns
+st4=seth_N3.cns
+st5=neo&geo.cns
+[Arcade]
+intro.storyboard=
+ending.storyboard=

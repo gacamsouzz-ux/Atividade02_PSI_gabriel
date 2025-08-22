@@ -1,0 +1,41 @@
+;***************************************************************************;
+;******************* Created in Fighter Factory Ultimate *******************;
+;*******************      http://www.virtualltek.com     *******************;
+;***************************************************************************;
+
+[Info]
+name ="Shermie"
+displayname ="Shermie"
+versiondate =04,14,2002
+mugenversion =04,14,2002
+author ="Ahuron"
+pal.defaults =6,3,4,2
+
+[Files]
+sprite =Shermie.sff
+anim =Shermie.air
+sound =Shermie.snd
+cmd =Shermie.cmd
+cns =Shermie.cns
+stcommon =common1.cns
+st =Shermie.cns
+st3 = helper.cns
+pal1=Shermie4.act
+pal2=Shermie5.act
+pal3=Shermie6.act
+pal4=Shermie.act
+pal5=Shermie2.act
+pal6=Shermie3.act
+pal7=Orochi_Shermie4.act
+pal8=Orochi_Shermie5.act
+pal9=Orochi_Shermie6.act
+pal10=Orochi_Shermie.act
+pal11=Orochi_Shermie2.act
+pal12=Orochi_Shermie3.act
+st1=Shermie2.cns
+st2=helper.cns
+
+[Arcade]
+;intro.storyboard = 
+ending.storyboard =ending.def
+intro.storyboard=

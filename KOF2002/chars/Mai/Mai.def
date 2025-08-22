@@ -1,0 +1,41 @@
+;***************************************************************************;
+;******************* Created in Fighter Factory Ultimate *******************;
+;*******************      http://www.virtualltek.com     *******************;
+;***************************************************************************;
+
+[Info]
+name ="Mai Shiranui"
+displayname ="Mai"
+versiondate =06,02,2007
+mugenversion =1.0
+author ="Juke Kisaragi & 119way"
+pal.defaults =2,3,4,6
+
+[Files]
+sprite =mai-new.sff
+anim =mai.air
+sound =mai.snd
+cmd =mai.cmd
+cns =mai.cns
+stcommon =common1.cns
+st =mai.cns
+pal1=act\mai01.act
+pal2=act\mai02.act
+pal3=act\mai09.act
+pal4=act\mai04.act
+pal5=act\mai05.act
+pal6=act\mai07.act
+pal7=act\mai06.act
+pal8=act\mai08.act
+pal9=act\mai03.act
+pal10=act\mai10.act
+pal11=act\mai11.act
+pal12=act\mai12.act
+st1=mai_S.cns
+st2=mai_H.cns
+st3=02ummax2.cns
+
+[Arcade]
+;intro.storyboard = 
+ending.storyboard =ending.def
+intro.storyboard=

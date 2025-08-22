@@ -1,0 +1,29 @@
+[Info]
+name ="Takuma Sakazaki"
+displayname ="Takuma"
+versiondate =4,14,2001
+mugenversion =4,14,2001
+author ="CIRIO"
+pal.defaults =1
+
+; Files for the player
+[Files]
+cmd     =Takuma.cmd
+cns     =Takuma.cns
+st      =Takuma.cns
+stcommon =common1.cns
+sprite  =Takuma.sff
+anim    =Takuma.air
+sound   =Takuma.snd
+pal1=Takuma01.act
+pal2=Takuma02.act
+pal3=Takuma03.act
+pal4=Takuma04.act
+pal5=Takuma05.act
+pal6=Takuma06.act
+pal7=Takuma07.act
+pal8=Takuma08.act
+
+[Arcade]
+intro.storyboard=
+ending.storyboard=

@@ -1,0 +1,54 @@
+;====================================================
+; Definition file for Shingo Yabuki
+;====================================================
+
+; Player information
+[Info]
+name = "Shingo  Yabuki"
+displayname = "Shingo"
+versiondate = 04,14,2001
+mugenversion = 04,14,2001
+author = "Mouser"
+pal.defaults =
+
+; Files for the player
+[Files]
+cmd      = shingo.cmd
+cns      = shingo.cns
+st       = shingo.cns
+st1      = common.cns
+stcommon = common1.cns
+sprite   = shingo.sff
+anim     = shingo.air
+sound    = shingo.snd
+pal1     = shingo_01.act
+pal2     = shingo_02.act
+pal3     = shingo_03.act
+pal4     = shingo_04.act
+pal5     = shingo_05.act
+pal6     = shingo_06.act
+pal7     = shingo_07.act
+pal8     = shingo_08.act
+pal9     = shingo_09.act
+pal10    = shingo_10.act
+pal11    = shingo_11.act
+pal12    = shingo_12.act
+
+; Arcade mode
+[Arcade]
+intro.storyboard =
+ending.storyboard =
+[Extra Info]
+Manufactory=SNK
+Game=King of Fighters
+Style=
+AI=
+Race=Human
+Size=
+Strenght=
+Buttons=
+Combos=
+Boss=0
+SuperJump=0
+Levitate=0
+Secret=0

@@ -1,0 +1,38 @@
+;***************************************************************************;
+;******************* Created in Fighter Factory Ultimate *******************;
+;*******************      http://www.virtualltek.com     *******************;
+;***************************************************************************;
+
+[Info]
+name ="Ralf Jones"
+displayname ="Ralf"
+versiondate =07,17,2011
+mugenversion =04,14,2002
+author ="Men'sClub"
+pal.defaults =1
+
+[Files]
+sprite =ralf.sff
+anim =ralf.air
+sound =ralf.snd
+cmd =state\ralf.cmd
+cns =ralf.cns
+stcommon =common1.cns
+st =state\ralf.st
+pal1=pal\01.act
+pal2=pal\02.act
+pal3=pal\03.act
+pal4=pal\04.act
+pal5=pal\05.act
+pal6=pal\06.act
+st1=state\N.st
+st2=state\S.st
+st3=state\H.st
+st4=state\helper.st
+st5=state\-2.st
+st6=state\kofcommon.cns
+
+[Arcade]
+;intro.storyboard = 
+ending.storyboard =ending.def
+intro.storyboard=

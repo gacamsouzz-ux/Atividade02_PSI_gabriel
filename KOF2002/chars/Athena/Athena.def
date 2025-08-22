@@ -1,0 +1,42 @@
+;***************************************************************************;
+;******************* Created in Fighter Factory Ultimate *******************;
+;*******************      http://www.virtualltek.com     *******************;
+;***************************************************************************;
+
+[Info]
+name ="Athena Asamiya"
+displayname ="Athena"
+versiondate =2011-7-11
+mugenversion =1.0
+author ="KoopaKoot"
+pal.defaults =4,5,6,1,2,3
+
+[Files]
+sprite =Athena.sff
+anim =Athena.air
+sound =Athena.snd
+cmd =Athena.cmd
+cns =Athena.cns
+stcommon =common1.cns
+st =Athena.cns
+pal1=Pal01.act
+pal2=Pal02.act
+pal3=Pal03.act
+pal4=Pal04.act
+pal5=Pal05.act
+pal6=Pal06.act
+pal7=Pal07.act
+pal8=Pal08.act
+pal9=Pal09.act
+pal10=Pal010.act
+pal11=Pal011.act
+pal12=Pal012.act
+st1=Athena-N.cns
+st2=Athena-S.cns
+st3=Athena-H.cns
+st4=Athena-2-3.cns
+
+[Arcade]
+;intro.storyboard = 
+ending.storyboard =ending.def
+intro.storyboard=

@@ -1,0 +1,40 @@
+;***************************************************************************;
+;******************* Created in Fighter Factory Ultimate *******************;
+;*******************      http://www.virtualltek.com     *******************;
+;***************************************************************************;
+
+[Info]
+name ="Yashiro Nanakase"
+displayname ="Yashiro"
+versiondate =04,14,2002
+mugenversion =04,14,2002
+author ="Ahuron"
+pal.defaults =6,3,4,2
+
+[Files]
+sprite =Yashiro_Nanakase.sff
+anim =Yashiro_Nanakase.air
+sound =Yashiro_Nanakase.snd
+cmd =Yashiro_Nanakase.cmd
+cns =Yashiro_Nanakase.cns
+stcommon =common1.cns
+st =Yashiro_Nanakase.cns
+pal1=Yashiro_Nanakase4.act
+pal2=Yashiro_Nanakase5.act
+pal3=Yashiro_Nanakase6.act
+pal4=Yashiro_Nanakase.act
+pal5=Yashiro_Nanakase2.act
+pal6=Yashiro_Nanakase3.act
+pal7=Orochi_Yashiro4.act
+pal8=Orochi_Yashiro5.act
+pal9=Orochi_Yashiro6.act
+pal10=Orochi_Yashiro.act
+pal11=Orochi_Yashiro2.act
+pal12=Orochi_Yashiro3.act
+st1=Yashiro_Nanakase2.cns
+st2=helper.cns
+st3=helper.cns
+
+[Arcade]
+intro.storyboard = 
+ending.storyboard =ending.def

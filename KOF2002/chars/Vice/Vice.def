@@ -1,0 +1,38 @@
+;***************************************************************************;
+;******************* Created in Fighter Factory Ultimate *******************;
+;*******************      http://www.virtualltek.com     *******************;
+;***************************************************************************;
+
+[Info]
+name ="Vice"
+displayname ="Vice"
+versiondate =04,14,2002
+mugenversion =04,14,2002
+author ="Aomura"
+pal.defaults =1,2,3,4,5,6
+
+[Files]
+sprite =Vice.sff
+anim =Vice.air
+sound =Vice.snd
+cmd =Vice.cmd
+cns =Vice.cns
+stcommon =common1.cns
+st =Vice.cns
+pal1=v01.act
+pal2=v02.act
+pal3=v98um_2.act
+pal4=v98um_4.act
+pal5=v98um_5.act
+pal6=v98um_6.act
+pal7=v98um_1.act
+pal8=v98um_3.act
+pal9=v98um_7.act
+pal10=v98um_8.act
+st1=Helper.cns
+st2=Helper.cns
+
+[Arcade]
+;intro.storyboard = 
+ending.storyboard =ending.def
+intro.storyboard=

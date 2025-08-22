@@ -1,0 +1,25 @@
+[Info]
+Name ="Orochi"       
+DisplayName ="Orochi" 
+MugenVersion 
+Author ="TightRiam"        
+Pal.Defaults =1      
+versiondate=2013-10-25
+mugenversion=
+
+[Files]
+Cmd =Orochi97.cmd   
+Cns =Orochi97.cns  
+St =Orochi97.cns   
+St0 = Orochi97_Helper.cns
+StCommon =Orochi97_common.cns
+Sprite =Orochi97.sff   
+Anim =Orochi97.air  
+Sound =Orochi97.snd
+pal1=Orochi97_01.act
+pal2=Orochi97_02.act
+st1=Orochi97_-2.cns
+st2=Orochi97_AI.txt
+[Arcade]
+intro.storyboard=
+ending.storyboard=

@@ -1,0 +1,1308 @@
+[Data]
+life = 1000
+attack = 100
+defence = 100
+power = 5000
+fall.defence_up = 50
+liedown.time = 9
+airjuggle = 7
+sparkno = 2
+guard.sparkno = 40
+KO.echo = 0
+volume = 255
+IntPersistIndex = 50
+FloatPersistIndex = 5
+
+[Size]
+xscale = 1
+yscale = 1
+ground.back = 21
+ground.front = 19
+air.back = 16
+air.front = 18
+height = 60
+attack.dist = 160
+proj.attack.dist = 90
+proj.doscale = 0
+head.pos = -2, -94
+mid.pos = -6, -66
+shadowoffset = 0
+draw.offset = 0,0
+
+[Velocity]
+walk.fwd  = 3.3009185791015625
+walk.back = -3.3009185791015625
+run.fwd  = 6.3125, 0
+run.back = -5.95703125,-4
+jump.neu = 0,-8.76953125 ;8.2578125
+jump.back = -3.3009185791015625
+jump.fwd = 3.3009185791015625
+runjump.back = -4.951171875,-8.76953125
+runjump.fwd = 4.951171875,-8.76953125
+airjump.neu = 0
+airjump.back = 0
+airjump.fwd = 0
+
+[Movement]
+airjump.num = 0      ;Number of air jumps allowed (opt)
+airjump.height = 35  ;Minimum distance from ground before you can air jump (opt)
+yaccel = 0.51171875         ;Vertical acceleration
+stand.friction = .828125  ;Friction coefficient when standing
+crouch.friction = .828125 ;Friction coefficient when crouching
+
+;---------------------------------------------------------------------------
+; COMMONSTATES
+;---------------------------------------------------------------------------
+; Stand
+[Statedef 0]
+type = S
+physics = S
+sprpriority = 0
+velset = 0,0
+
+[State 1000: Helper]
+type = Helper
+triggerall = numhelper(1) = 0
+trigger1 = anim = 0
+helpertype = Normal
+id = 1
+pos = 0, 0
+postype = p1
+facing = 1
+stateno = 3
+keyctrl = 0
+ownpal = 1
+supermovetime = 0
+pausemovetime = 0
+
+[State 0, 1]
+type = ChangeAnim
+trigger1 = Anim != 0 && Anim != 5
+trigger2 = Anim = 5 && AnimTime = 0 ;Turn anim over
+value = 0
+
+[State 0, 4] ;Are you dead?
+type = ChangeState
+trigger1 = !alive
+value = 5050
+
+;ICE :3
+[Statedef 3]
+type = S
+movetype = I
+physics = N
+ctrl = 0
+velset = 0, 0
+ownpal = 1
+anim = 3
+sprpriority = 4
+
+[State 10005]
+type = BindToParent
+trigger1 = 1
+
+[State 7001, Assert]
+type = AssertSpecial
+trigger1 = 1
+flag = noshadow
+ignorehitpause = 1
+
+[State 10002, DestroySelf]
+type = DestroySelf
+trigger1 = root,anim != 0
+;---------------------------------------------------------------------------
+; Variable usage:
+; Var(2) Jump Stuff
+
+;---------------------------------------------------------------------------
+;Basic Stuff
+;---------------------------------------------------------------------------
+[Statedef 170]
+type = S
+ctrl = 0
+anim = 170
+velset = 0,0
+
+[State 1020, Diana]
+type=explod
+trigger1 = animelem = 2
+anim=1170
+sprpriority = -3
+postype=p1
+pos= 0, 0
+ownpal = 1
+removetime = -1
+ignorehitpause = 0
+vel = 0,0
+
+;---------------------------------------------------------
+[Statedef 180]
+type = S
+
+[State 1000, ]
+type = Varset
+trigger1 = 1
+var(20) = 0
+
+[State 180,]
+type = ChangeState
+trigger1 = Time = 0
+trigger1 = random = [500,999]
+value = 182
+
+[State 180,]
+type = ChangeState
+trigger1 = Time = 1
+value = 181
+
+
+;---------------------------------------------------------------------------
+; Win pose 1
+[Statedef 181]
+type = S
+velset = 0,0
+anim = 181
+spriority = -1
+ctrl=0
+
+[State 200, snd]
+type=playsnd
+trigger1= time = 9
+value=12,0
+
+[State 200, snd]
+type=playsnd
+trigger1= animelem=3
+value=10,0
+channel=0
+
+[State 200, snd]
+type=playsnd
+trigger1= animelem=5
+value=10,1
+
+[State 200, snd]
+type=playsnd
+trigger1= animelem=11
+value=10,2
+
+
+[State 1020, Diana]
+type=explod
+trigger1 = !time
+anim=1181
+sprpriority = -3
+postype=p1
+pos= 0, 0
+ownpal = 1
+removetime = -1
+ignorehitpause = 0
+vel = 0,0
+
+[state a];èüóòâÊñ 
+type = helper
+trigger1 = matchover = 1
+trigger1 = time = 240
+id = 8500
+name = "g"
+sprpriority = 1
+pos = 0,0
+postype = p1
+stateno = 8500
+helpertype = normal
+pausemovetime = 999999
+keyctrl = 1
+ownpal = 1
+
+[State 181, ì¡éÍå¯â ]
+type = AssertSpecial
+trigger1 = 1
+flag = nobardisplay
+
+[State 182, 2] ;
+type = AssertSpecial
+trigger1 = time <270
+flag = roundnotover
+
+[Statedef 182]
+type = S
+velset = 0,0
+anim = 182
+spriority = -1
+ctrl=0
+
+[State 200, snd]
+type=playsnd
+trigger1= animelem=7
+value=10,3
+channel=0
+
+[State 200, snd]
+type=playsnd
+trigger1= animelem=12
+value=10,4
+channel=0
+
+[state a];èüóòâÊñ 
+type = helper
+trigger1 = matchover = 1
+trigger1 = time = 170
+id = 8500
+name = "g"
+sprpriority = 1
+pos = 0,0
+postype = p1
+stateno = 8500
+helpertype = normal
+pausemovetime = 999999
+keyctrl = 1
+ownpal = 1
+
+[State 182, 2] ;
+type = AssertSpecial
+trigger1 = time <200
+flag = roundnotover
+
+[State 181, ì¡éÍå¯â ]
+type = AssertSpecial
+trigger1 = 1
+flag = nobardisplay
+
+
+[State 181, 1]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+time = 1
+
+;Intro
+[Statedef 191]
+type = S
+ctrl = 0
+anim = 190
+velset = 0,0
+
+[State 200, snd]
+type=playsnd
+triggerall = anim = 190
+trigger1= time = 23
+value=12,1
+
+[State 200, snd]
+type=playsnd
+triggerall = anim = 190
+trigger1= time = 103
+value=10,5
+
+[State 200, snd]
+type=playsnd
+triggerall = anim = 190
+trigger1= time = 183
+value=10,6
+
+[State 200, snd]
+type=playsnd
+triggerall = anim = 190
+trigger1= time = 84
+trigger2= time = 215
+value=12,0
+
+[State 1020, Diana]
+type=explod
+triggerall = anim = 190
+trigger1 = animelem = 1
+anim=1190
+id = 190
+sprpriority = -3
+postype=p1
+pos= 0, 0
+ownpal = 1
+removeongethit=0
+ignorehitpause = 0
+vel = 0,0
+
+[State 1020, Ice]
+type=explod
+triggerall = anim = 190
+trigger1 = animelem = 1
+anim=2190
+id = 190
+sprpriority = -3
+postype=p1
+pos= 0, 0
+ownpal = 1
+removeongethit=0
+ignorehitpause = 0
+vel = 0,0
+
+[State 181, ì¡éÍå¯â ]
+type = AssertSpecial
+trigger1 = 1
+flag = nobardisplay
+
+[State 192]
+type=changestate
+trigger1 = p2name = "K'"
+trigger2 = p2name = "Nameless"
+value = 192
+
+[State 192, 2] ;
+type = AssertSpecial
+trigger1 = 1
+flag = Intro
+
+[State 192, 3] ;
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+
+;Intro vs Nests Characters
+[Statedef 192]
+type = S
+ctrl = 0
+anim = 192
+velset = 0,0
+
+[State 181, ì¡éÍå¯â ]
+type = AssertSpecial
+trigger1 = 1
+flag = nobardisplay
+
+[State 200, snd]
+type=null;playsnd
+triggerall = p2name = "K'" && Enemy, AuthorName = "K.O.D"
+trigger1= animelem = 1
+trigger1 = enemy,selfanimexist(185)
+value=10,7
+
+[State 200, snd]
+type=playsnd
+trigger1= animelem = 20
+value=10,8
+
+[State 200, snd]
+type=playsnd
+trigger1= time = 156
+trigger2= time = 228
+value=12,0
+
+[State 1000, remove fx]
+type = RemoveExplod
+trigger1 = !time
+ID = 190
+
+[State 191, Diana]
+type = null;Explod
+triggerall = p2name = "K'" && Enemy, AuthorName = "K.O.D"
+trigger1 = enemy,selfanimexist(185)
+trigger1 = animelem =1
+anim = 1191
+pos = -3, -2
+postype = p2
+ontop = 1
+ownpal = 1
+removeongethit=1
+ignorehitpause = 0
+bindtime = -1
+
+[State 191, Diana]
+type = Explod
+trigger1 = animelem =1
+anim = 1192
+pos = 0, 0
+postype = p1
+sprpriority = 7
+ownpal = 1
+removeongethit=1
+ignorehitpause = 0
+bindtime = -1
+
+[State 191, Diana]
+type = Explod
+trigger1 = animelem =1
+anim = 1193
+pos = 0, 0
+postype = p1
+ontop = 1
+ownpal = 1
+removeongethit=1
+ignorehitpause = 0
+bindtime = -1
+
+[State 192, 2] ;
+type = AssertSpecial
+trigger1 = 1
+flag = Intro
+
+[State 192, 3] ;
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+
+; Taunt
+[Statedef 195]
+type = S
+ctrl = 0
+anim = 195
+velset = 0,0
+movetype = I
+physics = S
+sprpriority = 2
+
+[State 200, snd]
+type=playsnd
+trigger1= animelem=1
+value=10,9
+channel=19
+
+[State 195, 1]
+type = CtrlSet
+triggerall = Roundstate = 2
+trigger1 = Time = 40
+value = 1
+
+[State 195, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+; Stand to Crouch
+[Statedef 10]
+type    = C
+physics = C
+anim = 10
+
+[State 10, 1]
+type = VelMul
+trigger1 = Time = 0
+x = 0
+
+[State 10, 2]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 11
+
+;---------------------------------------------------------------------------
+; Crouching
+[Statedef 11]
+type    = C
+physics = C
+anim = 11
+sprpriority = 0
+
+[State 11, 0]
+type = VelSet
+trigger1 = Time = 0
+x = 0
+
+[State 11, 1] ;Change from turning animation
+type = ChangeAnim
+trigger1 = Anim = 6 && AnimTime = 0
+value = 11
+
+;---------------------------------------------------------------------------
+;---------------------------------------------------------------------------
+; RUN_FWD
+[Statedef 100]
+type    = S
+physics = S
+anim = 100
+sprpriority = 1
+ctrl = 1
+
+[State 100, 1]
+type = VelSet
+trigger1 = AnimElemtime(2) >= 0
+x = const(velocity.run.fwd.x)
+
+[State 191,]
+type = PlaySnd
+triggerall = time = 1
+trigger1 = Alive
+loop = 1
+value = s5,0
+channel = 6
+
+[State 100,]
+type = StopSnd
+trigger1 = command != "holdfwd"
+trigger2 = Anim != 100
+channel = 6
+
+[State 100, 2] ;Prevent run from canceling into walk
+type = AssertSpecial
+trigger1 = 1
+flag = NoWalk
+
+[State 100, 3] ;Prevent from turning
+type = AssertSpecial
+trigger1 = 1
+flag = NoAutoTurn
+
+[State 100, 4]
+type = ChangeState
+triggerall = var(51) = 0
+trigger1 = command != "holdfwd"
+value = 0
+
+;---------------------------------------------------------------------------
+; RUN_BACK
+[Statedef 105]
+type    = A
+physics = A
+ctrl = 0
+anim = 105
+sprpriority = 1
+
+[State 191,]
+type = PlaySnd
+triggerall = AnimElem = 2
+trigger1 = Alive
+value = s5,1
+
+[State 105, 1]
+type = VelSet
+trigger1 = AnimElem = 2
+x = const(velocity.run.back.x)
+y = const(velocity.run.back.y)
+
+[State 105, 3]
+type = ChangeState
+trigger1 = AnimElemtime(2) >= 0
+trigger1 = Vel Y > 0
+trigger1 = Pos Y >= 0
+value = 106
+
+
+;\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+;---------------------------------------------------------------------------
+;---------------------------------------------------------------------------
+;èüóòâÊñ 
+;---------------------------------------------------------------------------
+;---------------------------------------------------------------------------
+;---------------------------------------------------------------------------
+;[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][]
+;----------------------------------------------------------------------------
+;(HELPER)èüóòâÊñ 
+[Statedef 8500]
+type = A
+ctrl = 0
+anim = 9999
+velset = 0,0
+movetype = I
+physics = N
+sprpriority = 7
+
+[state a]
+type = AssertSpecial
+trigger1 = 1
+flag = noshadow
+flag2 = invisible
+
+;---------------------[ïœêî]
+[state a]
+type = varset
+trigger1 = 1
+v = 5
+value = root,var(9)
+
+;---------------------[à⁄ìÆä÷åW]
+[state a]
+type = bindtoroot
+trigger1 = 1
+pos = 0,0
+
+;---------------------[ÉTÉEÉìÉh]
+[State a];
+type = PlaySnd
+trigger1 = time = 84
+value = f8500, 0
+
+[State a];
+type = PlaySnd
+trigger1 = time = 325
+value = f8500, 1
+
+;---------------------[ââèo]
+[State 181, 4]
+type = AssertSpecial
+trigger1 = time = [0,600]
+flag = roundnotover
+
+[state a]
+type = AssertSpecial
+trigger1 = time >= 32
+flag = nomusic
+
+[state a]
+type = null;SuperPause
+trigger1 = time  = 32;>= 32
+time = 230
+movetime = 230
+darken = 0
+
+;---------------------[ÉGÉtÉFÉNÉg]
+[state a]
+type = varadd
+trigger1 = time <= 32
+trigger2 = time >= 172
+trigger2 = time < 204
+v = 1
+value = 8
+
+[state a]
+type = varset
+trigger1 = time = 32
+v = 1
+value = 256
+
+[state a]
+type = varset
+trigger1 = time = 172
+v = 1
+value = -256
+
+[state a]
+type = varadd
+trigger1 = time >= 108
+trigger1 = time < 172
+v = 1
+value = -8
+
+[State a];à√ì]
+type = AllPalfx
+trigger1 = time <= 32
+trigger2 = time >= 140
+trigger2 = time < 204
+time = 1
+add = var(1),var(1),var(1)
+invertall = 0
+color = 256
+
+;---------------------[ÉGÉtÉFÉNÉg]
+[State a];
+type = Explod
+trigger1 = time = 32
+anim = f8500
+id = 8500
+sprpriority = 3
+postype = left
+pos = 0,0
+bindtime = -1
+under = 0
+ownpal = 1
+pausemovetime = 99999
+supermovetime = 99999
+ontop = 1
+scale = 9999,9999
+
+[State a];player won the match
+type = Explod
+trigger1 = time = 64
+anim = f8501
+id = 8500
+sprpriority = 3
+postype = left
+pos = 56,118
+bindtime = -1
+under = 0
+ownpal = 1
+pausemovetime = 99999
+supermovetime = 99999
+ontop = 1
+
+[state a]
+type = removeexplod
+trigger1 = time = 172
+id = 8500
+
+
+[State a];çïîwåi
+type = Explod
+trigger1 = time = 172
+anim = f8504
+;id = 8504
+sprpriority = 3
+postype = left
+pos = 0,0
+bindtime = -1
+under = 0
+ownpal = 1
+pausemovetime = 99999
+supermovetime = 99999
+scale = 999999,999999
+ontop = 1
+
+[State a];îwåi
+type = Explod
+trigger1 = time = 172
+anim = f8508
+sprpriority = 3
+postype = left
+pos = 0,0
+bindtime = -1
+under = 0
+ownpal = 1
+pausemovetime = 99999
+supermovetime = 99999
+ontop = 1
+
+[State a];çïîwåi
+type = Explod
+trigger1 = time = 172
+anim = f8504
+id = 8504
+sprpriority = 3
+postype = left
+pos = 0,0
+bindtime = -1
+under = 0
+ownpal = 1
+pausemovetime = 99999
+supermovetime = 99999
+scale = 999999,999999
+ontop = 1
+
+[state a]
+type = removeexplod
+trigger1 = time = 238
+id = 8504
+
+[State a];è„ògÇP
+type = Explod
+trigger1 = time = 172
+anim = f8502
+sprpriority = 3
+postype = left
+pos = 0,0
+bindtime = -1
+under = 0
+ownpal = 1
+pausemovetime = 99999
+supermovetime = 99999
+ontop = 1
+
+[State a];è„ògÇQ
+type = Explod
+trigger1 = time = 172
+anim = f8503
+sprpriority = 3
+postype = left
+pos = 0,0
+bindtime = -1
+under = 0
+ownpal = 1
+pausemovetime = 99999
+supermovetime = 99999
+ontop = 1
+
+[State a];çïîwåi2
+type = Explod
+trigger1 = time = 238
+anim = f8504
+sprpriority = 3
+postype = left
+pos = 0,42
+vel = 0,12
+bindtime = 1
+under = 0
+ownpal = 1
+removetime = 30
+pausemovetime = 99999
+supermovetime = 99999
+scale = 999999,999999
+ontop = 1
+trans = addalpha
+alpha = 255,192
+
+[State a];çïîwåi2
+type = Explod
+trigger1 = time = 238
+anim = f8504
+sprpriority = 3
+postype = left
+pos = 0,46
+vel = 0,12
+bindtime = 1
+under = 0
+ownpal = 1
+removetime = 30
+pausemovetime = 99999
+supermovetime = 99999
+scale = 999999,999999
+ontop = 1
+trans = addalpha
+alpha = 255,192
+
+[State a];çïîwåi2
+type = Explod
+trigger1 = time = 238
+anim = f8504
+sprpriority = 3
+postype = left
+pos = 0,50
+vel = 0,12
+bindtime = 1
+under = 0
+ownpal = 1
+removetime = 30
+pausemovetime = 99999
+supermovetime = 99999
+scale = 999999,999999
+ontop = 1
+trans = addalpha
+alpha = 255,192
+
+[State a];çïîwåi2
+type = Explod
+trigger1 = time = 238
+anim = f8504
+sprpriority = 3
+postype = left
+pos = 0,54
+vel = 0,12
+bindtime = 1
+under = 0
+ownpal = 1
+removetime = 30
+pausemovetime = 99999
+supermovetime = 99999
+scale = 999999,999999
+ontop = 1
+trans = addalpha
+alpha = 255,0
+
+
+[State a];â∫ògÇP
+type = Explod
+trigger1 = time = 250
+anim = f8507
+id = 8507
+sprpriority = 3
+postype = left
+pos = 0,208
+bindtime = -1
+under = 0
+ownpal = 1
+pausemovetime = 99999
+supermovetime = 99999
+ontop = 1
+
+[state a]
+type = varadd
+trigger1 = time >= 252
+trigger1 = time < 259
+v = 2
+value = 14
+
+[state a]
+type = ModifyExplod
+trigger1 = 1
+ID = 8507
+scale = 999999,var(2)*0.01
+
+[State a];â∫ògÇQ
+type = Explod
+trigger1 = time = 250
+anim = f8505
+sprpriority = 3
+postype = left
+pos = 0,0
+bindtime = -1
+under = 0
+ownpal = 1
+pausemovetime = 99999999
+supermovetime = 99999999
+ontop = 1
+
+[State a];â∫ògÇR
+type = Explod
+trigger1 = time = 250
+anim = f8506
+sprpriority = 3
+postype = left
+pos = 0,0
+bindtime = -1
+under = 0
+ownpal = 1
+pausemovetime = 99999999
+supermovetime = 99999999
+ontop = 1
+
+[State a];WINNER
+type = Explod
+trigger1 = time = 270
+anim = f8509
+sprpriority = 3
+postype = left
+pos = 0,0
+bindtime = -1
+under = 0
+ownpal = 1
+pausemovetime = 99999999
+supermovetime = 99999999
+ontop = 1
+
+[State a];ÉåÉIÉi
+type = Explod
+trigger1 = time = 270
+anim = 8500+root,var(5)
+sprpriority = 3
+postype = left
+pos = 0,0
+bindtime = -1
+under = 0
+ownpal = 1
+pausemovetime = 99999999
+supermovetime = 99999999
+ontop = 1
+
+[State a]
+type = Explod
+trigger1 = time = 250
+anim = 8510
+sprpriority = 3
+postype = left
+pos = 0,0
+bindtime = -1
+under = -1
+ownpal = 1
+pausemovetime = 99999999
+supermovetime = 99999999
+ontop = 1
+
+
+[State a];LEONA
+type = Explod
+trigger1 = time = 250
+anim = 8520
+sprpriority = 3
+postype = left
+pos = 0,0
+bindtime = -1
+under = -1
+ownpal = 1
+pausemovetime = 99999999
+supermovetime = 99999999
+ontop = 1
+
+;---------------------[ÉGÉtÉFÉNÉg]
+[state a]
+type = varset
+trigger1 = time = 269
+v = 1
+value = 256
+
+[state a]
+type = varadd
+trigger1 = time >= 271
+trigger1 = time < 335
+v = 1
+value = -4
+
+[State a];à√ì]
+type = AllPalfx
+trigger1 = time >= 269
+trigger1 = time < 335
+time = 1
+add = var(1),var(1),var(1)
+invertall = 0
+color = 256
+
+;---------------------------------------------------------------------------
+; RUN_BACK2 (land)
+[Statedef 106]
+type    = S
+physics = S
+ctrl = 0
+anim = 106
+
+[State 191,]
+type = PlaySnd
+triggerall = AnimElem = 1
+trigger1 = Alive
+value = s4,0
+
+[State 106, 1]
+type = VelSet
+trigger1 = Time = 0
+x = 0
+y = 0
+
+[State 106, 2]
+type = PosSet
+trigger1 = Time = 0
+y = 0
+
+[State 106, 3]
+type = MakeDust
+trigger1 = Time = 0
+pos = -5,-2
+spacing = 1
+
+[State 106, 4]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+; Jump Start
+[Statedef 40]
+type    = S
+physics = S
+anim = 40
+ctrl = 0
+sprpriority = 1
+
+[State 40, 1]
+type = VarSet
+trigger1 = time = 0
+var(4) = 0
+
+[State 40, 1];è¨ÉWÉÉÉìÉv
+type = VarSet
+trigger1 = command != "holdup"
+var(4) = 1
+
+[State 40, 1]
+type = VarSet
+trigger1 = Time = 0
+sysvar(1) = 0
+
+[State 40, 2]
+type = VarSet
+trigger1 = command = "holdfwd"
+sysvar(1) = 1
+
+[State 40, 3]
+type = VarSet
+trigger1 = command = "holdback"
+sysvar(1) = -1
+
+[State 40, 4]
+type = VelSet
+trigger1 = AnimTime = 0
+trigger1 = Var(4) = 0
+x = ifelse(sysvar(1)=0, const(velocity.jump.neu.x), ifelse(sysvar(1)=1, const(velocity.jump.fwd.x), const(velocity.jump.back.x)))
+y = const(velocity.jump.y)
+
+[State 40, 4];è¨ÉWÉÉÉìÉv
+type = VelSet
+trigger1 = AnimTime = 0
+trigger1 = Var(4) = 1
+x = ifelse(sysvar(1)=0, const(velocity.jump.neu.x), ifelse(sysvar(1)=1, const(velocity.jump.fwd.x), const(velocity.jump.back.x)))
+y = -6
+
+[State 40, 5]
+type = null;VelSet
+trigger1 = AnimTime = 0
+trigger1 = prevstateno = 100 ;RUN_FWD
+trigger1 = sysvar(1) = 1
+x = const(velocity.runjump.fwd.x)
+
+[State 40, 6]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 50
+ctrl = 1
+
+;---------------------------------------------------------------------------
+; Jump Up
+[Statedef 50]
+type    = A
+physics = A
+
+[State 50, 1]
+type = VarSet
+trigger1 = Time = 0
+sysvar(1) = 0
+
+[State 191,]
+type = PlaySnd
+triggerall = time = 0
+;triggerall = Var(4) = 0
+triggerall = Var(3) != 0
+trigger1 = Alive
+value = s3,2
+channel = 4
+
+[State 191,]
+type = PlaySnd
+triggerall = time = 0
+triggerall = Var(4) = 0
+triggerall = Var(3) = 0
+trigger1 = Alive
+value = s3,1
+channel = 4
+
+[State 191,]
+type = PlaySnd
+triggerall = time = 0
+triggerall = Var(4) = 1
+triggerall = Var(3) = 0
+trigger1 = Alive
+value = s3,0
+channel = 4
+
+[State 50, 2]
+type = ChangeAnim
+trigger1 = Time = 0
+;trigger1 = Var(4) = 0
+value = ifelse((vel x)=0, 41, ifelse((vel x)>0, 42, 43))
+
+[State 50, 2];è¨ÉWÉÉÉìÉv
+type = null;ChangeAnim
+trigger1 = Time = 0
+trigger1 = Var(4) = 1
+value = 49
+
+[State 50, 3]
+type = ChangeAnim
+trigger1 = Vel y > -2
+trigger1 = SelfAnimExist(anim + 3)
+persistent = 0
+value = Anim + 3
+
+;---------------------------------------------------------------------------
+; Jump Land
+[Statedef 52]
+type    = S
+physics = S
+ctrl = 0
+anim = 47
+veladd = 0,0
+
+[State 191,]
+type = PlaySnd
+trigger1 = time = 0
+value = s4,0
+
+[State 52, 1]
+type = VelSet
+trigger1 = Time = 0
+x = 0
+y = 0
+
+[State 52, 2]
+type = PosSet
+trigger1 = Time = 0
+y = 0
+
+[State 52, 3]
+type = CtrlSet
+trigger1 = Time = 3
+value = 1
+
+[State 52, 4]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+; Initialize (at the start of the round)
+[Statedef 5900]
+type = S
+anim =9999
+
+[State 192, 2] ;
+type = AssertSpecial
+trigger1 = 1
+flag = Intro
+flag2 = nomusic
+flag3 = nobardisplay
+
+[State 192, 2] ;
+type = AssertSpecial
+trigger1 = 1
+flag = nobg
+flag2 = nofg
+
+[State 0, PalFX]
+type = PalFX
+trigger1 = 1
+time = 1
+add = 0,0,0
+mul = 0,0,0
+invertall = 0
+color = 256
+
+
+[State a];MAXî≠ìÆÉQÅ[ÉW
+type = VarSet
+trigger1 = 1
+v = 20
+value = 0
+
+[State a];MAXî≠ìÆÉQÅ[ÉW
+type = VarSet
+trigger1 = 1
+v = 5
+value = 0
+
+[State 5900, 1] ;Clear all int variables
+type = VarRangeSet
+trigger1 = roundsexisted = 0
+value = 0
+
+[State 5900, 2] ;Clear all float variables
+type = VarRangeSet
+trigger1 = roundsexisted = 0
+fvalue = 0
+
+[State 1100, ÉGÉtÉFÉNÉgï\é¶]
+type = Explod
+trigger1 = roundno = 1
+trigger1 = time = 0
+persistent = 0
+anim = f27
+scale = 1.5,1.5
+postype = left
+pos = 160,0
+sprpriority = 997
+ignorehitpause = 1
+
+
+[State 1100, ÉGÉtÉFÉNÉgï\é¶]
+type = Explod
+trigger1 = roundno = 1
+trigger1 = time = 0
+persistent = 0
+anim = f26
+postype = left
+pos = 160,0
+sprpriority = 998
+ignorehitpause = 1
+
+
+[State 1100, ÉGÉtÉFÉNÉgï\é¶]
+type = Explod
+trigger1 = roundno = 1
+trigger1 = time = 0
+persistent = 0
+anim = f25
+postype = left
+pos = 160,0
+sprpriority = 999
+ignorehitpause = 1
+
+
+[State 5900, 4] ;Intro for round 1
+type = ChangeState
+triggerall = roundno = 1
+trigger1 = p2Name = "Krizalid boss" || p4Name = "Krizalid boss"
+trigger1 = time = 320
+trigger2 = p2Name != "Krizalid boss" || p4Name != "Krizalid boss"
+trigger2 = time = 1
+value = 190
+
+[State 5900, 5] ;All other rounds
+type = ChangeState
+trigger1 = roundno > 1
+trigger2 = time = 1
+value = 0
+
+

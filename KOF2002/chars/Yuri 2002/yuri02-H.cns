@@ -1,0 +1,3763 @@
+;=====================================================================
+; Definition of the Super Arts
+;=====================================================================
+
+;---------------------------------------------------------------------
+; 飛燕鳳凰脚（ノーマル版）
+;------------------------ 開始動作・弱
+[Statedef 3000]
+type = S
+movetype = A
+physics = S
+ctrl = 0
+anim = 3000
+velset = 0, 0
+poweradd = IfElse((Var(25)=3 || Var(25)=2),0,-1000)
+juggle = IfElse((PrevStateNo=[1000,2999]),0,8)
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = AnimElem = 1,=1
+value = 0,19
+channel = 0
+
+[State -2,PowerAdd]
+type = PowerAdd
+trigger1 = Time = 0 && Var(38) != 2
+value = -IfElse((PrevStateNo=[1000,2999]),1000,0)
+
+[State 3000,VarSet]
+type = VarSet
+trigger1 = Time = 0 && Var(25)=3 && Var(38) != 2
+Fv = 3
+value = .1
+
+[State 3000,VarSet]
+type = Varadd
+trigger1 = Time = 0 && Var(25)=3 && Var(38) = 2
+Fv = 3
+value = -8
+
+[State 3000, Palfx]
+type = Palfx
+trigger1 = Time = 0 && (PrevStateNo=[1000,2999])
+Add = 155,155,155
+mul = 155,155,155
+Time = 18
+ignorehitpause = 1
+
+[State 3000, NotHitBy]
+type = NotHitBy
+trigger1 = AnimElem = 6,<0
+value = SCA
+
+[State 3000, Super]
+type = Helper
+trigger1 = Time = 2
+persistent = 0
+id = 2000
+name = "super"
+pos = 12,-73
+postype = P1
+stateno = 2000
+helpertype = normal
+supermove = 1
+keyctrl = 0
+ownpal = 1
+ignorehitpause = 1
+supermovetime = 99999
+pausemovetime = 99999
+
+[State 3000, SuperPause]
+type = Pause
+trigger1 = Time = 2 && Var(25) != 2
+time = 28
+movetime = 28
+
+[State 1500, ChangeState]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 3001
+ctrl = 0
+
+;------------------------ ダッシュ・弱
+[Statedef 3001]
+type    = S
+movetype = A
+physics = N
+anim = 3001
+velset = 0, 0
+ctrl = 0
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = Time = 0
+value = 5,8
+
+[State 1501, VelSet]
+type = VelSet
+trigger1 = Time = 0
+x = 7.8
+
+[State 1501, NoWalk]
+type = AssertSpecial
+trigger1 = 1
+flag = NoWalk
+
+[State 3010,AfterImage]
+type = AfterImage
+trigger1 = Time = 4
+time = 999
+length = 10
+palcolor = 256
+palinvertall = 0
+palbright = 20,20,30
+palcontrast = 100,100,220
+palpostbright = 0, 0, 0
+paladd = 10,10,45
+palmul = .65,.65,.85
+timegap = 1
+framegap = 2
+trans = add1
+
+[State 3010,HitDef]
+type = Hitdef
+trigger1 = Time = 0
+attr = S, HT
+animtype = Hard
+hitflag = MAF
+guardflag = M
+priority = 3,Miss
+damage = 0 ,0
+getpower = 0
+sparkno = S2020
+guard.sparkno = S2070
+sparkxy = 0,-40
+hitsound   = S3, 1
+guardsound = S4, 1
+pausetime = 4,0
+ground.slidetime = 15
+ground.type = High
+ground.velocity = 0
+guard.velocity = 0
+air.velocity = -3.5,-6
+yaccel = .5
+p2facing = 1
+p1stateno = 3010
+p2stateno = 3020
+
+[State 3010,End]
+type = ChangeState
+trigger1 = MoveGuarded
+value = 3015
+ctrl = 0
+
+[State 3010,End]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 3002
+
+;------------------------ 開始動作・強
+[Statedef 3005]
+type = S
+movetype = A
+physics = S
+ctrl = 0
+anim = 3000
+velset = 0, 0
+poweradd = IfElse((Var(25)=3 || Var(25)=2),0,-1000)
+juggle = IfElse((PrevStateNo=[1000,2999]),0,8)
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = AnimElem = 1,=1
+value = 0,19
+channel = 0
+
+[State -2,PowerAdd]
+type = PowerAdd
+trigger1 = Time = 0 && Var(38) != 2
+value = -IfElse((PrevStateNo=[1000,2999]),1000,0)
+
+[State 3000,VarSet]
+type = VarSet
+trigger1 = Time = 0 && Var(25)=3 && Var(38) != 2
+Fv = 3
+value = .1
+
+[State 3000,VarSet]
+type = Varadd
+trigger1 = Time = 0 && Var(25)=3 && Var(38) = 2
+Fv = 3
+value = -8
+
+[State 3000, Palfx]
+type = Palfx
+trigger1 = Time = 0 && (PrevStateNo=[1000,2999])
+Add = 155,155,155
+mul = 155,155,155
+Time = 18
+ignorehitpause = 1
+
+[State 3000, NotHitBy]
+type = NotHitBy
+trigger1 = AnimElem = 6,<0
+value = SCA
+
+[State 3000, Super]
+type = Helper
+trigger1 = Time = 2
+persistent = 0
+id = 2000
+name = "super"
+pos = 12,-73
+postype = P1
+stateno = 2000
+helpertype = normal
+supermove = 1
+keyctrl = 0
+ownpal = 1
+ignorehitpause = 1
+supermovetime = 99999
+pausemovetime = 99999
+
+[State 3000, SuperPause]
+type = Pause
+trigger1 = Time = 2 && Var(25) != 2
+time = 28
+movetime = 28
+
+[State 1500, ChangeState]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 3006
+ctrl = 0
+
+;------------------------ ダッシュ・強
+[Statedef 3006]
+type    = S
+movetype = A
+physics = N
+anim = 3006
+velset = 0, 0
+ctrl = 0
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = Time = 0
+value = 5,8
+
+[State 1501, VelSet]
+type = VelSet
+trigger1 = Time = 0
+x = 7.8
+
+[State 1501, NoWalk]
+type = AssertSpecial
+trigger1 = 1
+flag = NoWalk
+
+[State 3010,AfterImage]
+type = AfterImage
+trigger1 = Time = 4
+time = 999
+length = 10
+palcolor = 256
+palinvertall = 0
+palbright = 20,20,30
+palcontrast = 100,100,220
+palpostbright = 0, 0, 0
+paladd = 10,10,45
+palmul = .65,.65,.85
+timegap = 1
+framegap = 2
+trans = add1
+
+[State 3010,HitDef]
+type = Hitdef
+trigger1 = Time = 0
+attr = S, HT
+animtype = Hard
+hitflag = MAF
+guardflag = M
+priority = 3,Miss
+damage = 0 ,0
+getpower = 0
+sparkno = S2020
+guard.sparkno = S2070
+sparkxy = 0,-40
+hitsound   = S3, 3
+guardsound = S4, 1
+pausetime = 4,0
+ground.slidetime = 15
+ground.type = High
+ground.velocity = 0
+guard.velocity = 0
+air.velocity = -3.5,-6
+yaccel = .5
+p2facing = 1
+p1stateno = 3010
+p2stateno = 3020
+
+[State 3010,End]
+type = ChangeState
+trigger1 = MoveGuarded
+value = 3015
+ctrl = 0
+
+[State 3010,End]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 3002
+
+;------------------------ 停止
+[Statedef 3002]
+type = S
+movetype = I
+physics = N
+anim = 3002
+
+[State 3020,AfterImageTime]
+type = AfterImageTime
+trigger1 = Time = 0
+time = 0
+
+[State 1502, VelMul]
+type = VelMul
+trigger1 = 1
+x = .90
+
+[State 1502, End]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;------------------------ ヒット
+[Statedef 3010]
+type = A
+movetype = A
+physics = N
+ctrl = 0
+anim = 3010
+velset = 0,0
+poweradd = 0
+
+[State 3020,AfterImageTime]
+type = AfterImageTime
+trigger1 = Time = 0
+time = 0
+
+[State 3000, NotHitBy]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+
+[State 1200, PlayerPush]
+type = PlayerPush
+trigger1 = 1
+value = 0
+
+[State 1111,PosAdd]
+type = PosAdd
+trigger1 = Time = 0
+x = 54
+
+[State 810,TargetBind]
+type = TargetBind
+trigger1 = Time = 0
+pos = 40,0
+
+[State 1111,VelSet]
+type = VelSet
+trigger1 = Time = 1
+x = .125
+y = -.5
+
+[State 810,Width]
+type = Width
+trigger1 = AnimElem =  2 && FrontEdgeDist < 50
+edge = 50,0
+
+[State 3030,HitAdd]
+type = HitAdd
+trigger1 = AnimElem =  2 || AnimElem =  5 || AnimElem = 8 || AnimElem = 11 || AnimElem = 14 
+trigger2 = AnimElem = 17 || AnimElem = 20 || AnimElem = 23 || AnimElem = 26 || AnimElem = 29
+value = 1
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = AnimElem = 24,=0 || AnimElem = 30,=0
+value = 3,0
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = AnimElem = 9,=0 || AnimElem = 27,=0
+value = 3,1
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = AnimElem =  3,=0 || AnimElem = 18,=0
+value = 3,2
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = AnimElem =  6,=0 || AnimElem = 12,=0 || AnimElem = 15,=0 || AnimElem = 21,=0
+value = 3,3
+
+[State 1001, Explod]
+type = Explod
+trigger1 = AnimElem =  2,=1
+anim = 2030
+id = 2030
+pos =0,-65
+postype = P2
+sprpriority = 4
+facing = 1
+bindtime = 1
+ownpal = 1
+removeongethit = 1
+
+[State 1001, Explod]
+type = Explod
+trigger1 = AnimElem =  5,=1 || AnimElem = 11,=1 || AnimElem = 17,=1
+anim = 2030
+id = 2030
+pos =40,-18
+postype = P1
+sprpriority = 4
+facing = 1
+bindtime = 1
+ownpal = 1
+removeongethit = 1
+
+[State 1001, Explod]
+type = Explod
+trigger1 = AnimElem = 8,=1 || AnimElem = 14,=1 || AnimElem = 20,=1 || AnimElem = 23,=1 || AnimElem = 26,=1 || AnimElem = 29,=1
+anim = 2030
+id = 2030
+pos =ifelse((AnimElem = 23,=1 || AnimElem = 29,=1),0,-26),-64
+postype = P2
+sprpriority = 4
+facing = 1
+bindtime = 1
+ownpal = 1
+removeongethit = 1
+
+[State 3005, Envcolor]
+type = Envcolor
+trigger1 = AnimElem =  3,=0 || AnimElem =  6,=0 || AnimElem = 9,=0 || AnimElem = 12,=0 || AnimElem = 15,=0
+trigger2 = AnimElem = 18,=0 || AnimElem = 21,=0 || AnimElem = 24,=0 || AnimElem = 27,=0 || AnimElem = 30,=0
+value = 255, 255, 255
+ignorehitpause = 1
+time = 1
+under = 1
+
+[State 1000, TargetState]
+type = TargetState
+trigger1 = AnimElem =  3,=1 || AnimElem =  6,=1 || AnimElem = 9,=1 || AnimElem = 12,=1 || AnimElem = 15,=1
+trigger2 = AnimElem = 18,=1 || AnimElem = 21,=1
+value = 3020
+
+[State 1000, TargetState]
+type = TargetState
+trigger1 = AnimElem = 24,=1 || AnimElem = 27,=1 || AnimElem = 30,=1
+value = 3021
+
+[State 810,TargetLifeAdd]
+type = TargetLifeAdd
+trigger1 = AnimElem =  2,=1 || AnimElem =  5,=1 || AnimElem = 8,=1 || AnimElem = 11,=1 || AnimElem = 14,=1 
+trigger2 = AnimElem = 17,=1 || AnimElem = 20,=1 || AnimElem = 23,=1 || AnimElem = 26,=1 || AnimElem = 29,=1
+value = -14
+kill = 0
+
+[State 1000, ChangeState]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 3011
+ctrl = 0
+
+;------------------------ フィニッシュ
+[Statedef 3011]
+type = A
+movetype = A
+physics = N
+ctrl = 0
+anim = 3011
+velset = 0,0
+
+[State 3030,HitAdd]
+type = HitAdd
+trigger1 = AnimElem =  1,=0
+value = 1
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = AnimElem = 1,=2
+value = 3,4
+
+[State 1001, Explod]
+type = Explod
+trigger1 = AnimElem =  1,=1
+anim = 2030
+id = 2030
+pos =0,-64
+postype = P2
+sprpriority = 4
+facing = 1
+bindtime = 1
+ownpal = 1
+removeongethit = 1
+
+[State 3005, Envcolor]
+type = Envcolor
+trigger1 = AnimElem = 1,=2
+value = 255, 255, 255
+ignorehitpause = 1
+time = 1
+under = 1
+
+[State 810,TargetLifeAdd]
+type = TargetLifeAdd
+trigger1 = AnimElem = 1,=1
+value = -84
+
+[State 1000, TargetState]
+type = TargetState
+trigger1 = AnimElem = 1,=2
+value = 3022
+
+[State 3000, NotHitBy]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+
+[State 1200, PlayerPush]
+type = PlayerPush
+trigger1 = Time <= 12
+value = 0
+
+[State 1111,VelSet]
+type = VelSet
+trigger1 = Time = 12
+x = -3
+y = -6.5
+
+[State 1111,VelSet]
+type = VelAdd
+trigger1 = Time > 12
+y = .45
+
+[State 1101,End]
+type = ChangeState
+trigger1 = Time > 12
+trigger1 = Vel Y > 0 && Pos Y >= 0
+value = 3012
+
+;------------------------ 着地
+[Statedef 3012]
+type = S
+movetype = I
+physics = S
+anim = 3012
+velset = 0, 0
+
+[State 3000, NotHitBy]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+
+[State 1102,PosSet]
+type = PosSet
+trigger1 = Time = 0
+y = 0
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = Time = 1
+value = 1,4
+
+[State 1102,End]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;------------------------ ガード時
+[Statedef 3015]
+type = S
+movetype = A
+physics = S
+ctrl = 0
+anim = 3015
+velset = 0,0
+juggle = 8
+
+[State 3020,AfterImageTime]
+type = AfterImageTime
+trigger1 = Time = 0
+time = 0
+
+[State 105,StateTypeSet]
+type = StateTypeSet
+trigger1 = AnimElem = 5
+statetype = A
+physics = N
+
+[State 1111,VelSet]
+type = VelSet
+trigger1 = AnimElem = 5
+x = -3
+y = -7
+
+[State 1111,VelSet]
+type = VelAdd
+trigger1 = AnimElem = 5,>0
+y = .45
+
+[State 440, HitDef]
+type = HitDef
+trigger1 = AnimElem = 2
+attr = S, HA
+damage    = 0,0
+getpower = 0,0
+animtype = Hard
+hitflag = MA
+guardflag = M
+pausetime = 12,12
+sparkno = S2010
+guard.sparkno = S2060
+sparkxy = 0,-40
+hitsound = S3, 8
+guardsound = S4, 1
+ground.type = Low
+ground.slidetime = 12
+ground.hittime  = 12
+ground.velocity = 0
+air.hittime = 13
+air.velocity = -4.5,-6-(Var(25)=1 || Var(25)=2)*1.5
+guard.velocity = 0
+air.cornerpush.veloff = 0
+yaccel = .5
+
+[State 440, HitDef]
+type = HitDef
+trigger1 = AnimElem = 5 || AnimElem = 7 || AnimElem = 9
+attr = A, HA
+damage    = 0,0
+getpower = 0,0
+animtype = Hard
+hitflag = MA
+guardflag = M
+pausetime = 12,12
+sparkno = S2010
+guard.sparkno = S2060
+sparkxy = 0,-40
+hitsound = S3, 8
+guardsound = S4, 1
+ground.type = Low
+ground.slidetime = 12
+ground.hittime  = 12
+ground.velocity = -4.5,-6-(Var(25)=1 || Var(25)=2)*1.5
+air.hittime = 13
+air.velocity = -4.5,-6-(Var(25)=1 || Var(25)=2)*1.5
+guard.velocity = -10
+air.cornerpush.veloff = 0
+yaccel = .5
+
+[State 1101,End]
+type = ChangeState
+trigger1 = AnimElem = 5,>0
+trigger1 = Vel Y > 0 && Pos Y >= 0
+value = 3016
+
+;------------------------ 着地
+[Statedef 3016]
+type = A
+movetype = I
+physics = N
+anim = 3016
+velset = 0, 0
+
+[State 3020,AfterImageTime]
+type = AfterImageTime
+trigger1 = Time = 0
+time = 0
+
+[State 1102,PosSet]
+type = PosSet
+trigger1 = Time = 0
+y = 0
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = Time = 1
+value = 1,4
+
+[State 1102,End]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------
+; 飛燕鳳凰脚（相手動作）
+;------------------------ 1
+[Statedef 3020]
+type    = S
+movetype= H
+physics = N
+anim = 5012
+velset = 0, 0
+
+[State 3000, NotHitBy]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+
+[State 1120, PosSet]
+type = PosSet
+trigger1 = Time = 0
+y = 0
+
+[State 1200, PlayerPush]
+type = PlayerPush
+trigger1 = 1
+value = 0
+
+[State 5011, 2]
+type = ChangeAnim
+trigger1 = AnimTime = 0
+value = 5017
+
+[State 5011, 6]
+type = SelfState
+trigger1 = Time > 18
+value = 0
+ctrl = 1
+
+;------------------------ 2
+[Statedef 3021]
+type    = S
+movetype= H
+physics = N
+anim = 5002
+velset = 0, 0
+
+[State 3000, NotHitBy]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+
+[State 1120, PosSet]
+type = PosSet
+trigger1 = Time = 0
+y = 0
+
+[State 1200, PlayerPush]
+type = PlayerPush
+trigger1 = 1
+value = 0
+
+[State 5011, 2]
+type = ChangeAnim
+trigger1 = AnimTime = 0
+value = 5017
+
+[State 5011, 6]
+type = SelfState
+trigger1 = Time > 18
+value = 0
+ctrl = 1
+
+;------------------------ 3
+[Statedef 3022]
+type = A
+movetype = H
+physics = N
+velset = 0,0
+ctrl = 0
+
+[State 5020, 3]
+type = ChangeAnim
+trigger1 = Time <= 12 && SelfAnimExist(5051) 
+value = 5051
+
+[State 5020, 2] ;Anim for HIT_BACK
+type = ChangeAnim
+trigger1 = Time <= 12 && !SelfAnimExist(5051) 
+value = 5050
+
+[State 3056, PosAdd]
+type = PosAdd
+trigger1 = Time <= 12
+x = IfElse(Time % 2 = 0,1,-1)
+
+[State 1111,VelSet]
+type = VelSet
+trigger1 = Time = 12
+x = -4
+y = -6
+
+[State 830,veladd]
+type = veladd
+trigger1 = Time > 12
+y = .45
+
+[State 810,NotHitBy]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+
+[State 830,SelfState]
+type = ChangeState
+trigger1 = Time > 12
+value = 3023
+
+;------------------------ 4
+[Statedef 3023]
+type    = A
+movetype= H
+physics = N
+
+[State 810,NotHitBy]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+
+[State 5050, 2]
+type = ChangeAnim
+trigger1 = anim = [5050,5059]
+trigger1 = Vel Y >= ifelse(anim = 5050, 1, -2)
+trigger1 = SelfAnimExist(anim+10)
+value = anim+10
+persistent = 0
+
+[State 5050, 3]
+type = VelAdd
+trigger1 = Time > 0
+y = .45
+
+[State 1111,VelSet]
+type = VelSet
+trigger1 = Time > 0
+trigger1 = Vel Y > 0 && Pos Y >= 0
+x = -2
+
+[State 5050, 6]
+type = SelfState
+trigger1 = Time > 0
+trigger1 = Vel Y > 0 && Pos Y >= 0
+value = 5100
+
+;---------------------------------------------------------------------
+; 飛燕鳳凰脚（MAX版）
+;------------------------ 開始動作
+[Statedef 3400]
+type = S
+movetype = A
+physics = S
+ctrl = 0
+anim = 3000
+velset = 0, 0
+poweradd = IfElse(Var(38)=1,-1000,-3000)
+juggle = IfElse((PrevStateNo=[1000,2999]),0,8)
+
+[State -2,PowerAdd]
+type = PowerAdd
+trigger1 = Time = 0 && Var(38) != 2
+value = -IfElse((PrevStateNo=[1000,2999]),1000,0)
+
+[State 3000,VarSet]
+type = VarSet
+trigger1 = Time = 0 && Var(25)=3
+Fv = 3
+value = .1
+
+[State 10000, VarSet(23)]
+type = VarSet
+trigger1 = Time = 0 && Var(38)=0
+var(24) = 121
+
+[State 3000, Palfx]
+type = Palfx
+trigger1 = Time = 0 && (PrevStateNo=[1000,2999])
+Add = 155,155,155
+mul = 155,155,155
+Time = 18
+ignorehitpause = 1
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = AnimElem = 1,=1
+value = 0,19
+channel = 0
+
+[State 3000, NotHitBy]
+type = NotHitBy
+trigger1 = AnimElem = 6,<0
+value = SCA
+
+[State 3000, Super]
+type = Helper
+trigger1 = Time = 2
+persistent = 0
+id = 2100
+name = "super"
+pos = 12,-73
+postype = P1
+stateno = 2000
+helpertype = normal
+supermove = 1
+keyctrl = 0
+ownpal = 1
+ignorehitpause = 1
+supermovetime = 99999
+pausemovetime = 99999
+
+[State 3000, SuperPause]
+type = Pause
+trigger1 = Time = 2 && Var(25) != 2
+time = 28
+movetime = 28
+
+[State 1500, ChangeState]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 3401
+ctrl = 0
+
+;------------------------ ダッシュ
+[Statedef 3401]
+type    = S
+movetype = A
+physics = N
+anim = 3001
+velset = 0, 0
+ctrl = 0
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = Time = 0
+value = 5,8
+
+[State 1501, VelSet]
+type = VelSet
+trigger1 = Time = 0
+x = 8
+
+[State 1501, NoWalk]
+type = AssertSpecial
+trigger1 = 1
+flag = NoWalk
+
+[State 3010,AfterImage]
+type = AfterImage
+trigger1 = Time = 4
+time = 999
+length = 10
+palcolor = 256
+palinvertall = 0
+palbright = 20,20,30
+palcontrast = 100,100,220
+palpostbright = 0, 0, 0
+paladd = 10,10,45
+palmul = .65,.65,.85
+timegap = 1
+framegap = 2
+trans = add1
+
+[State 3010,HitDef]
+type = Hitdef
+trigger1 = Time = 0
+attr = S, HT
+animtype = Hard
+hitflag = MAF
+guardflag = M
+priority = 3,Miss
+damage = 0 ,0
+getpower = 0
+sparkno = S2020
+guard.sparkno = S2070
+sparkxy = 0,-40
+hitsound   = S3, 1
+guardsound = S4, 1
+pausetime = 4,0
+ground.slidetime = 15
+ground.type = High
+ground.velocity = 0
+guard.velocity = 0
+air.velocity = -3.5,-6
+yaccel = .5
+p2facing = 1
+p1stateno = 3410
+p2stateno = 3020
+
+[State 3010,End]
+type = ChangeState
+trigger1 = MoveGuarded
+value = 3415
+ctrl = 0
+
+[State 3010,End]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 3402
+
+;------------------------ 停止
+[Statedef 3402]
+type = S
+movetype = I
+physics = N
+anim = 3402
+
+[State 3020,AfterImageTime]
+type = AfterImageTime
+trigger1 = Time = 0
+time = 0
+
+[State 1502, VelMul]
+type = VelMul
+trigger1 = 1
+x = .90
+
+[State 1502, End]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;------------------------ ヒット
+[Statedef 3410]
+type = A
+movetype = A
+physics = N
+ctrl = 0
+anim = 3410
+velset = 0,0
+poweradd = 0
+
+[State 3020,AfterImageTime]
+type = AfterImageTime
+trigger1 = Time = 0
+time = 0
+
+[State 3000, NotHitBy]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+
+[State 1200, PlayerPush]
+type = PlayerPush
+trigger1 = 1
+value = 0
+
+[State 1111,PosAdd]
+type = PosAdd
+trigger1 = Time = 0
+x = 54
+
+[State 810,TargetBind]
+type = TargetBind
+trigger1 = Time = 0
+pos = 40,0
+
+[State 1111,VelSet]
+type = VelSet
+trigger1 = Time = 1
+x = .125
+y = -.5
+
+[State 810,Width]
+type = Width
+trigger1 = AnimElem =  2 && FrontEdgeDist < 50
+edge = 50,0
+
+[State 3030,HitAdd]
+type = HitAdd
+trigger1 = AnimElem =  2 || AnimElem =  5 || AnimElem = 8 || AnimElem = 11 || AnimElem = 14 
+trigger2 = AnimElem = 17 || AnimElem = 20 || AnimElem = 23 || AnimElem = 26 || AnimElem = 29
+trigger3 = AnimElem = 32 || AnimElem = 35 || AnimElem = 38 || AnimElem = 40
+value = 1
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = AnimElem =  3,=0 || AnimElem = 12,=0 || AnimElem = 21,=0 || AnimElem = 33,=0 || AnimElem = 39,=0 || AnimElem = 40,=1
+value = 3,0
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = AnimElem =  6,=0 || AnimElem = 9,=0 || AnimElem = 36,=0
+value = 3,1
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = AnimElem = 15,=0 || AnimElem = 18,=0 || AnimElem = 24,=0
+value = 3,2
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = AnimElem = 27,=0 || AnimElem = 30,=0
+value = 3,3
+
+[State 1001, Explod]
+type = Explod
+trigger1 = AnimElem =  2,=1
+anim = 2030
+id = 2030
+pos =0,-65
+postype = P2
+sprpriority = 4
+facing = 1
+bindtime = 1
+ownpal = 1
+removeongethit = 1
+
+[State 1001, Explod]
+type = Explod
+trigger1 = AnimElem =  5,=1 || AnimElem = 11,=1 || AnimElem = 17,=1
+anim = 2030
+id = 2030
+pos =40,-18
+postype = P1
+sprpriority = 4
+facing = 1
+bindtime = 1
+ownpal = 1
+removeongethit = 1
+
+[State 1001, Explod]
+type = Explod
+trigger1 = AnimElem = 8,=1 || AnimElem = 14,=1 || AnimElem = 20,=1 || AnimElem = 23,=1 || AnimElem = 26,=1 || AnimElem = 29,=1
+anim = 2030
+id = 2030
+pos =ifelse((AnimElem = 23,=1 || AnimElem = 29,=1),0,-26),-64
+postype = P2
+sprpriority = 4
+facing = 1
+bindtime = 1
+ownpal = 1
+removeongethit = 1
+
+[State 1001, Explod]
+type = Explod
+trigger1 = AnimElem = 32,=1 || AnimElem = 35,=1 || AnimElem = 38,=1 || AnimElem = 40,=1
+anim = 2030
+id = 2030
+pos =ifelse((AnimElem = 32,=1 || AnimElem = 38,=1),6,-29),ifelse((AnimElem = 32,=1 || AnimElem = 38,=1),-65,-98)
+postype = P2
+sprpriority = 4
+facing = 1
+bindtime = 1
+ownpal = 1
+removeongethit = 1
+
+[State 3005, Envcolor]
+type = Envcolor
+trigger1 = AnimElem =  3,=0 || AnimElem =  6,=0 || AnimElem = 9,=0 || AnimElem = 12,=0 || AnimElem = 15,=0
+trigger2 = AnimElem = 18,=0 || AnimElem = 21,=0 || AnimElem = 24,=0 || AnimElem = 27,=0 || AnimElem = 30,=0
+trigger3 = AnimElem = 33,=1 || AnimElem = 36,=1 || AnimElem = 39,=1 || AnimElem = 41,=0
+value = 255, 255, 255
+ignorehitpause = 1
+time = 1
+under = 1
+
+[State 1000, TargetState]
+type = TargetState
+trigger1 = AnimElem =  3,=1 || AnimElem =  6,=1 || AnimElem = 9,=1 || AnimElem = 12,=1 || AnimElem = 15,=1
+trigger2 = AnimElem = 18,=1 || AnimElem = 21,=1 || AnimElem = 24,=1 || AnimElem = 27,=1 || AnimElem = 30,=1 || AnimElem = 33,=1 || AnimElem = 36,=1
+value = 3020
+
+[State 1000, TargetState]
+type = TargetState
+trigger1 = AnimElem = 39,=1 || AnimElem = 41,=0
+value = 3021
+
+[State 810,TargetLifeAdd]
+type = TargetLifeAdd
+trigger1 = AnimElem =  2,=1 || AnimElem =  5,=1 || AnimElem = 8,=1 || AnimElem = 11,=1 || AnimElem = 14,=1 
+trigger2 = AnimElem = 17,=1 || AnimElem = 20,=1 || AnimElem = 23,=1 || AnimElem = 26,=1 || AnimElem = 29,=1 || AnimElem = 32,=1 || AnimElem = 35,=1 || AnimElem = 38,=1 || AnimElem = 40,=1
+value = -14
+kill = 0
+
+[State 1000, ChangeState]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 3411
+ctrl = 0
+
+;------------------------ フィニッシュ
+[Statedef 3411]
+type = A
+movetype = A
+physics = N
+ctrl = 0
+anim = 3411
+velset = 0,0
+
+[State 3030,HitAdd]
+type = HitAdd
+trigger1 = AnimElem =  1,=0 || AnimElem = 9,=0
+value = 1
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = AnimElem = 1,=2 || AnimElem = 9,=2
+value = 3,4
+
+[State 1001, Explod]
+type = Explod
+trigger1 = AnimElem =  1,=1 || AnimElem = 9,=1
+anim = 2030
+id = 2030
+pos =0,-64
+postype = P2
+sprpriority = 4
+facing = 1
+bindtime = 1
+ownpal = 1
+removeongethit = 1
+
+[State 200,VarSet(32)]
+type = VarSet
+trigger1 = AnimElem = 9,=2
+var(19) = 15
+persistent = 0
+ignorehitpause = 1
+
+[State 3005, Pause]
+type = Pause
+triggerall = gametime%2 = 1
+trigger1 = Var(19) != 0
+time = 1
+ignorehitpause = 1
+
+[State 3005, Envcolor]
+type = Envcolor
+trigger1 = AnimElem = 1,=2 || AnimElem = 9,=2
+value = 255, 255, 255
+ignorehitpause = 1
+time = 1
+under = 1
+
+[State 810,TargetLifeAdd]
+type = TargetLifeAdd
+trigger1 = AnimElem = 1,=1 || AnimElem = 9,=1
+value = -84
+kill = ifelse((AnimElem = 1,=1),0,1)
+
+[State 1000, TargetState]
+type = TargetState
+trigger1 = AnimElem = 1,=2
+value = 3422
+
+[State 1000, TargetState]
+type = TargetState
+trigger1 = AnimElem = 9,=0
+value = 3423
+
+[State 3000, NotHitBy]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+
+[State 1200, PlayerPush]
+type = PlayerPush
+trigger1 = Time <= 12
+value = 0
+
+[State 1111,VelSet]
+type = VelSet
+trigger1 = Time = 12
+x = 2
+y = -8
+
+[State 1111,VelSet]
+type = VelAdd
+triggerall = Time > 12
+trigger1 = AnimElem = 9,< 0 
+trigger2 = AnimElem = 9,> 16
+y = .52
+
+[State 860,PosFreeze]
+type = PosFreeze
+trigger1 = AnimElem = 9,>= 0 && AnimElem = 9,< 17
+
+[State 1101,End]
+type = ChangeState
+trigger1 = Time > 12
+trigger1 = Vel Y > 0 && Pos Y >= 0
+value = 3412
+
+;------------------------ 着地
+[Statedef 3412]
+type = S
+movetype = I
+physics = S
+anim = 3412
+velset = 0, 0
+
+[State 3000, NotHitBy]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+
+[State 1102,PosSet]
+type = PosSet
+trigger1 = Time = 0
+y = 0
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = Time = 1
+value = 1,4
+
+[State 1102,End]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;------------------------ ガード時
+[Statedef 3415]
+type = S
+movetype = A
+physics = S
+ctrl = 0
+anim = 3415
+velset = 0,0
+juggle = 8
+
+[State 3020,AfterImageTime]
+type = AfterImageTime
+trigger1 = Time = 0
+time = 0
+
+[State 105,StateTypeSet]
+type = StateTypeSet
+trigger1 = AnimElem = 5
+statetype = A
+physics = N
+
+[State 1111,VelSet]
+type = VelSet
+trigger1 = AnimElem = 5
+x = -3
+y = -7
+
+[State 1111,VelSet]
+type = VelAdd
+trigger1 = AnimElem = 5,>0
+y = .45
+
+[State 440, HitDef]
+type = HitDef
+trigger1 = AnimElem = 2
+attr = S, HA
+damage    = 0,0
+getpower = 0,0
+animtype = Hard
+hitflag = MA
+guardflag = M
+pausetime = 5,12
+sparkno = S2010
+guard.sparkno = S2060
+sparkxy = 0,-40
+hitsound = S3, 8
+guardsound = S4, 1
+ground.type = Low
+ground.slidetime = 12
+ground.hittime  = 12
+ground.velocity = 0
+air.hittime = 13
+air.velocity = -4.5,-6-(Var(25)=1 || Var(25)=2)*1.5
+guard.velocity = 0
+air.cornerpush.veloff = 0
+yaccel = .5
+
+[State 440, HitDef]
+type = HitDef
+trigger1 = AnimElem = 4
+attr = A, HA
+damage    = 0,0
+getpower = 0,0
+animtype = Hard
+hitflag = MA
+guardflag = M
+pausetime = 15,15
+sparkno = S2010
+guard.sparkno = S2060
+sparkxy = 0,-40
+hitsound = S3, 8
+guardsound = S4, 1
+ground.type = Low
+ground.slidetime = 12
+ground.hittime  = 12
+ground.velocity = -4.5,-6-(Var(25)=1 || Var(25)=2)*1.5
+air.hittime = 13
+air.velocity = -4.5,-6-(Var(25)=1 || Var(25)=2)*1.5
+guard.velocity = -10
+air.cornerpush.veloff = 0
+yaccel = .5
+
+[State 1101,End]
+type = ChangeState
+trigger1 = AnimElem = 5,>0
+trigger1 = Vel Y > 0 && Pos Y >= 0
+value = 3016
+
+;---------------------------------------------------------------------
+; 飛燕鳳凰脚（相手動作）
+;------------------------ 3
+[Statedef 3422]
+type = A
+movetype = H
+physics = N
+velset = 0,0
+ctrl = 0
+
+[State 5020, 3]
+type = ChangeAnim
+trigger1 = Time <= 12 && SelfAnimExist(5051) 
+value = 5051
+
+[State 5020, 2] ;Anim for HIT_BACK
+type = ChangeAnim
+trigger1 = Time <= 12 && !SelfAnimExist(5051) 
+value = 5050
+
+[State 3056, PosAdd]
+type = PosAdd
+trigger1 = Time <= 12
+x = IfElse(Time % 2 = 0,1,-1)
+
+[State 1111,VelSet]
+type = VelSet
+trigger1 = Time = 12
+x = -2
+y = -11
+
+[State 830,veladd]
+type = veladd
+trigger1 = Time > 12
+y = .45
+
+[State 810,NotHitBy]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+
+[State 830,SelfState]
+type = ChangeState
+trigger1 = Time > 12
+value = 3023
+
+;------------------------ 3
+[Statedef 3423]
+type = A
+movetype = H
+physics = N
+velset = 0,0
+ctrl = 0
+
+[State 5020, 3]
+type = ChangeAnim
+trigger1 = Time <= 18 && SelfAnimExist(5051) 
+value = 5051
+
+[State 5020, 2] ;Anim for HIT_BACK
+type = ChangeAnim
+trigger1 = Time <= 18 && !SelfAnimExist(5051) 
+value = 5050
+
+[State 3056, PosAdd]
+type = PosAdd
+trigger1 = Time <= 18
+x = IfElse(Time % 2 = 0,1,-1)
+
+[State 1111,VelSet]
+type = VelSet
+trigger1 = Time = 18
+x = -10.8
+y = 12
+
+[State 830,veladd]
+type = veladd
+trigger1 = Time > 18
+y = .45
+
+[State 810,NotHitBy]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+
+[State 830,SelfState]
+type = ChangeState
+trigger1 = Time > 18
+value = 3023
+
+;---------------------------------------------------------------------
+; 芯！ちょうアッパー
+;------------------------ 開始動作
+[Statedef 3100]
+type = S
+movetype = A
+physics = S
+ctrl = 0
+anim = 3100
+poweradd = IfElse((Var(39)=1 || Var(38) = 2),IfElse((Var(25)=3 || Var(25)=2),0,-1000),IfElse(Var(38)=1,-1000,-3000))
+velset = 0, 0
+juggle = IfElse((PrevStateNo=[1000,2999]),0,8)
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = AnimElem = 1,=1
+value = 0,20
+channel = 0
+
+[State -2,PowerAdd]
+type = PowerAdd
+trigger1 = Time = 0 && Var(38) != 2
+value = -IfElse((PrevStateNo=[1000,2999]),1000,0)
+
+[State 3000,VarSet]
+type = VarSet
+trigger1 = Time = 0 && Var(25)=3 && Var(38) != 2
+Fv = 3
+value = .1
+
+[State 3000,VarSet]
+type = Varadd
+trigger1 = Time = 0 && Var(25)=3 && Var(38) = 2
+Fv = 3
+value = -8
+
+[State 10000, VarSet(23)]
+type = VarSet
+trigger1 = Time = 0 && Var(38)=0 && Var(39)!=1
+var(24) = 121
+
+[State 3000, Palfx]
+type = Palfx
+trigger1 = Time = 0 && (PrevStateNo=[1000,2999])
+Add = 155,155,155
+mul = 155,155,155
+Time = 18
+ignorehitpause = 1
+
+[State 3000, NotHitBy]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+
+[State 3000, Super]
+type = Helper
+trigger1 = Time = 2
+persistent = 0
+id = IfElse((Var(39)=1 || Var(38)=2),2000,2100)
+name = "super"
+pos = 2,-45
+postype = P1
+stateno = 2000
+helpertype = normal
+supermove = 1
+keyctrl = 0
+ownpal = 1
+ignorehitpause = 1
+supermovetime = 99999
+pausemovetime = 99999
+
+[State 3000, SuperPause]
+type = Pause
+trigger1 = Time = 2 && Var(25) != 2
+time = 28
+movetime = 28
+
+[State 1111,PosAdd]
+type = PosAdd
+trigger1 = AnimElem = 3 || AnimElem = 4
+x = 8
+
+[State 3010,AfterImage]
+type = AfterImage
+trigger1 = AnimElem = 4
+time = 999
+length = 10
+palcolor = 256
+palinvertall = 0
+palbright = 20,20,30
+palcontrast = 100,100,220
+palpostbright = 0, 0, 0
+paladd = 10,10,45
+palmul = .65,.65,.85
+timegap = 1
+framegap = 2
+trans = add1
+
+[State 440, HitDef]
+type = HitDef
+trigger1 = AnimElem = 5
+attr = S, HA
+damage    = IfElse(Var(16)=1,70,56),7
+getpower = 0,0
+animtype = Hard
+hitflag = MAF
+guardflag = M
+pausetime = 34,34
+sparkno = S2030
+guard.sparkno = S2070
+sparkxy = 0,-89
+hitsound = S3, 7
+guardsound = S4, 1
+ground.type = Low
+ground.slidetime = 18
+ground.hittime  = 18
+ground.velocity = 0
+air.hittime = 13
+air.velocity = -5,-6-(Var(25)=1 || Var(25)=2)*1.5
+air.cornerpush.veloff = 0
+air.fall = 1
+fall.recover = 0
+yaccel = .5
+envshake.time = 10
+envshake.freq = 60
+envshake.ampl = -8
+air.juggle = 12
+kill = 0
+
+[State 3000,EnvColor]
+type = EnvColor
+trigger1 = MoveHit
+value = 248,248,248
+time = 2
+under = 1
+persistent = 0
+ignorehitpause = 1
+
+[State 1000, TargetState]
+type = TargetState
+trigger1 = NumTarget
+trigger1 = MoveHit
+value = 3120
+
+[State 200,VarSet(32)]
+type = VarSet
+trigger1 = MoveHit
+var(19) = 15
+persistent = 0
+ignorehitpause = 1
+
+[State 3005, Pause]
+type = Pause
+triggerall =AnimElem = 5,> 0
+triggerall = gametime%2 = 1
+trigger1 = NumTarget
+trigger1 = Var(19) != 0
+time = 1
+ignorehitpause = 1
+
+[State 1500, ChangeState]
+type = ChangeState
+trigger1 = MoveContact
+value = 3110
+ctrl = 0
+
+[State 1500, ChangeState]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 3101
+ctrl = 0
+
+;------------------------ 空振り時
+[Statedef 3101]
+type = A
+movetype = A
+physics = N
+ctrl = 0
+anim = 3101
+velset = 0,0
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = Time = 0
+value = 0,21
+channel = 0
+
+[State -2,PlaySnd]
+type = PlaySnd
+trigger1 = AnimElem = 1,=2
+trigger2 = var(32) = 1
+value = 5, 10
+persistent = 0
+ignorehitpause = IfElse(var(32)=1,1,0)
+
+[State 1111,VelSet]
+type = VelSet
+trigger1 = Time = 0
+x = 3
+y = -8
+
+[State 1111,VelSet]
+type = VelAdd
+trigger1 = Time > 0
+y = .48
+
+[State 1502, VelMul]
+type = VelMul
+trigger1 = 1
+x = .89
+
+[State 3020,AfterImageTime]
+type = AfterImageTime
+trigger1 = AnimElem = 2
+time = 0
+
+[State 440, HitDef]
+type = HitDef
+trigger1 = AnimElem = 1
+attr = A, HA
+damage    = IfElse(Var(16)=1,70,56),7
+getpower = 0,0
+animtype = UP
+hitflag = MAF
+guardflag = M
+pausetime = 0,2
+sparkno = S2030
+guard.sparkno = S2070
+sparkxy = 0,-44
+hitsound = S3, 8
+guardsound = S4, 1
+ground.type = Low
+ground.slidetime = 18
+ground.hittime  = 18
+ground.velocity = -1.5,-13-(Var(25)=1 || Var(25)=2)*1.5
+air.hittime = 13
+air.velocity = -1.5,-13-(Var(25)=1 || Var(25)=2)*1.5
+guard.velocity = -10
+air.cornerpush.veloff = 0
+fall = 1
+fall.recover = 0
+yaccel = .55
+
+[State 3000,EnvColor]
+type = EnvColor
+trigger1 = MoveHit
+value = 248,248,248
+time = 2
+under = 1
+persistent = 0
+
+[State 1101,End]
+type = ChangeState
+trigger1 = Time > 0
+trigger1 = Vel Y > 0 && Pos Y >= 0
+value = 3102
+
+;------------------------ 着地
+[Statedef 3102]
+type = S
+movetype = I
+physics = S
+anim = 3102
+velset = 0, 0
+
+[State 1102,PosSet]
+type = PosSet
+trigger1 = Time = 0
+y = 0
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = Time = 1
+value = 1,4
+
+[State 1102,End]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;------------------------ ヒット時
+[Statedef 3110]
+type = S
+movetype = A
+physics = S
+ctrl = 0
+anim = 3110
+velset = 0,0
+
+[State 440, HitDef]
+type = HitDef
+trigger1 = AnimElem = 8
+attr = S, HA
+damage    = IfElse(Var(16)=1,266,217),27
+getpower = 0,0
+animtype = Hard
+hitflag = MAF
+guardflag = M
+pausetime = 34,34
+sparkno = S2030
+guard.sparkno = S2070
+sparkxy = 0,-69
+hitsound = S3, 7
+guardsound = S4, 1
+ground.type = High
+ground.slidetime = 18
+ground.hittime  = 18
+ground.velocity = 0
+air.hittime = 13
+air.velocity = -5,-6-(Var(25)=1 || Var(25)=2)*1.5
+air.cornerpush.veloff = 0
+air.fall = 1
+fall.recover = 0
+yaccel = .5
+envshake.time = 10
+envshake.freq = 60
+envshake.ampl = -8
+air.juggle = 12
+kill = 0
+
+[State 3000,EnvColor]
+type = EnvColor
+trigger1 = MoveHit
+value = 248,248,248
+time = 2
+under = 1
+persistent = 0
+ignorehitpause = 1
+
+[State 200,VarSet(32)]
+type = VarSet
+trigger1 = MoveHit
+var(19) = 15
+persistent = 0
+ignorehitpause = 1
+
+[State 3005, Pause]
+type = Pause
+triggerall =AnimElem = 8,> 0
+triggerall = gametime%2 = 1
+trigger1 = NumTarget
+trigger1 = Var(19) != 0
+time = 1
+ignorehitpause = 1
+
+[State 200,VarSet(32)]
+type = VarSet
+trigger1 = AnimTime = 0
+var(32) = 0
+
+[State 1101,End]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 3111
+
+;------------------------ ヒット時
+[Statedef 3111]
+type = A
+movetype = A
+physics = N
+ctrl = 0
+anim = 3111
+velset = 2,-8
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = Time = 0
+value = 0,21
+channel = 0
+ignorehitpause = 1
+
+[State -2,PlaySnd]
+type = PlaySnd
+trigger1 = AnimElem = 1,=2
+trigger2 = var(32) = 1
+value = 5, 10
+persistent = 0
+ignorehitpause = IfElse(var(32)=1,1,0)
+
+[State 1130, Super]
+type = Helper
+trigger1 = AnimElem = 11
+persistent = 0
+id = 20000
+name = "X"
+pos = 0,0
+postype = P1
+stateno = 20000
+helpertype = normal
+keyctrl = 0
+facing = 1
+
+[State 1111,VelSet]
+type = VelAdd
+trigger1 = Time > 0
+y = .48
+
+[State 1502, VelMul]
+type = VelMul
+trigger1 = Time > 0
+x = .90
+
+[State 3020,AfterImageTime]
+type = AfterImageTime
+trigger1 = AnimElem = 2
+time = 0
+
+[State 200,VarSet(32)]
+type = VarSet
+trigger1 = MoveGuarded && Var(32) = 0
+var(32) = -1
+ignorehitpause = 1
+
+[State 440, HitDef]
+type = HitDef
+trigger1 = Var(32) <= 0
+attr = A, HA
+damage    = IfElse(Var(16)=1,84,70),9
+getpower = 0,0
+animtype = Up
+hitflag = MAF
+guardflag = M
+pausetime = 16,18
+sparkno = S2030
+guard.sparkno = S2070
+sparkxy = 0,-60
+hitsound = S3, 8
+guardsound = S4, 1
+ground.type = Low
+ground.slidetime = 18
+ground.hittime  = 18
+ground.velocity = -1.5,-13-(Var(25)=1 || Var(25)=2)*1.5
+air.hittime = 13
+air.velocity = -1.5,-13-(Var(25)=1 || Var(25)=2)*1.5
+guard.velocity = -10
+air.cornerpush.veloff = 0
+fall = 1
+fall.recover = 0
+yaccel = .55
+envshake.time = 10
+envshake.freq = 60
+envshake.ampl = -8
+air.juggle = 12
+
+[State 200,VarSet(32)]
+type = VarSet
+trigger1 = MoveHit
+var(32) = 1
+ignorehitpause = 1
+
+[State 200,VarSet(32)]
+type = VarSet
+trigger1 = MoveGuarded && Var(32) = -1
+var(32) = 1
+
+[State 3000,EnvColor]
+type = EnvColor
+trigger1 = MoveHit
+value = 248,248,248
+time = 2
+under = 1
+persistent = 0
+ignorehitpause = 1
+
+[State 200,VarSet(32)]
+type = VarSet
+trigger1 = MoveHit
+var(19) = 15
+persistent = 0
+ignorehitpause = 1
+
+[State 3005, Pause]
+type = Pause
+triggerall = gametime%2 = 1
+trigger1 = NumTarget
+trigger1 = Var(19) != 0
+time = 1
+ignorehitpause = 1
+
+[State 1101,End]
+type = ChangeState
+trigger1 = Time > 0
+trigger1 = Vel Y > 0 && Pos Y >= 0
+value = 3112
+
+;------------------------ 着地
+[Statedef 3112]
+type = S
+movetype = I
+physics = S
+anim = 3112
+velset = 0, 0
+
+[State 1102,PosSet]
+type = PosSet
+trigger1 = Time = 0
+y = 0
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = Time = 1
+value = 1,4
+
+[State 1102,End]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+; 芯！ちょうアッパー（相手動作）
+;------------------------ 1
+[Statedef 3120]
+type    = S
+movetype= H
+physics = N
+velset = 0,0
+
+[State 5000, 1]
+type = ChangeAnim
+trigger1 = Time = 0
+trigger1 = Pos Y = 0
+value = ifelse((GetHitVar(groundtype) = 1),5002,5012)
+
+[State 5000, 3]
+type = ChangeAnim
+trigger1 = Time = 0
+trigger1 = Pos Y != 0
+trigger1 = SelfAnimExist(5051)
+value = 5051
+
+[State 5000, 2]
+type = ChangeAnim
+trigger1 = Time = 0
+trigger1 = Pos Y != 0
+trigger1 = !SelfAnimExist(5051)
+value = 5030
+
+[State 5000, 4]
+type = ChangeAnim
+trigger1 = Time > 0
+value = anim
+
+[State 5000, 5]
+type = StateTypeSet
+trigger1 = Time = 0
+trigger1 = Pos Y != 0
+type = a
+
+[State 5000, 6]
+type = SelfState
+trigger1 = HitShakeOver
+trigger1 = Pos Y = 0
+value = 5001
+
+[State 5000, 7]
+type = SelfState
+trigger1 = HitShakeOver
+trigger1 = Pos Y != 0
+value = 5030
+
+[State 5000, FFB Hard]
+type = ForceFeedback
+trigger1 = 1
+persistent = 0
+time = 15
+waveform = sinesquare
+ampl = 140
+
+;---------------------------------------------------------------------
+; 鍼！飛燕鳳凰脚（MAX2）
+;------------------------ 開始動作
+[Statedef 3200]
+type = S
+movetype = A
+physics = S
+ctrl = 0
+anim = 3200
+velset = 0, 0
+poweradd = IfElse(Var(38)=2,0,IfElse(Var(38)=1,-1000,-3000))
+juggle = IfElse((PrevStateNo=[1000,2999]),0,8)
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = AnimElem = 2,=0
+value = 0,19
+channel = 0
+
+[State -2,PowerAdd]
+type = PowerAdd
+trigger1 = Time = 0 && Var(38) != 2
+value = -IfElse((PrevStateNo=[1000,2999]),1000,0)
+
+[State 3000,VarSet]
+type = VarSet
+trigger1 = Time = 0 && Var(25)=3 && Var(38)=1
+Fv = 3
+value = .1
+
+[State 10000, VarSet(23)]
+type = VarSet
+trigger1 = Time = 0 && Var(38)=0
+var(24) = 121
+
+[State 10000, VarSet(23)]
+type = VarSet
+trigger1 = Time = 0 && Var(38)=2
+var(37) = 1
+
+[State 3000, Palfx]
+type = Palfx
+trigger1 = Time = 0 && (PrevStateNo=[1000,2999])
+Add = 155,155,155
+mul = 155,155,155
+Time = 18
+ignorehitpause = 1
+
+[State 3000, NotHitBy]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+
+[State 3000, Super]
+type = Helper
+trigger1 = Time = 15
+persistent = 0
+id = 2200
+name = "super"
+pos = 30,-62
+postype = P1
+stateno = 2000
+helpertype = normal
+supermove = 1
+keyctrl = 0
+ownpal = 1
+ignorehitpause = 1
+supermovetime = 99999
+pausemovetime = 99999
+
+[State 3000, Pause]
+type = Pause
+trigger1 = Time = 15
+time = 28
+movetime = 28
+
+[State 1500, ChangeState]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 3201
+ctrl = 0
+
+;------------------------ ダッシュ1
+[Statedef 3201]
+type    = A
+movetype = A
+physics = N
+anim = 3201
+velset = 15, -3
+ctrl = 0
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = Time = 0
+value = 5,8
+
+[State 3000, NotHitBy]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+
+[State 3010,AfterImage]
+type = AfterImage
+trigger1 = Time = 4
+time = 999
+length = 10
+palcolor = 256
+palinvertall = 0
+palbright = 20,20,30
+palcontrast = 100,100,220
+palpostbright = 0, 0, 0
+paladd = 10,10,45
+palmul = .65,.65,.85
+timegap = 1
+framegap = 2
+trans = add1
+
+[State 3010,HitDef]
+type = Hitdef
+trigger1 = Time = 0
+attr = S, HT
+animtype = Hard
+hitflag = MAF
+guardflag = M
+priority = 3,Miss
+damage = 0 ,0
+getpower = 0
+sparkno = S2020
+guard.sparkno = S2070
+sparkxy = 0,-79
+hitsound   = S3, 2
+guardsound = S4, 1
+pausetime = 12,12
+ground.slidetime = 15
+ground.type = High
+ground.velocity = 0
+guard.velocity = 0
+air.velocity = -3.5,-6
+yaccel = .5
+p2facing = 1
+p1stateno = 3210
+p2stateno = 3020
+
+[State 3010,End]
+type = ChangeState
+trigger1 = MoveGuarded
+value = 3016
+ctrl = 0
+
+[State 1111,VelSet]
+type = VelAdd
+trigger1 = Time > 0
+y = .48
+
+[State 3010,End]
+type = ChangeState
+trigger1 = Time > 0
+trigger1 = Vel Y > 0 && Pos Y >= 0
+value = 3202
+
+;------------------------ ダッシュ2
+[Statedef 3202]
+type    = S
+movetype = A
+physics = N
+anim = 3201
+velset = 15, 0
+ctrl = 0
+
+[State 1501, NoWalk]
+type = AssertSpecial
+trigger1 = 1
+flag = NoWalk
+
+[State 3010,HitDef]
+type = Hitdef
+trigger1 = Time = 0
+attr = S, HT
+animtype = Hard
+hitflag = MA
+guardflag = M
+priority = 3,Miss
+damage = 0 ,0
+getpower = 0
+sparkno = S2020
+guard.sparkno = S2070
+sparkxy = 0,-79
+hitsound   = S3, 2
+guardsound = S4, 1
+pausetime = 12,12
+ground.slidetime = 15
+ground.type = High
+ground.velocity = 0
+guard.velocity = 0
+air.velocity = -3.5,-6
+yaccel = .5
+p2facing = 1
+p1stateno = 3210
+p2stateno = 3020
+
+[State 3010,End]
+type = ChangeState
+trigger1 = MoveGuarded
+value = 3016
+ctrl = 0
+
+[State 1102,PosSet]
+type = PosSet
+trigger1 = Time = 0
+y = 0
+
+[State 3010,End]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 3203
+
+;------------------------ 停止
+[Statedef 3203]
+type = S
+movetype = I
+physics = N
+anim = 3203
+
+[State 1102,PosSet]
+type = PosSet
+trigger1 = Time = 0
+y = 0
+
+[State 3020,AfterImageTime]
+type = AfterImageTime
+trigger1 = Time = 0
+time = 0
+
+[State 1502, VelMul]
+type = VelMul
+trigger1 = 1
+x = .90
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = Time = 1
+value = 1,4
+
+[State 1502, End]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;------------------------ ヒット
+[Statedef 3210]
+type = A
+movetype = A
+physics = N
+ctrl = 0
+anim = 3210
+velset = 0,0
+poweradd = 0
+
+[State -3,Super]
+type = Helper
+trigger1 = Time = 0
+persistent = 0
+id = 2290
+name = "MAX2"
+pos = 0,0
+postype = P1
+stateno = 2290
+helpertype = normal
+keyctrl = 0
+ownpal = 1
+
+[State 3020,AfterImageTime]
+type = AfterImageTime
+trigger1 = Time = 0
+time = 0
+
+[State 3000, NotHitBy]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+
+[State 1102,PosSet]
+type = PosSet
+trigger1 = Time = 0
+y = 0
+
+[State 1200, PlayerPush]
+type = PlayerPush
+trigger1 = 1
+value = 0
+
+[State 1111,PosAdd]
+type = PosAdd
+trigger1 = Time = 0
+x = 54
+
+[State 810,TargetBind]
+type = TargetBind
+trigger1 = Time = 0
+pos = 40,0
+
+[State 810,Width]
+type = Width
+trigger1 = AnimElem =  2 && FrontEdgeDist < 50
+edge = 50,0
+
+[State 1111,VelSet]
+type = VelSet
+trigger1 = AnimElem = 2,=0
+x = .125
+y = -.5
+
+[State 3030,HitAdd]
+type = HitAdd
+trigger1 = AnimElem =  1 || AnimElem =  4 || AnimElem = 6 || AnimElem = 8 || AnimElem = 10 
+trigger2 = AnimElem = 12 || AnimElem = 14 || AnimElem = 16 || AnimElem = 18 || AnimElem = 20
+trigger3 = AnimElem = 22 || AnimElem = 24 || AnimElem = 26 || AnimElem = 28
+value = 1
+
+[State 1001, Explod]
+type = Explod
+trigger1 = AnimElem =  4,=1 || AnimElem = 8,=1 || AnimElem = 6,=1 || AnimElem = 10,=1 || AnimElem = 14,=1 
+anim = 2030
+id = 2030
+pos =39,ifelse((AnimElem =  4,=1 || AnimElem = 8,=1),-18,-22)
+postype = P1
+sprpriority = 4
+facing = 1
+bindtime = 1
+ownpal = 1
+removeongethit = 1
+
+[State 1001, Explod]
+type = Explod
+trigger1 = AnimElem =  1,=1 || AnimElem = 12,=1 || AnimElem = 16,=1 || AnimElem = 18,=1 || AnimElem = 20,=1
+trigger2 = AnimElem = 22,=1 || AnimElem = 24,=1 || AnimElem = 26,=1 || AnimElem = 28,=1
+anim = 2030
+id = 2030
+pos =ifelse((AnimElem =  1,=1 || AnimElem = 12,=1 || AnimElem = 18,=1 || AnimElem = 24,=1),0,-26),-65
+postype = P2
+sprpriority = 4
+facing = 1
+bindtime = 1
+ownpal = 1
+removeongethit = 1
+
+[State 3005, Envcolor]
+type = Envcolor
+trigger1 = AnimElem =  2 || AnimElem =  5 || AnimElem = 7 || AnimElem = 9 || AnimElem = 11 
+trigger2 = AnimElem = 13 || AnimElem = 15 || AnimElem = 17 || AnimElem = 19 || AnimElem = 21
+trigger3 = AnimElem = 23 || AnimElem = 25 || AnimElem = 27 || AnimElem = 29
+value = 255, 255, 255
+ignorehitpause = 1
+time = 1
+under = 1
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = AnimElem = 19
+value = 3,0
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = AnimElem = 21 || AnimElem = 23 || AnimElem = 25
+value = 3,1
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = AnimElem = 9 || AnimElem = 13 || AnimElem = 15 || AnimElem = 17
+value = 3,2
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = AnimElem =  2 || AnimElem =  5 || AnimElem = 7 || AnimElem = 11 || AnimElem = 27 || AnimElem = 29
+value = 3,3
+
+[State 1000, TargetState]
+type = TargetState
+trigger1 = AnimElem =  2,=1 || AnimElem =  5,=1 || AnimElem = 7,=1 || AnimElem = 9,=1 || AnimElem = 11,=1 
+trigger2 = AnimElem = 13,=1 || AnimElem = 15,=1 || AnimElem = 17,=1 || AnimElem = 19,=1 || AnimElem = 21,=1
+trigger3 = AnimElem = 23,=1 || AnimElem = 25,=1 || AnimElem = 27,=1 || AnimElem = 29,=1
+value = 3020
+
+[State 810,TargetLifeAdd]
+type = TargetLifeAdd
+trigger1 = AnimElem =  2,=1 || AnimElem =  5,=1 || AnimElem = 7,=1 || AnimElem = 9,=1 || AnimElem = 11,=1 
+trigger2 = AnimElem = 13,=1 || AnimElem = 15,=1 || AnimElem = 17,=1 || AnimElem = 19,=1 || AnimElem = 21,=1
+trigger3 = AnimElem = 23,=1 || AnimElem = 25,=1 || AnimElem = 27,=1 || AnimElem = 29,=1
+value = -28
+kill = 0
+
+[State 1000, ChangeState]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 3211
+ctrl = 0
+
+;------------------------ フィニッシュ
+[Statedef 3211]
+type = A
+movetype = A
+physics = N
+ctrl = 0
+anim = 3211
+velset = 0,0
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = AnimElem =  1,=2
+value = 3,4
+
+[State 3030,HitAdd]
+type = HitAdd
+trigger1 = AnimElem =  1,=0
+value = 1
+
+[State 1001, Explod]
+type = Explod
+trigger1 = AnimElem = 1,=1
+anim = 2030
+id = 2030
+pos =0,-65
+postype = P2
+sprpriority = 4
+facing = 1
+bindtime = 1
+ownpal = 1
+removeongethit = 1
+
+[State 3005, Envcolor]
+type = Envcolor
+trigger1 = AnimElem = 1,=2
+value = 255, 255, 255
+ignorehitpause = 1
+time = 1
+under = 1
+
+[State 810,TargetLifeAdd]
+type = TargetLifeAdd
+trigger1 = AnimElem = 1,=1
+value = -112
+
+[State 1000, TargetState]
+type = TargetState
+trigger1 = AnimElem = 1,=2
+value = 3022
+
+[State 3000, NotHitBy]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+
+[State 1200, PlayerPush]
+type = PlayerPush
+trigger1 = Time <= 12
+value = 0
+
+[State 1111,VelSet]
+type = VelSet
+trigger1 = Time = 12
+x = -3
+y = -6.5
+
+[State 1111,VelSet]
+type = VelAdd
+trigger1 = Time > 12
+y = .45
+
+[State 1101,End]
+type = ChangeState
+trigger1 = Time > 12
+trigger1 = Vel Y > 0 && Pos Y >= 0
+value = 3012
+
+;---------------------------------------------------------------------
+; ユリちょう燕舞（MAX）
+;------------------------ 開始動作
+[Statedef 3300]
+type = S
+movetype = A
+physics = S
+ctrl = 0
+anim = 3300
+velset = 0, 0
+poweradd = IfElse(Var(38)=1,-1000,-3000)
+juggle = IfElse((PrevStateNo=[1000,2999]),0,8)
+
+[State -2,PowerAdd]
+type = PowerAdd
+trigger1 = Time = 0 && Var(38) != 2
+value = -IfElse((PrevStateNo=[1000,2999]),1000,0)
+
+[State 3000,VarSet]
+type = VarSet
+trigger1 = Time = 0 && Var(25)=3
+Fv = 3
+value = .1
+
+[State 10000, VarSet(23)]
+type = VarSet
+trigger1 = Time = 0 && Var(38)=0
+var(24) = 121
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = AnimElem = 1,=0
+value = 0,27
+channel = 0
+
+[State 3000, Palfx]
+type = Palfx
+trigger1 = Time = 0 && (PrevStateNo=[1000,2999])
+Add = 155,155,155
+mul = 155,155,155
+Time = 18
+ignorehitpause = 1
+
+[State 3000, NotHitBy]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+
+[State 3000, Super]
+type = Helper
+trigger1 = Time = 2
+persistent = 0
+id = 2100
+name = "super"
+pos = 18,-84
+postype = P1
+stateno = 2000
+helpertype = normal
+supermove = 1
+keyctrl = 0
+ownpal = 1
+ignorehitpause = 1
+supermovetime = 99999
+pausemovetime = 99999
+
+[State 3000, SuperPause]
+type = Pause
+trigger1 = Time = 2 && Var(25) != 2
+time = 28
+movetime = 28
+
+[State 1500, ChangeState]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 3301
+ctrl = 0
+
+;------------------------ ダッシュ
+[Statedef 3301]
+type    = S
+movetype = A
+physics = N
+anim = 3351;3301
+velset = 0, 0
+ctrl = 0
+
+[State 1501, VelSet]
+type = VelSet
+trigger1 = Time = 0
+x = 6
+
+[State 100,1]
+type = Null;PlaySnd
+trigger1 = Time= 1 && Var(28)!=1
+value = 1, 0
+channel = 2
+loop = 1
+persistent = 0
+
+[State 1501, NoWalk]
+type = AssertSpecial
+trigger1 = 1
+flag = NoWalk
+
+[State 3010,AfterImage]
+type = AfterImage
+trigger1 = Time = 4
+time = 999
+length = 10
+palcolor = 256
+palinvertall = 0
+palbright = 20,20,30
+palcontrast = 100,100,220
+palpostbright = 0, 0, 0
+paladd = 10,10,45
+palmul = .65,.65,.85
+timegap = 1
+framegap = 2
+trans = add1
+
+[State 3010,HitDef]
+type = Hitdef
+trigger1 = Time = 0
+attr = S, HT
+animtype = Hard
+hitflag = M-
+guardflag = 
+priority = 7,Miss
+hitflag = M-
+numhits = 0
+sparkno = -1
+p1facing = 1
+p2facing = 1
+p1stateno = 3310
+p2stateno = 3320
+p2getp1state = 1
+hitsound = -1
+
+[State 3010,End]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 3302
+
+;------------------------ 停止
+[Statedef 3302]
+type = S
+movetype = I
+physics = N
+anim = 3302
+
+[State 3020,AfterImageTime]
+type = AfterImageTime
+trigger1 = Time = 0
+time = 0
+
+[State 1502, VelMul]
+type = VelMul
+trigger1 = 1
+x = .90
+
+[State 1502, End]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;------------------------ ヒット
+[Statedef 3310]
+type = A
+movetype = A
+physics = N
+ctrl = 0
+anim = 3310
+velset = 0,0
+poweradd = 0
+
+[State 3020,AfterImageTime]
+type = AfterImageTime
+trigger1 = Time = 0
+time = 0
+
+[State 1000, TargetState]
+type = TargetState
+trigger1 = Time = 0
+value = 3321
+
+[State 3910,Pause]
+type = Pause
+trigger1 = AnimElem = 3
+time = 50
+movetime = 50
+
+[State 3910,EnvColor]
+type = EnvColor
+trigger1 = AnimElem = 3
+value = 0,0,0
+time = 50
+ontop = 1
+
+[State 3910,AssertSpecial]
+type = AssertSpecial
+trigger1 = AnimElem = 3,>=0
+flag = NoFG
+
+[State 810,TargetBind]
+type = TargetBind
+trigger1 = Time = 0
+pos = 32,0
+
+[State 810,Width]
+type = Width
+trigger1 = AnimElem =  2 && FrontEdgeDist < 50
+edge = 50,0
+
+[State 3030,HitAdd]
+type = HitAdd
+trigger1 = AnimElem =  3 || AnimElem =  4 || AnimElem =  5 || AnimElem = 6
+trigger2 = AnimElem =  7 || AnimElem =  8 || AnimElem =  9 || AnimElem = 10
+trigger3 = AnimElem = 11 || AnimElem = 12 || AnimElem = 13 || AnimElem = 14
+value = 1
+
+[State 1001, Explod]
+type = Explod
+trigger1 = AnimElem = 3,=0
+anim = 2030
+id = 2030
+pos =65,-65
+postype = P1
+ontop = 1
+bindtime = -1
+ownpal = 1
+supermove = 1
+pausemovetime = -1
+ignorehitpause = 1
+
+[State 1001, Explod]
+type = Explod
+trigger1 = AnimElem = 4,=0
+anim = 2030
+id = 2030
+pos =50,-62
+postype = P1
+ontop = 1
+bindtime = -1
+ownpal = 1
+supermove = 1
+pausemovetime = -1
+ignorehitpause = 1
+
+[State 1001, Explod]
+type = Explod
+trigger1 = AnimElem = 5,=0
+anim = 2030
+id = 2030
+pos =54,-45
+postype = P1
+ontop = 1
+bindtime = -1
+ownpal = 1
+supermove = 1
+pausemovetime = -1
+ignorehitpause = 1
+
+[State 1001, Explod]
+type = Explod
+trigger1 = AnimElem = 6,=0
+anim = 2030
+id = 2030
+pos =28,-70
+postype = P1
+ontop = 1
+bindtime = -1
+ownpal = 1
+supermove = 1
+pausemovetime = -1
+ignorehitpause = 1
+
+[State 1001, Explod]
+type = Explod
+trigger1 = AnimElem = 7,=0
+anim = 2030
+id = 2030
+pos =29,-66
+postype = P1
+ontop = 1
+bindtime = -1
+ownpal = 1
+supermove = 1
+pausemovetime = -1
+ignorehitpause = 1
+
+[State 1001, Explod]
+type = Explod
+trigger1 = AnimElem = 8,=0
+anim = 2030
+id = 2030
+pos =60,-34
+postype = P1
+ontop = 1
+bindtime = -1
+ownpal = 1
+supermove = 1
+pausemovetime = -1
+ignorehitpause = 1
+
+[State 1001, Explod]
+type = Explod
+trigger1 = AnimElem = 9,=0
+anim = 2030
+id = 2030
+pos =-2,-68
+postype = P1
+ontop = 1
+bindtime = -1
+ownpal = 1
+supermove = 1
+pausemovetime = -1
+ignorehitpause = 1
+
+[State 1001, Explod]
+type = Explod
+trigger1 = AnimElem = 10,=0
+anim = 2030
+id = 2030
+pos =50,-46
+postype = P1
+ontop = 1
+bindtime = -1
+ownpal = 1
+supermove = 1
+pausemovetime = -1
+ignorehitpause = 1
+
+[State 1001, Explod]
+type = Explod
+trigger1 = AnimElem = 11,=0
+anim = 2030
+id = 2030
+pos =45,-42
+postype = P1
+ontop = 1
+bindtime = -1
+ownpal = 1
+supermove = 1
+pausemovetime = -1
+ignorehitpause = 1
+
+[State 1001, Explod]
+type = Explod
+trigger1 = AnimElem = 12,=0
+anim = 2030
+id = 2030
+pos =45,-42
+postype = P1
+ontop = 1
+bindtime = -1
+ownpal = 1
+supermove = 1
+pausemovetime = -1
+ignorehitpause = 1
+
+[State 1001, Explod]
+type = Explod
+trigger1 = AnimElem = 13,=0
+anim = 2030
+id = 2030
+pos =6,-34
+postype = P1
+ontop = 1
+bindtime = -1
+ownpal = 1
+supermove = 1
+pausemovetime = -1
+ignorehitpause = 1
+
+[State 1001, Explod]
+type = Explod
+trigger1 = AnimElem = 14,=0
+anim = 2030
+id = 2030
+pos =38,-54
+postype = P1
+ontop = 1
+bindtime = -1
+ownpal = 1
+supermove = 1
+pausemovetime = -1
+ignorehitpause = 1
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = AnimElem =  3=,1 || AnimElem =  5,=1 || AnimElem = 7,=1 || AnimElem = 9,=1 || AnimElem = 11,=1 || AnimElem = 13,=1
+value = 3,2
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = AnimElem =  4=,1 || AnimElem =  6,=1 || AnimElem = 8,=1 || AnimElem = 10,=1 || AnimElem = 12,=1 || AnimElem = 14,=1
+value = 3,3
+
+[State 1000, ChangeState]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = IfElse((Random=[0,99]),3315,3316)
+ctrl = 0
+
+;------------------------ フィニッシュ（背中Ver.）
+[Statedef 3315]
+type = S
+movetype = A
+physics = N
+ctrl = 0
+anim = 3315
+velset = 0,0
+
+[State 3910,EnvColor]
+type = EnvColor
+trigger1 = Time = 0
+value = 0,0,0
+time = 2
+ontop = 1
+
+[State 1111,PosAdd]
+type = PosAdd
+trigger1 = Time = 0
+x = -20
+
+[State -3, KO Effect]
+type = Helper
+triggerall = RoundState = 3 && !NumHelper(9997) && !NumHelper(9998) && !NumHelper(9999)
+trigger1 = NumTarget
+trigger1 = Target,Alive = 0
+stateno = 9999
+id = IfElse((Random=[0,332]),9997,IfElse((Random=[333,666]),9998,9999))
+persistent = 0
+pos = 0,0
+postype = Left
+stateno = 9999
+helpertype = normal
+keyctrl = 0
+ownpal = 1
+
+[State 1000, TargetState]
+type = TargetState
+trigger1 = Time = 0
+value = 3323
+
+[State 810,TargetLifeAdd]
+type = TargetLifeAdd
+trigger1 = Time = 0
+value = -525
+
+[State 3000, NotHitBy]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+
+[State 1111,PosAdd]
+type = PosAdd
+trigger1 = AnimTime = 0
+x = -16
+
+[State 1101,End]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;------------------------ フィニッシュ（ノーマル）
+[Statedef 3316]
+type = S
+movetype = A
+physics = N
+ctrl = 0
+anim = 3316
+velset = 0,0
+
+[State 3910,EnvColor]
+type = EnvColor
+trigger1 = Time = 0
+value = 0,0,0
+time = 2
+ontop = 1
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = AnimElem = 2,=1
+value = 0,22
+channel = 0
+
+[State 1111,PosAdd]
+type = PosAdd
+trigger1 = Time = 0
+x = -20
+
+[State -3, KO Effect]
+type = Helper
+triggerall = RoundState = 3 && !NumHelper(9997) && !NumHelper(9998) && !NumHelper(9999)
+trigger1 = NumTarget
+trigger1 = Target,Alive = 0
+stateno = 9999
+persistent = 0
+id = IfElse((Random=[0,332]),9997,IfElse((Random=[333,666]),9998,9999))
+pos = 0,0
+postype = Left
+stateno = 9999
+helpertype = normal
+keyctrl = 0
+ownpal = 1
+
+[State 1000, TargetState]
+type = TargetState
+trigger1 = Time = 0
+value = 3323
+
+[State 810,TargetLifeAdd]
+type = TargetLifeAdd
+trigger1 = Time = 0
+value = -294
+
+[State 3000, NotHitBy]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+
+[State 1111,PosAdd]
+type = PosAdd
+trigger1 = AnimTime = 0
+x = -16
+
+[State 1101,End]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;-------------------------------------------------------------------------------
+; ユリちょう燕舞（投げられ側）
+;------------------------ 1
+[Statedef 3320]
+type = S
+movetype = H
+physics = N
+ctrl = 0
+
+[State 5010, 1]
+type = ChangeAnim
+trigger1 = Time = 0
+value = 5010
+
+[State 810,AssertSpecial]
+type = AssertSpecial
+trigger1 = 1
+flag = NoAutoTurn
+
+[State 820,ChangeAnim2]
+type = SelfState
+trigger1 = AnimTime = 0
+value = 5001
+ctrl = 0
+
+;------------------------ 2
+[Statedef 3321]
+type = S
+movetype = H
+physics = N
+ctrl = 0
+
+[State 5010, 1]
+type = ChangeAnim2
+trigger1 = Time = 0
+value = 3320
+
+[State 810,AssertSpecial]
+type = AssertSpecial
+trigger1 = 1
+flag = NoAutoTurn
+
+;------------------------ 3
+[Statedef 3322]
+type    = L
+movetype= H
+physics = N
+velset = 0,0
+
+[State 1207,muteki]
+type = nothitby
+trigger1 = 1
+value = SCA
+
+[State 1207,ChangeAnim]
+type = ChangeAnim
+trigger1 = 1
+value = 5110
+
+[State 1207,PosSet]
+type = PosSet
+trigger1 = Time = 0
+y = 0
+
+[State 3910,AssertSpecial]
+type = AssertSpecial
+trigger1 = 1
+flag = NoKOSlow
+flag2 = NoKOSnd
+
+[State 3950,SelfState]
+type = SelfState
+trigger1 = Time >= 36
+value = IfElse(Alive = 1,5120,5150)
+
+;------------------------ 4
+[Statedef 3323]
+type    = L
+movetype= H
+physics = N
+velset = 0,0
+
+[State 1207,muteki]
+type = nothitby
+trigger1 = 1
+value = SCA
+
+[State 1207,ChangeAnim]
+type = ChangeAnim
+trigger1 = 1
+value = 5110
+
+[State 1207,PosSet]
+type = PosSet
+trigger1 = Time = 0
+y = 0
+
+[State 3910,AssertSpecial]
+type = AssertSpecial
+trigger1 = 1
+flag = NoKOSlow
+flag2 = NoKOSnd
+
+[State 3950,SelfState]
+type = SelfState
+trigger1 = Time >= IfElse(Alive = 1,36,100)
+value = IfElse(Alive = 1,5120,5150)
+
+;---------------------------------------------------------------------------
+; ユリちょうチョーップ！(MAX2)
+;------------------------ 開始動作
+[Statedef 3500]
+type = S
+movetype = A
+physics = S
+ctrl = 0
+anim = 3500
+velset = 0, 0
+poweradd = IfElse(Var(38)=2,0,IfElse(Var(38)=1,-1000,-3000))
+juggle = IfElse((PrevStateNo=[1000,2999]),0,8)
+
+[State 220, Position]
+type = PosSet
+trigger1 = Time = 0
+y = 0
+
+[State 170, 1]
+type = NotHitBy
+trigger1 = Time = 0
+value = SCA
+time = 77
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = AnimElem = 2,=0
+value = 0,27
+channel = 0
+
+[State -2,PowerAdd]
+type = PowerAdd
+trigger1 = Time = 0 && Var(38) != 2
+value = -IfElse((PrevStateNo=[1000,2999]),1000,0)
+
+[State 3000,VarSet]
+type = VarSet
+trigger1 = Time = 0 && Var(25)=3 && Var(38)=1
+Fv = 3
+value = .1
+
+[State 10000, VarSet(23)]
+type = VarSet
+trigger1 = Time = 0 && Var(38)=0
+var(24) = 121
+
+[State 10000, VarSet(23)]
+type = VarSet
+trigger1 = Time = 0 && Var(38)=2
+var(37) = 1
+
+[State 3000, Palfx]
+type = Palfx
+trigger1 = Time = 0 && (PrevStateNo=[1000,2999])
+Add = 155,155,155
+mul = 155,155,155
+Time = 18
+ignorehitpause = 1
+
+[State 3000, NotHitBy]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+
+[State 3000, Super]
+type = Helper
+trigger1 = Time = 15
+persistent = 0
+id = 2200
+name = "super"
+pos = 30,-62
+postype = P1
+stateno = 2000
+helpertype = normal
+supermove = 1
+keyctrl = 0
+ownpal = 1
+ignorehitpause = 1
+supermovetime = 99999
+pausemovetime = 99999
+
+[State 3000, Pause]
+type = Pause
+trigger1 = Time = 15
+time = 28
+movetime = 28
+
+[State -3,Super]
+type = Helper
+trigger1 = AnimElem = 7
+persistent = 0
+id = 2290
+name = "MAX2"
+pos = 0,0
+postype = P1
+stateno = 2290
+helpertype = normal
+keyctrl = 0
+ownpal = 1
+
+[State 900, 0]
+type = PosAdd
+trigger1 = AnimElem = 7
+x = (P2dist X)-15
+y = -225
+
+[State 920, 0]
+type = Posfreeze
+trigger1 = AnimElemTime(7) >= 0
+trigger1 = AnimElemTime(8) < 0
+
+[State 1100, Velocity]
+type = VelSet
+trigger1 = AnimElemTime(8) = 0
+y = 15
+
+[State 1100, StateType]
+type = StateTypeSet
+trigger1 = AnimElem = 7
+StateType = A
+physics = N
+
+[State 1100, Velocity]
+type = playerpush
+trigger1 = 1
+value = 0
+
+[State 3000, AfterImage]
+type = AfterImage
+trigger1 = Time = 1
+time = 999
+TimeGap  = 3
+FrameGap = 4
+length = 10
+PalBright = 1,1,1
+PalContrast =  150,50,50
+PalAdd = 0,0,0
+PalMul = 1,1,1
+trans = add1
+
+[State 191, Cloth]
+type = Helper
+trigger1 = AnimElem = 6,=28
+ID = 3505
+stateno = 3505
+postype = p1
+pos = 0,0
+name = "misogi1"
+
+[State 191, Cloth]
+type = Helper
+trigger1 = AnimElem = 6,=28
+ID = 3506
+stateno = 3506
+postype = p1
+pos = 0,0
+name = "misogi2"
+
+[State 1200, 1]
+type = HitDef
+trigger1 = AnimElem = 9
+attr = A, HA
+animtype  = UP
+hitflag = MAF
+guardflag = HA 
+hitonce = 1
+pausetime = 0,12
+guard.pausetime = 12,13
+sparkno = S2030
+guard.sparkno = S2070
+sparkxy = 0,-30
+hitsound   = S3,4
+guardsound = S4,1
+damage    = IfElse(Var(16)=1,525,490),61
+ground.type = low
+ground.slidetime = 14
+ground.hittime  = 14
+guard.ctrltime = 30
+ground.velocity = 0,10
+guard.velocity = 0
+ground.cornerpush.veloff = 0
+air.cornerpush.veloff = 0
+kill = 1
+fall = 1
+yaccel = .45
+air.fall = 1
+fall.recover = 0
+air.recover = 0
+fall.envshake.time = 15
+fall.envshake.freq = 60
+fall.envshake.ampl = -4
+down.bounce = 0
+
+[State 1506, TargetState]
+type = TargetState
+trigger1 = NumTarget
+trigger1 = Target,StateType != A
+trigger1 = MoveHit
+value = 3550
+ignorehitpause = 1
+persistent = 0
+
+[State 1100, ChangeState]
+type = ChangeState
+trigger1 = Time > 0 && MoveHit
+trigger1 = Pos Y >= 0 && Vel Y > 0
+value = 3501
+
+[State 1100, ChangeState]
+type = ChangeState
+trigger1 = Time > 0 && MoveHit!
+trigger1 = Pos Y >= 0 && Vel Y > 0
+value = 3502
+
+;------------------------ ヒット着地
+[Statedef 3501]
+type = S
+movetype = I
+physics = S
+anim = 3501
+velset = 0, 0
+
+[State 1020,Explod]
+type = Explod
+trigger1 = Time = 0
+anim = 2600
+pos = 0, 0
+postype = P2
+sprpriority = -2
+bindtime = 1
+ownpal = 1
+ignorehitpause = 1
+
+[State 1020,Explod]
+type = Explod
+trigger1 = Time = 0
+anim = 2650
+pos = 0, 0
+postype = P2
+sprpriority = 2
+bindtime = 1
+ownpal = 1
+ignorehitpause = 1
+
+[State 1000, Spark]
+type = Explod
+trigger1 = Time = 0
+Anim = 3511
+pos = 20, 0
+postype = p1
+ownpal = 1
+bindtime = 1
+pausemovetime = -1
+supermove = 1
+ignorehitpause = 1
+sprpriority = 3
+
+[State 1000, Spark]
+type = Explod
+trigger1 = Time = 1
+Anim = 3510
+pos = 20, 0
+postype = p1
+ownpal = 1
+bindtime = 1
+pausemovetime = -1
+supermove = 1
+ignorehitpause = 1
+sprpriority = 5
+
+[State 1102,PosSet]
+type = PosSet
+trigger1 = Time = 0
+y = 0
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = AnimElem = 7,=1
+value = 0,22
+channel = 0
+
+[State -2,PlaySnd]
+type = PlaySnd
+trigger1 = Time = 1
+value = 5, 13
+
+[State 52, RemoveAfterImage]
+type = AfterImageTime
+trigger1 = Time = 0
+time = 0
+
+[State 1102,End]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;------------------------ ガード着地
+[Statedef 3502]
+type = S
+movetype = I
+physics = S
+anim = 3502
+velset = 0, 0
+
+[State 1000, Spark]
+type = Explod
+trigger1 = Time = 0
+Anim = 3511
+pos = 20, 0
+postype = p1
+ownpal = 1
+bindtime = 1
+pausemovetime = -1
+supermove = 1
+ignorehitpause = 1
+sprpriority = 3
+
+[State 1000, Spark]
+type = Explod
+trigger1 = Time = 1
+Anim = 3510
+pos = 20, 0
+postype = p1
+ownpal = 1
+bindtime = 1
+pausemovetime = -1
+supermove = 1
+ignorehitpause = 1
+sprpriority = 5
+
+[State 1102,PosSet]
+type = PosSet
+trigger1 = Time = 0
+y = 0
+
+[State -2,PlaySnd]
+type = PlaySnd
+trigger1 = Time = 1
+value = 5, 13
+
+[State 52, RemoveAfterImage]
+type = AfterImageTime
+trigger1 = Time = 0
+time = 0
+
+[State 1102,End]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+;禊残像
+[Statedef 3505]
+ctrl = 0
+anim = 3505
+sprpriority = 5
+velset = 0,0
+
+[State 1100, Velocity]
+type = VelSet
+trigger1 = Time = 0
+x = -1.5
+
+[State 1100, Velocity]
+type = VelAdd
+trigger1 = Time >= 0
+x = -0.05
+
+[State 8200, Assert]
+type = AssertSpecial
+trigger1 = Time > 2
+flag = Invisible
+
+[State 8200, Transparency]
+type = AfterImage
+trigger1 = Time > 2
+time = 5
+framegap = 1
+length = 2
+PalAdd = 0, 0, 0
+PalMul = 1, 1, 1
+PalContrast = 250-(time*10), 250-(time*10), 250-(time*10)
+trans = add
+
+[State 8200, Destroy]
+type = DestroySelf
+trigger1 = Time = 25
+
+;---------------------------------------------------------------------------
+;禊残像2
+[Statedef 3506]
+ctrl = 0
+anim = 3505
+sprpriority = 5
+velset = 0,0
+
+[State 1100, Velocity]
+type = VelSet
+trigger1 = Time = 0
+x = 1.5
+
+[State 1100, Velocity]
+type = VelAdd
+trigger1 = Time >= 0
+x = 0.05
+
+[State 8200, Assert]
+type = AssertSpecial
+trigger1 = Time > 2
+flag = Invisible
+
+[State 8200, Transparency]
+type = AfterImage
+trigger1 = Time > 2
+time = 5
+framegap = 1
+length = 2
+PalAdd = 0, 0, 0
+PalMul = 1, 1, 1
+PalContrast = 250-(time*10), 250-(time*10), 250-(time*10)
+trans = add
+
+[State 8200, Destroy]
+type = DestroySelf
+trigger1 = Time = 25
+
+;---------------------------------------------------------------------------
+;禊（相手）（地上）
+;------------------------ 相手動作１
+[Statedef 3550]
+type    = S
+movetype= H
+physics = N
+velset = 0,0
+
+[State 1207,PosSet]
+type = PosSet
+trigger1 = Time = 0
+y = 0
+
+[State 1206,ChangeAnim]
+type = ChangeAnim
+trigger1 = Time = 0
+value = 5012
+
+[State 1207,muteki]
+type = nothitby
+trigger1 = 1
+value = SCA
+
+[State 1206,ChangeAnim]
+type = ChangeAnim
+trigger1 = Time > 0
+value = anim
+
+[State 1206,ChangeState]
+type = ChangeState
+trigger1 = HitShakeOver
+value = 3551
+
+;------------------------ 相手動作２
+[Statedef 3551]
+type    = L
+movetype= H
+physics = N
+velset = 0,0
+
+[State 1207,muteki]
+type = nothitby
+trigger1 = 1
+value = SCA
+
+[State 1207, Var]
+type = VarSet
+trigger1 = Time = 0
+sysvar(1) = 0
+
+[State 5101, 1]
+type = HitFallSet
+trigger1 = Time = 0
+value = 0
+
+[State 1207,ChangeAnim]
+type = ChangeAnim
+triggerall = time = 0
+trigger1 = SelfAnimExist(5102)
+value = 5102
+
+[State 1207,ChangeAnim]
+type = ChangeAnim
+triggerall = time = 0
+trigger1 = SelfAnimExist(5101)
+trigger1 = !SelfAnimExist(5102)
+value = 5101
+
+[State 1207,ChangeAnim]
+type = ChangeAnim
+triggerall = time = 0
+trigger1 = !SelfAnimExist(5101)
+trigger1 = !SelfAnimExist(5102)
+value = 5100
+
+[State 1207,PosSet]
+type = PosSet
+trigger1 = Time = 0
+y = 0
+
+[State 1207,VelMul]
+type = VelMul
+trigger1 = Time = 0
+x = 0.75
+
+[State 1207,ChangeState]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 3352
+
+;------------------------ 相手動作３
+[Statedef 3352]
+type    = L
+movetype= H
+physics = N
+
+[State 5101, 1] ;Coming hit ground anim (normal)
+type = ChangeAnim
+triggerall = time = 0
+trigger1 = anim != [5101,5109]
+trigger2 = !SelfAnimExist(5160 + (anim % 10))
+value = 5160
+
+[State 5101, 2] ;Coming hit ground anim (for hit up)
+type = ChangeAnim
+triggerall = time = 0
+trigger1 = anim = [5101,5109]
+trigger1 = SelfAnimExist(5160 + (anim % 10))
+value = 5160 + (anim % 10)
+
+[State 5101, 4]
+type = PosSet
+trigger1 = 1
+y = 20
+
+[State 5101, 6] ;Hit ground
+type = selfState
+trigger1 = Time >= 10
+value = 5110
+
+;---------------------------------------------------------------------------
+;禊（相手）（空中）
+[Statedef 3551]
+StateType = A
+movetype = H
+physics = N
+ctrl = 0
+velset = ifelse(P2dist X < 0, 4.5, -4.5),15
+
+[State 920, 0]
+type = Posfreeze
+trigger1 = Time < 5
+
+[State 1100, Velocity]
+type = VelAdd
+trigger1 = Time >= 5
+y = 0.5
+
+[State 3450,1]
+type = ChangeAnim2
+trigger1 = Time = 0
+value = 3551
+
+[State 3450,4]
+type = SelfState
+trigger1 = Pos Y >= 0 && Vel Y > 0
+value = 5100
+

@@ -1,0 +1,77 @@
+;-------------------------------------------------------------------------------
+; Round End Flash - Last round
+[Statedef 9803]
+type    = S
+physics = N
+anim = 9999;empty sprite
+ctrl = 0
+
+[State 9803, KOED Pause Effect]
+type = Pause
+triggerall = timemod = 3,0
+trigger1 = time < 110
+trigger2 = enemy(0), NumHelper(8999) = 1
+trigger3 = parent, NumHelper(8999) = 1
+time = 2
+movetime = 2
+pausebg = 0
+
+[State 9803, Flash Black]
+type = Envcolor
+trigger1 = time = [0,8]
+value = 0,0,0;black
+time = 1
+under = 1
+
+[State 9803, Flash Red]
+type = Envcolor
+trigger1 = time = [9,17]
+trigger2 = time = [27,35]
+trigger3 = time = [45,53]
+value = 255,0,0;red
+time = 1
+under = 1
+
+[State 9803, Flash White]
+type = Envcolor
+trigger1 = time = [18,26]
+trigger2 = time = [36,44]
+trigger3 = time >= 54
+value = 255,255,255;white
+time = 1
+under = 1-(time >= 151)
+
+[State 9803, Hide FG & LifeBar]
+type = AssertSpecial
+trigger1 = 1
+flag = noFG
+flag2 = nobardisplay
+
+[State 9803, Fade In]
+type = AllPalfx
+trigger1 = time = 71
+sinadd = 255,255,255,320
+time = 80
+
+[State 9803, Stay White]
+type = AllPalfx
+trigger1 = parent, stateno != 181
+trigger1 = NumHelper(8500) = 0
+trigger1 = time >= 151
+add = 255,255,255
+time = 1
+
+[State 0, RemoveExplod]
+type = RemoveExplod
+trigger1 = time = 0
+id = 9840
+
+[State 9803, Stop HitSound]
+type = stopsnd
+trigger1 = time = 0
+channel = 15
+
+[State 9803, StopBgMusic]
+type = AssertSpecial
+trigger1 = time > 20
+flag = nomusic

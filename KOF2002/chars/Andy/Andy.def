@@ -1,0 +1,34 @@
+;***************************************************************************;
+;******************* Created in Fighter Factory Ultimate *******************;
+;*******************      http://www.virtualltek.com     *******************;
+;***************************************************************************;
+
+[Info]
+name ="Andy Bogard"
+displayname ="Andy"
+versiondate =07,02,2008
+mugenversion =04,01,2001
+author ="David Demianoff,119way"
+pal.defaults =1,2,3,4
+
+[Files]
+sprite =andy.sff
+anim =andy.air
+sound =andy.snd
+cmd =andy.cmd
+cns =andy.cns
+stcommon =common1.cns
+st =andy.cns
+pal1=andy1.act
+pal2=andy2.act
+pal3=andy4.act
+pal4=andy3.act
+pal5=andy5.act
+pal6=andy6.act
+st1=attacks.cns
+st2=supers.cns
+st3=hypers.cns
+
+[Arcade]
+intro.storyboard = 
+ending.storyboard =ending.def

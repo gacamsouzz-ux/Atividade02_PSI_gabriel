@@ -1,0 +1,2945 @@
+[Statedef -2]
+
+;【Config】
+;設定の変更はここで行ってください。
+
+[State -2, パワーゲージ表示]
+type = varset
+trigger1 = 1
+fvar(30) = 1; 【1で表示、0で非表示】
+;パワーゲージの表示の有無を切り替えます。
+;タッグ等でゲージが邪魔になった時にでも。
+;非表示時は、MAX発動ゲージがキャラ固定に切り替わります。
+
+[State -2, AILv表示]
+type = varset
+trigger1 = 1
+fvar(31) = 1; 【1で表示、0で非表示】
+;AILvの表示の有無を切り替えます。
+;これは特に消す必要性はないと思いますが一応。
+
+[State -2, MAX2背景表示]
+type = varset
+trigger1 = 1
+fvar(32) = 1; 【1で全域表示、2でライフバー表示、0で非表示】
+;sprpriorityの値をいくら弄っても
+;ライフバーが見えなくなってしまうため、設定出来るようにしときます。
+;2を選択するとライフバーが見えるように位置が下にずれます。
+;アドオンによっては位置がズレると思うのでその場合はMax2Envで検索して直接弄ってください。
+
+[State -2, 攻撃力変更（通常技）]
+type = varset
+trigger1 = 1
+fvar(35) = 100.0;(%)
+
+[State -2, 攻撃力変更（投げ技）]
+type = varset
+trigger1 = 1
+fvar(36) = 100.0;(%)
+
+[State -2, 攻撃力変更（必殺技）]
+type = varset
+trigger1 = 1
+fvar(37) = 100.0;(%)
+
+[State -2, 攻撃力変更（超必殺技）]
+type = varset
+trigger1 = 1
+fvar(38) = 100.0;(%)
+
+
+;以下の記述は弄らない用に
+;==================================================================
+;==================================================================
+;==================================================================
+
+;12Pカラー用
+[State -2];当身無効
+type = SelfState
+triggerall = PalNo = 12
+triggerall = MoveReversed
+trigger1 = !IsHelper
+value = 150 + (StateType = C)*2 + (StateType = A)*4
+ignorehitpause = 1
+
+[State -2];当身無効
+type = DestroySelf
+triggerall = MoveReversed
+trigger1 = IsHelper
+ignorehitpause = 1
+
+[State -2];ダウン時無敵
+type = NotHitBy
+triggerall = PalNo = 12
+trigger1 = StateType = L
+value = SCA
+time = 1
+ignorehitpause = 1
+
+[State -2];投げ無効
+type = NotHitBy
+trigger1 = PalNo = 12
+value = ,AT
+time = 1
+ignorehitpause = 1
+
+[State -2];パワー自動回復
+type = PowerAdd
+trigger1 = PalNo = 12
+trigger1 = RoundState = 2
+trigger1 = GameTime%2 = 1
+value = 2
+
+[State -2];瀕死時防御力上昇
+type = DefenceMulSet
+trigger1 = PalNo = 12
+trigger1 = var(53)
+value = 0.5
+ignorehitpause = 1
+
+[State -2];瀕死時防御力上昇
+type = LifeAdd
+trigger1 = PalNo = 12
+trigger1 = Life > 20
+trigger1 = var(53)
+trigger1 = GetHitVar(hitcount) < 2
+trigger1 = GetHitVar(damage) > 0
+value = GetHitVar(damage)*0.5
+
+[State -2];瀕死時パワーゲージMAX
+type = PowerSet
+trigger1 = PalNo = 12
+trigger1 = RoundState = 2
+trigger1 = var(53)
+value = PowerMax
+ignorehitpause = 1
+
+[State -2];ガード削り無効
+type = LifeAdd
+triggerall = PalNo = 12
+trigger1 = GetHitVar(damage) > 0
+trigger1 = GetHitVar(guarded) = 1
+value = GetHitVar(damage)
+
+【Common】
+
+;================================================
+;EnemyNear（調整中）
+
+[State -2];非タッグ時
+type = VarSet
+triggerall = NumPartner = 0
+trigger1 = NumEnemy = 1
+trigger2 = NumEnemy = 2
+trigger2 = EnemyNear(0),Life > 0
+var(2) = 0
+ignorehitpause = 1
+
+[State -2];非タッグ時
+type = VarSet
+triggerall = NumPartner = 0
+trigger1 = NumEnemy = 2
+trigger1 = EnemyNear(0),Life <= 0
+var(2) = 1
+ignorehitpause = 1
+
+[State -2];タッグ時、敵が1人（通常時）
+type = null;VarSet
+triggerall = NumPartner = 1
+triggerall = NumEnemy = 1
+trigger1 = 0
+
+
+;================================================
+;P2BodyDist X
+
+[State -2];地対地
+type = VarSet
+trigger1 = StateType != A
+trigger1 = EnemyNear(var(2)),StateType != A
+fvar(17) = fvar(18) - (Const(size.ground.front) + EnemyNear(var(2)),Const(size.ground.front))
+ignorehitpause = 1
+
+
+[State -2];空対地
+type = VarSet
+trigger1 = StateType = A
+trigger1 = EnemyNear(var(2)),StateType != A
+fvar(17) = fvar(18) - (Const(size.air.front) + EnemyNear(var(2)),Const(size.ground.front))
+ignorehitpause = 1
+
+
+[State -2];地対空
+type = VarSet
+trigger1 = StateType != A
+trigger1 = EnemyNear(var(2)),StateType = A
+fvar(17) = fvar(18) - (Const(size.ground.front) + EnemyNear(var(2)),Const(size.air.front))
+ignorehitpause = 1
+
+
+[State -2];地対空
+type = VarSet
+trigger1 = StateType != A
+trigger1 = EnemyNear(var(2)),StateType = A
+fvar(17) = fvar(18) - (Const(size.ground.front) + EnemyNear(var(2)),Const(size.air.front))
+ignorehitpause = 1
+
+
+;================================================
+;P2Dist X
+
+[State -2]
+type = VarSet
+trigger1 = Facing = 1
+fvar(18) = Floor((-Pos X + EnemyNear(var(2)),Pos X))
+ignorehitpause = 1
+
+[State -2]
+type = VarSet
+trigger1 = Facing = -1
+fvar(18) = Floor((Pos X - EnemyNear(var(2)),Pos X))
+ignorehitpause = 1
+
+
+;================================================
+;P2BodyDist Y
+
+[State -2]
+type = VarSet
+trigger1 = 1
+fvar(19) = EnemyNear(var(2)),Pos Y - Pos Y
+ignorehitpause = 1
+
+
+;================================================
+;キャラ固有ID決定
+
+[State -2, AI起動用ヘルパーID1]
+Type = VarSet
+Triggerall = RoundState = [1,2]
+Triggerall = !var(27)
+;1vs1で同キャラが存在しない時
+Trigger1 = NumPartner = 0 && NumEnemy = 1
+Trigger1 = !(Enemy,AuthorName = "fxm508" && Enemy,Name = "RUGAL")
+;1vs1で同キャラ、IDが小さい時
+Trigger2 = NumPartner = 0 && NumEnemy = 1
+Trigger2 = Enemy,AuthorName = "fxm508" && Enemy,Name = "RUGAL"
+Trigger2 = ID < Enemy,ID
+;2vs1で同キャラが存在しない時
+Trigger3 = NumPartner = 1 && NumEnemy = 1
+Trigger3 = !(Partner,AuthorName = "fxm508" && Partner,Name = "RUGAL")
+Trigger3 = !(Enemy,AuthorName = "fxm508" && Enemy,Name = "RUGAL")
+;2vs1でパートナーが同キャラ、IDが小さい時
+Trigger4 = NumPartner = 1 && NumEnemy = 1
+Trigger4 = Partner,AuthorName = "fxm508" && Partner,Name = "RUGAL"
+Trigger4 = !(Enemy,AuthorName = "fxm508" && Enemy,Name = "RUGAL")
+Trigger4 = ID < Partner,ID
+;2vs1で敵が同キャラ、IDが小さい時
+Trigger5 = NumPartner = 1 && NumEnemy = 1
+Trigger5 = !(Partner,AuthorName = "fxm508" && Partner,Name = "RUGAL")
+Trigger5 = Enemy,AuthorName = "fxm508" && Enemy,Name = "RUGAL"
+Trigger5 = ID < Enemy,ID
+;2vs1で全員が同キャラ、IDが最小の時
+Trigger6 = NumPartner = 1 && NumEnemy = 1
+Trigger6 = Partner,AuthorName = "fxm508" && Partner,Name = "RUGAL"
+Trigger6 = Enemy,AuthorName = "fxm508" && Enemy,Name = "RUGAL"
+Trigger6 = ID < Partner,ID
+Trigger6 = ID < Enemy,ID
+;1vs2で同キャラが存在しない時
+Trigger7 = NumPartner = 0 && NumEnemy = 2
+Trigger7 = !(Enemy(0),AuthorName = "fxm508" && Enemy(0),Name = "RUGAL")
+Trigger7 = !(Enemy(1),AuthorName = "fxm508" && Enemy(1),Name = "RUGAL")
+;1vs2で敵0が同キャラ、IDが小さい時
+Trigger8 = NumPartner = 0 && NumEnemy = 2
+Trigger8 = Enemy(0),AuthorName = "fxm508" && Enemy(0),Name = "RUGAL"
+Trigger8 = !(Enemy(1),AuthorName = "fxm508" && Enemy(1),Name = "RUGAL")
+Trigger8 = ID < Enemy(0),ID
+;1vs2で敵1が同キャラ、IDが小さい時
+Trigger9 = NumPartner = 0 && NumEnemy = 2
+Trigger9 = !(Enemy(0),AuthorName = "fxm508" && Enemy(0),Name = "RUGAL")
+Trigger9 = Enemy(1),AuthorName = "fxm508" && Enemy(1),Name = "RUGAL"
+Trigger9 = ID < Enemy(1),ID
+;1vs2で全員が同キャラ、IDが最小の時
+Trigger10 = NumPartner = 0 && NumEnemy = 2
+Trigger10 = Enemy(0),AuthorName = "fxm508" && Enemy(0),Name = "RUGAL"
+Trigger10 = Enemy(1),AuthorName = "fxm508" && Enemy(1),Name = "RUGAL"
+Trigger10 = ID < Enemy(0),ID
+Trigger10 = ID < Enemy(1),ID
+;2vs2で同キャラが存在しない時
+Trigger11 = NumPartner = 1 && NumEnemy = 2
+Trigger11 = !(Partner,AuthorName = "fxm508" && Partner,Name = "RUGAL")
+Trigger11 = !(Enemy(0),AuthorName = "fxm508" && Enemy(0),Name = "RUGAL")
+Trigger11 = !(Enemy(1),AuthorName = "fxm508" && Enemy(1),Name = "RUGAL")
+;2vs2でパートナーが同キャラ、IDが小さい時
+Trigger12 = NumPartner = 1 && NumEnemy = 2
+Trigger12 = Partner,AuthorName = "fxm508" && Partner,Name = "RUGAL"
+Trigger12 = !(Enemy(0),AuthorName = "fxm508" && Enemy(0),Name = "RUGAL")
+Trigger12 = !(Enemy(1),AuthorName = "fxm508" && Enemy(1),Name = "RUGAL")
+Trigger12 = ID < Partner,ID
+;2vs2で敵0が同キャラ、IDが小さい時
+Trigger13 = NumPartner = 1 && NumEnemy = 2
+Trigger13 = !(Partner,AuthorName = "fxm508" && Partner,Name = "RUGAL")
+Trigger13 = Enemy(0),AuthorName = "fxm508" && Enemy(0),Name = "RUGAL"
+Trigger13 = !(Enemy(1),AuthorName = "fxm508" && Enemy(1),Name = "RUGAL")
+Trigger13 = ID < Enemy(0),ID
+;2vs2で敵1が同キャラ、IDが小さい時
+Trigger14 = NumPartner = 1 && NumEnemy = 2
+Trigger14 = !(Partner,AuthorName = "fxm508" && Partner,Name = "RUGAL")
+Trigger14 = !(Enemy(0),AuthorName = "fxm508" && Enemy(0),Name = "RUGAL")
+Trigger14 = Enemy(1),AuthorName = "fxm508" && Enemy(1),Name = "RUGAL"
+Trigger14 = ID < Enemy(1),ID
+;2vs2でパートナーと敵(0)が同キャラ、IDが最小の時
+Trigger15 = NumPartner = 1 && NumEnemy = 2
+Trigger15 = Partner,AuthorName = "fxm508" && Partner,Name = "RUGAL"
+Trigger15 = Enemy(0),AuthorName = "fxm508" && Enemy(0),Name = "RUGAL"
+Trigger15 = !(Enemy(1),AuthorName = "fxm508" && Enemy(1),Name = "RUGAL")
+Trigger15 = ID < Partner,ID
+Trigger15 = ID < Enemy(0),ID
+;2vs2でパートナーと敵(1)が同キャラ、IDが最小の時
+Trigger16 = NumPartner = 1 && NumEnemy = 2
+Trigger16 = Partner,AuthorName = "fxm508" && Partner,Name = "RUGAL"
+Trigger16 = !(Enemy(0),AuthorName = "fxm508" && Enemy(0),Name = "RUGAL")
+Trigger16 = Enemy(1),AuthorName = "fxm508" && Enemy(1),Name = "RUGAL"
+Trigger16 = ID < Partner,ID
+Trigger16 = ID < Enemy(1),ID
+;2vs2で敵(0)と敵(1)が同キャラ、IDが最小の時
+Trigger17 = NumPartner = 1 && NumEnemy = 2
+Trigger17 = !(Partner,AuthorName = "fxm508" && Partner,Name = "RUGAL")
+Trigger17 = Enemy(0),AuthorName = "fxm508" && Enemy(0),Name = "RUGAL"
+Trigger17 = Enemy(1),AuthorName = "fxm508" && Enemy(1),Name = "RUGAL"
+Trigger17 = ID < Enemy(0),ID
+Trigger17 = ID < Enemy(1),ID
+;2vs2で全員が同キャラ、IDが最小の時
+Trigger18 = NumPartner = 1 && NumEnemy = 2
+Trigger18 = Partner,AuthorName = "fxm508" && Partner,Name = "RUGAL"
+Trigger18 = Enemy(0),AuthorName = "fxm508" && Enemy(0),Name = "RUGAL"
+Trigger18 = Enemy(1),AuthorName = "fxm508" && Enemy(1),Name = "RUGAL"
+Trigger18 = ID < Partner,ID
+Trigger18 = ID < Enemy(0),ID
+Trigger18 = ID < Enemy(1),ID
+var(27) = 21250
+
+
+[State -2, AI起動用ヘルパーID2]
+Type = VarSet
+Triggerall = RoundState = [1,2]
+Triggerall = !var(27)
+;1vs1で同キャラ、IDが小さい時
+Trigger1 = NumPartner = 0 && NumEnemy = 1
+Trigger1 = Enemy,AuthorName = "fxm508" && Enemy,Name = "RUGAL"
+Trigger1 = ID > Enemy,ID
+;2vs1でパートナーが同キャラ、IDが大きい時
+Trigger2 = NumPartner = 1 && NumEnemy = 1
+Trigger2 = Partner,AuthorName = "fxm508" && Partner,Name = "RUGAL"
+Trigger2 = !(Enemy,AuthorName = "fxm508" && Enemy,Name = "RUGAL")
+Trigger2 = ID > Partner,ID
+;2vs1で敵が同キャラ、IDが大きい時
+Trigger3 = NumPartner = 1 && NumEnemy = 1
+Trigger3 = !(Partner,AuthorName = "fxm508" && Partner,Name = "RUGAL")
+Trigger3 = Enemy,AuthorName = "fxm508" && Enemy,Name = "RUGAL"
+Trigger3 = ID > Enemy,ID
+;2vs1で全員が同キャラ、IDが2番目の時
+Trigger4 = NumPartner = 1 && NumEnemy = 1
+Trigger4 = Partner,AuthorName = "fxm508" && Partner,Name = "RUGAL"
+Trigger4 = Enemy,AuthorName = "fxm508" && Enemy,Name = "RUGAL"
+Trigger4 = (ID < Partner,ID && ID > Enemy,ID) || (ID > Partner,ID && ID < Enemy,ID)
+;1vs2で敵0が同キャラ、IDが大きい時
+Trigger5 = NumPartner = 0 && NumEnemy = 2
+Trigger5 = Enemy(0),AuthorName = "fxm508" && Enemy(0),Name = "RUGAL"
+Trigger5 = !(Enemy(1),AuthorName = "fxm508" && Enemy(1),Name = "RUGAL")
+Trigger5 = ID > Enemy(0),ID
+;1vs2で敵1が同キャラ、IDが大きい時
+Trigger6 = NumPartner = 0 && NumEnemy = 2
+Trigger6 = !(Enemy(0),AuthorName = "fxm508" && Enemy(0),Name = "RUGAL")
+Trigger6 = Enemy(1),AuthorName = "fxm508" && Enemy(1),Name = "RUGAL"
+Trigger6 = ID > Enemy(1),ID
+;1vs2で全員が同キャラ、IDが2番目の時
+Trigger7 = NumPartner = 0 && NumEnemy = 2
+Trigger7 = Enemy(0),AuthorName = "fxm508" && Enemy(0),Name = "RUGAL"
+Trigger7 = Enemy(1),AuthorName = "fxm508" && Enemy(1),Name = "RUGAL"
+Trigger7 = (ID < Enemy(0),ID && ID > Enemy(1),ID) || (ID > Enemy(0),ID && ID < Enemy(1),ID)
+;2vs2でパートナーが同キャラ、IDが大きい時
+Trigger8 = NumPartner = 1 && NumEnemy = 2
+Trigger8 = Partner,AuthorName = "fxm508" && Partner,Name = "RUGAL"
+Trigger8 = !(Enemy(0),AuthorName = "fxm508" && Enemy(0),Name = "RUGAL")
+Trigger8 = !(Enemy(1),AuthorName = "fxm508" && Enemy(1),Name = "RUGAL")
+Trigger8 = ID > Partner,ID
+;2vs2で敵0が同キャラ、IDが大きい時
+Trigger9 = NumPartner = 1 && NumEnemy = 2
+Trigger9 = !(Partner,AuthorName = "fxm508" && Partner,Name = "RUGAL")
+Trigger9 = Enemy(0),AuthorName = "fxm508" && Enemy(0),Name = "RUGAL"
+Trigger9 = !(Enemy(1),AuthorName = "fxm508" && Enemy(1),Name = "RUGAL")
+Trigger9 = ID > Enemy(0),ID
+;2vs2で敵1が同キャラ、IDが大きい時
+Trigger10 = NumPartner = 1 && NumEnemy = 2
+Trigger10 = !(Partner,AuthorName = "fxm508" && Partner,Name = "RUGAL")
+Trigger10 = !(Enemy(0),AuthorName = "fxm508" && Enemy(0),Name = "RUGAL")
+Trigger10 = Enemy(1),AuthorName = "fxm508" && Enemy(1),Name = "RUGAL"
+Trigger10 = ID > Enemy(1),ID
+;2vs2でパートナーと敵(0)が同キャラ、IDが2番目の時
+Trigger11 = NumPartner = 1 && NumEnemy = 2
+Trigger11 = Partner,AuthorName = "fxm508" && Partner,Name = "RUGAL"
+Trigger11 = Enemy(0),AuthorName = "fxm508" && Enemy(0),Name = "RUGAL"
+Trigger11 = !(Enemy(1),AuthorName = "fxm508" && Enemy(1),Name = "RUGAL")
+Trigger11 = (ID < Partner,ID && ID > Enemy(0),ID) || (ID > Partner,ID && ID < Enemy(0),ID)
+;2vs2でパートナーと敵(1)が同キャラ、IDが2番目の時
+Trigger12 = NumPartner = 1 && NumEnemy = 2
+Trigger12 = Partner,AuthorName = "fxm508" && Partner,Name = "RUGAL"
+Trigger12 = !(Enemy(0),AuthorName = "fxm508" && Enemy(0),Name = "RUGAL")
+Trigger12 = Enemy(1),AuthorName = "fxm508" && Enemy(1),Name = "RUGAL"
+Trigger12 = (ID < Partner,ID && ID > Enemy(1),ID) || (ID > Partner,ID && ID < Enemy(1),ID)
+;2vs2で敵(0)と敵(1)が同キャラ、IDが2番目の時
+Trigger13 = NumPartner = 1 && NumEnemy = 2
+Trigger13 = !(Partner,AuthorName = "fxm508" && Partner,Name = "RUGAL")
+Trigger13 = Enemy(0),AuthorName = "fxm508" && Enemy(0),Name = "RUGAL"
+Trigger13 = Enemy(1),AuthorName = "fxm508" && Enemy(1),Name = "RUGAL"
+Trigger13 = (ID < Enemy(0),ID && ID > Enemy(1),ID) || (ID > Enemy(0),ID && ID < Enemy(1),ID)
+;2vs2で全員が同キャラ、IDが2番目の時
+Trigger14 = NumPartner = 1 && NumEnemy = 2
+Trigger14 = Partner,AuthorName = "fxm508" && Partner,Name = "RUGAL"
+Trigger14 = Enemy(0),AuthorName = "fxm508" && Enemy(0),Name = "RUGAL"
+Trigger14 = Enemy(1),AuthorName = "fxm508" && Enemy(1),Name = "RUGAL"
+Trigger14 = (ID < Partner,ID && ID < Enemy(0),ID && ID > Enemy(1),ID) || (ID < Partner,ID && ID > Enemy(0),ID && ID < Enemy(1),ID) || (ID > Partner,ID && ID < Enemy(0),ID && ID < Enemy(1),ID)
+var(27) = 21251
+
+
+[State -2, AI起動用ヘルパーID3]
+Type = VarSet
+Triggerall = RoundState = [1,2]
+Triggerall = !var(27)
+;2vs1で全員が同キャラ、IDが最大の時
+Trigger1 = NumPartner = 1 && NumEnemy = 1
+Trigger1 = Partner,AuthorName = "fxm508" && Partner,Name = "RUGAL"
+Trigger1 = Enemy,AuthorName = "fxm508" && Enemy,Name = "RUGAL"
+Trigger1 = ID > Partner,ID && ID > Enemy,ID
+;1vs2で全員が同キャラ、IDが最大の時
+Trigger2 = NumPartner = 0 && NumEnemy = 2
+Trigger2 = Enemy(0),AuthorName = "fxm508" && Enemy(0),Name = "RUGAL"
+Trigger2 = Enemy(1),AuthorName = "fxm508" && Enemy(1),Name = "RUGAL"
+Trigger2 = ID > Enemy(0),ID && ID > Enemy(1),ID
+;2vs2でパートナーと敵(0)が同キャラ、IDが最大の時
+Trigger3 = NumPartner = 1 && NumEnemy = 2
+Trigger3 = Partner,AuthorName = "fxm508" && Partner,Name = "RUGAL"
+Trigger3 = Enemy(0),AuthorName = "fxm508" && Enemy(0),Name = "RUGAL"
+Trigger3 = !(Enemy(1),AuthorName = "fxm508" && Enemy(1),Name = "RUGAL")
+Trigger3 = ID > Partner,ID && ID > Enemy(0),ID
+;2vs2でパートナーと敵(1)が同キャラ、IDが最大の時
+Trigger4 = NumPartner = 1 && NumEnemy = 2
+Trigger4 = Partner,AuthorName = "fxm508" && Partner,Name = "RUGAL"
+Trigger4 = !(Enemy(0),AuthorName = "fxm508" && Enemy(0),Name = "RUGAL")
+Trigger4 = Enemy(1),AuthorName = "fxm508" && Enemy(1),Name = "RUGAL"
+Trigger4 = ID > Partner,ID && ID > Enemy(1),ID
+;2vs2で敵(0)と敵(1)が同キャラ、IDが最大の時
+Trigger5 = NumPartner = 1 && NumEnemy = 2
+Trigger5 = !(Partner,AuthorName = "fxm508" && Partner,Name = "RUGAL")
+Trigger5 = Enemy(0),AuthorName = "fxm508" && Enemy(0),Name = "RUGAL"
+Trigger5 = Enemy(1),AuthorName = "fxm508" && Enemy(1),Name = "RUGAL"
+Trigger5 = ID > Enemy(0),ID && ID > Enemy(1),ID
+;2vs2で全員が同キャラ、IDが3番目の時
+Trigger6 = NumPartner = 1 && NumEnemy = 2
+Trigger6 = Partner,AuthorName = "fxm508" && Partner,Name = "RUGAL"
+Trigger6 = Enemy(0),AuthorName = "fxm508" && Enemy(0),Name = "RUGAL"
+Trigger6 = Enemy(1),AuthorName = "fxm508" && Enemy(1),Name = "RUGAL"
+Trigger6 = (ID < Partner,ID && ID > Enemy(0),ID && ID > Enemy(1),ID) || (ID > Partner,ID && ID < Enemy(0),ID && ID > Enemy(1),ID) || (ID > Partner,ID && ID > Enemy(0),ID && ID < Enemy(1),ID)
+var(27) = 21252
+
+[State -2, AI起動用ヘルパーID4]
+Type = VarSet
+Triggerall = RoundState = [1,2]
+Triggerall = !var(27)
+;2vs2で全員が同キャラ、IDが最大の時
+Trigger1 = NumPartner = 1 && NumEnemy = 2
+Trigger1 = Partner,AuthorName = "fxm508" && Partner,Name = "RUGAL"
+Trigger1 = Enemy(0),AuthorName = "fxm508" && Enemy(0),Name = "RUGAL"
+Trigger1 = Enemy(1),AuthorName = "fxm508" && Enemy(1),Name = "RUGAL"
+Trigger1 = ID > Partner,ID && ID > Enemy(0),ID && ID > Enemy(1),ID
+var(27) = 21253
+
+;================================================
+;Var初期化
+
+[State -2];var(5)初期化
+type = varset
+trigger1 = StateNo != 1
+var(5) = 0
+ignorehitpause = 1
+
+[State -2];var(6)初期化
+type = varset
+trigger1 = StateNo != 1
+var(6) = 0
+ignorehitpause = 1
+
+[State -2];var(7)初期化
+type = varset
+trigger1 = StateNo != 240
+var(7) = 0
+ignorehitpause = 1
+
+[State -2];var(11)初期化
+type = varset
+trigger1 = Ctrl
+var(11) = 0
+ignorehitpause = 1
+
+[State -2];var(20)初期化
+type = varset
+trigger1 = Ctrl
+var(20) = 0
+ignorehitpause = 1
+
+;================================================
+;その他
+
+[State -2];空中ガード不可
+type = AssertSpecial
+trigger1 = 1
+flag = noairguard
+ignorehitpause = 1
+
+[State -2];ジャグル無視
+type = AssertSpecial
+trigger1 = 1
+flag = nojugglecheck
+ignorehitpause = 1
+
+[State -2];ガード中投げ無効
+type = NotHitBy
+trigger1 = StateNo = [130,154]
+time = 1
+value = ,AT
+ignorehitpause = 1
+
+
+;================================================
+
+【システム】
+
+;================================================
+;ヒット制限
+
+[State -2];空中連続ヒット制限
+type = varset
+trigger1 = P2Statetype = A
+trigger1 = MoveHit = 1 || ProjHit = 1
+trigger1 = !NumTarget(1000) && !NumTarget(1301) && !NumTarget(1351) && !NumTarget(1402) && !NumTarget(1452)
+trigger2 = NumTarget(240) && MoveHit = 1
+trigger3 = NumTarget(640) && MoveHit = 1
+trigger4 = ProjHitTime(1500) = 1
+var(9) = 1
+ignorehitpause = 1
+
+[State -2]
+type = varset
+trigger1 = EnemyNear(var(2)),Life > 0 && EnemyNear(var(2)),Ctrl
+trigger2 = var(44) = [1,2]
+trigger3 = NumTarget(1000) || NumTarget(1301) || NumTarget(1351) || NumTarget(1402) || NumTarget(1452)
+trigger3 = MoveHit = 1
+trigger4 = P2StateNo = 1053 || P2StateNo = 1326 || P2StateNo = 1421
+trigger4 = P2MoveType = H
+trigger5 = P2StateType != A
+var(9) = 0
+ignorehitpause = 1
+
+
+;================================================
+;ダメージ補正
+
+[State -2];ダメージランダム変動(-5～+5%)
+type = varrandom
+trigger1 = 1
+v = 50
+range = 95,105;(%)
+ignorehitpause = 1
+
+[State -2];ダブルトマホーク用補正
+type = varset
+trigger1 = StateNo != 250
+var(10) = 0
+ignorehitpause = 1
+
+[State -2];コンボダメージ補正
+type = varset
+trigger1 = !var(10)
+trigger1 = NumTarget
+trigger1 = Target,GetHitVar(hitcount) > 1
+fvar(20) = 1.0/(Target,GetHitVar(hitcount)+1)
+ignorehitpause = 1
+
+[State -2];コンボダメージ補正
+type = varset
+trigger1 = var(10)
+trigger1 = NumTarget
+trigger1 = Target,GetHitVar(hitcount) > 1
+fvar(20) = 1.0/(Target,GetHitVar(hitcount)+1-var(10))
+ignorehitpause = 1
+
+[State -2];コンボダメージ補正
+type = varset
+trigger1 = !var(10)
+trigger1 = NumTarget
+trigger1 = Target,GetHitVar(hitcount) = 1
+fvar(20) = 0.5
+ignorehitpause = 1
+
+[State -2];コンボダメージ補正
+type = varset
+trigger1 = var(10)
+trigger1 = NumTarget
+trigger1 = Target,GetHitVar(hitcount) = 1
+fvar(20) = 1.0
+ignorehitpause = 1
+
+[State -2];コンボダメージ補正
+type = varset
+trigger1 = !NumTarget
+fvar(20) = 1.0
+ignorehitpause = 1
+
+[State -2]
+type = varadd
+triggerall = MoveContact = 1 || ProjHitTime(1880) = 0
+trigger1 = NumTarget(1300) || NumTarget(1350)
+trigger2 = NumTarget(1301) || NumTarget(1351)
+trigger3 = NumTarget(1352)
+trigger4 = NumTarget(1800)
+var(23) = 1
+
+[State -2];ジェノサイドカッター、バニシングラッシュ補正
+type = varset
+trigger1 = var(23)
+fvar(23) = 1.0/(var(23))
+ignorehitpause = 1
+
+[State -2]
+type = varadd
+triggerall = MoveContact = 1
+trigger1 = NumTarget(1401) || NumTarget(1451)
+trigger2 = NumTarget(1452)
+var(24) = 1
+
+[State -2];ビースデストラクション補正
+type = varset
+trigger1 = var(24)
+fvar(24) = 1.0/(var(24))
+ignorehitpause = 1
+
+[State -2];カイザーフェニックス補正
+type = varadd
+triggerall = PalNo != 12
+trigger1 = ProjContactTime(3000) = 1
+trigger2 = ProjContactTime(3001) = 1
+trigger3 = ProjContactTime(3002) = 1
+trigger4 = ProjContactTime(3003) = 1
+trigger5 = ProjContactTime(3004) = 1
+trigger6 = ProjContactTime(3005) = 1
+trigger7 = ProjContactTime(3006) = 1
+trigger8 = ProjContactTime(3007) = 1
+trigger9 = ProjContactTime(3008) = 1
+trigger10 = ProjContactTime(3009) = 1
+trigger11 = ProjContactTime(3010) = 1
+var(21) = 1
+
+[State -2];カイザーフェニックス補正
+type = varadd
+triggerall = PalNo = 12
+trigger1 = ProjHitTime(3000) = 1
+trigger2 = ProjHitTime(3001) = 1
+trigger3 = ProjHitTime(3002) = 1
+trigger4 = ProjHitTime(3003) = 1
+trigger5 = ProjHitTime(3004) = 1
+trigger6 = ProjHitTime(3005) = 1
+trigger7 = ProjHitTime(3006) = 1
+trigger8 = ProjHitTime(3007) = 1
+trigger9 = ProjHitTime(3008) = 1
+trigger10 = ProjHitTime(3009) = 1
+trigger11 = ProjHitTime(3010) = 1
+var(21) = 1
+
+[State -2];カイザーフェニックス補正リセット
+type = varset
+trigger1 = PalNo = 12
+trigger1 = P2StateType = L
+var(21) = 0
+ignorehitpause = 1
+
+[State -2]
+type = varset
+trigger1 = PalNo = 12
+trigger1 = Win
+trigger1 = var(40) > 3
+var(40) = 3
+persistent = 0
+
+[State -2];カイザーフェニックス補正
+type = varset
+trigger1 = 1
+fvar(21) = 1.0/(var(21)+1)
+ignorehitpause = 1
+
+;================================================
+;効果音
+
+[State -2];ダッシュ音停止
+type = StopSnd
+trigger1 = StateNo != 1200
+trigger1 = StateNo != 1250
+trigger1 = StateNo != 2000
+trigger1 = StateNo != 2050
+trigger1 = StateNo != 2100
+channel = 28
+ignorehitpause = 1
+
+[State -2];ダッシュ音停止
+type = StopSnd
+trigger1 = StateNo != 100
+channel = 30
+ignorehitpause = 1
+
+[State -2];ダッシュ音停止
+type = StopSnd
+trigger1 = StateNo != 100
+channel = 30
+ignorehitpause = 1
+
+[State -2];食らいボイス
+type = PlaySnd
+triggerall = life > 0
+triggerall = random%2 = 1
+triggerall = StateNo != [120,154]
+triggerall = GetHitVar(damage) > 0
+trigger1 = Enemy(0),MoveHit = 1
+trigger1 = Enemy(0),HitDefAttr = SCA,NA,NP,NT
+trigger2 = NumEnemy = 2
+trigger2 = Enemy(1),MoveHit = 1
+trigger2 = Enemy(1),HitDefAttr = SCA,NA,NP,NT
+value = S3,IfElse(GetHitVar(animtype)< 2,0,1)
+channel = 31
+lowpriority = 1
+ignorehitpause = 1
+
+[State -2];食らいボイス
+type = PlaySnd
+triggerall = life > 0
+triggerall = GetHitVar(damage) > 0
+triggerall = StateNo != [120,154]
+triggerall = random%2 = 1
+trigger1 = Enemy(0),HitDefAttr = SCA,SA,SP,ST,HA,HP,HT
+trigger2 = NumEnemy = 2
+trigger2 = Enemy(1),HitDefAttr = SCA,SA,SP,ST,HA,HP,HT
+value = S3,2
+channel = 31
+lowpriority = 1
+ignorehitpause = 1
+
+[State -2];勝利時、効果音
+type = Helper
+trigger1 = WinKo && (MoveContact || ProjContactTime(0) > 0)
+trigger1 = numhelper(10100) = 0
+ID = 10100
+name = "winsound"
+postype = p1
+pos = 0,0
+sprpriority = 2
+stateno = 10100
+helpertype = normal
+keyctrl = 0
+persistent = 0
+ignorehitpause = 1
+ownpal = 1
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+;================================================
+;パワーゲージ
+
+[State -2];1P側ゲージ本体(PowerMAX3000)
+type = Explod
+triggerall = fvar(30)
+triggerall = (RoundState = 2 && RoundsExisted = 0) || RoundsExisted > 0
+triggerall = TeamSide = 1
+triggerall = var(57) = 3000
+triggerall = NumExplod(IfElse(power >= 3000,4503,4500+Floor(Power/1000))) = 0
+trigger1 = NumPartner = 0 
+anim = IfElse(power >= 3000,4503,4500+Floor(Power/1000))
+ID = IfElse(power >= 3000,4503,4500+Floor(Power/1000))
+bindtime = -1
+removetime = -1
+pos = 2,215
+postype = left
+facing = 1
+ownpal = 1
+ontop = 1
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+[State -2];1P側ゲージ本体(PowerMAX4000)
+type = Explod
+triggerall = fvar(30)
+triggerall = (RoundState = 2 && RoundsExisted = 0) || RoundsExisted > 0
+triggerall = TeamSide = 1
+triggerall = var(57) = 4000
+triggerall = NumExplod(IfElse(power >= 4000,4504,4500+Floor(Power/1000))) = 0
+trigger1 = NumPartner = 0 
+anim = IfElse(power >= 4000,4504,4500+Floor(Power/1000))
+ID = IfElse(power >= 4000,4504,4500+Floor(Power/1000))
+bindtime = -1
+removetime = -1
+pos = 2,215
+postype = left
+facing = 1
+ownpal = 1
+ontop = 1
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+[State -2];1P側ゲージ本体(PowerMAX >= 5000)
+type = Explod
+triggerall = fvar(30)
+triggerall = (RoundState = 2 && RoundsExisted = 0) || RoundsExisted > 0
+triggerall = TeamSide = 1
+triggerall = var(57) >= 5000
+triggerall = NumExplod(IfElse(power >= 5000,4505,4500+Floor(Power/1000))) = 0
+trigger1 = NumPartner = 0 
+anim = IfElse(power > 5000,4505,4500+Floor(Power/1000))
+ID = IfElse(power > 5000,4505,4500+Floor(Power/1000))
+bindtime = -1
+removetime = -1
+pos = 2,215
+postype = left
+facing = 1
+ownpal = 1
+ontop = 1
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+[State -2];1P側ゲージ本体(タッグ)
+type = Explod
+triggerall = fvar(30)
+triggerall = (RoundState = 2 && RoundsExisted = 0) || RoundsExisted > 0
+triggerall = TeamSide = 1
+triggerall = NumPartner = 1
+triggerall = NumExplod(IfElse(power >= 5000,4505,4500+Floor(Power/1000))) = 0
+trigger1 = ID > Partner,ID
+trigger1 = !(Partner,Authorname = "fxm508" && Partner,fvar(30))
+trigger2 = ID < Partner,ID
+anim = IfElse(power > 5000,4505,4500+Floor(Power/1000))
+ID = IfElse(power > 5000,4505,4500+Floor(Power/1000))
+bindtime = -1
+removetime = -1
+pos = 2,215
+postype = left
+facing = 1
+ownpal = 1
+ontop = 1
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+[State -2];2P側ゲージ本体(PowerMAX3000)
+type = Explod
+triggerall = fvar(30)
+triggerall = (RoundState = 2 && RoundsExisted = 0) || RoundsExisted > 0
+triggerall = TeamSide = 2
+triggerall = var(57) = 3000
+triggerall = NumExplod(IfElse(power >= 3000,4513,4510+Floor(Power/1000))) = 0
+trigger1 = NumPartner = 0
+anim = IfElse(power >= 3000,4513,4510+Floor(Power/1000))
+ID = IfElse(power >= 3000,4513,4510+Floor(Power/1000))
+bindtime = -1
+removetime = -1
+pos = -88,215
+postype = right
+facing = 1
+ownpal = 1
+ontop = 1
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+[State -2];2P側ゲージ本体(PowerMAX4000)
+type = Explod
+triggerall = fvar(30)
+triggerall = (RoundState = 2 && RoundsExisted = 0) || RoundsExisted > 0
+triggerall = TeamSide = 2
+triggerall = var(57) = 4000
+triggerall = NumExplod(IfElse(power >= 4000,4514,4510+Floor(Power/1000))) = 0
+trigger1 = NumPartner = 0
+anim = IfElse(power >= 4000,4514,4510+Floor(Power/1000))
+ID = IfElse(power >= 4000,4514,4510+Floor(Power/1000))
+bindtime = -1
+removetime = -1
+pos = -88,215
+postype = right
+facing = 1
+ownpal = 1
+ontop = 1
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+[State -2];2P側ゲージ本体(PowerMAX5000)
+type = Explod
+triggerall = fvar(30)
+triggerall = (RoundState = 2 && RoundsExisted = 0) || RoundsExisted > 0
+triggerall = TeamSide = 2
+triggerall = var(57) >= 5000
+triggerall = NumExplod(IfElse(power >= 5000,4515,4510+Floor(Power/1000))) = 0
+trigger1 = NumPartner = 0
+anim = IfElse(power >= 5000,4515,4510+Floor(Power/1000))
+ID = IfElse(power >= 5000,4515,4510+Floor(Power/1000))
+bindtime = -1
+removetime = -1
+pos = -88,215
+postype = right
+facing = 1
+ownpal = 1
+ontop = 1
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+[State -2];2P側ゲージ本体(タッグ)
+type = Explod
+triggerall = fvar(30)
+triggerall = (RoundState = 2 && RoundsExisted = 0) || RoundsExisted > 0
+triggerall = TeamSide = 2
+triggerall = NumPartner = 1
+triggerall = NumExplod(IfElse(power >= 5000,4515,4510+Floor(Power/1000))) = 0
+trigger1 = ID > Partner,ID
+trigger1 = !(Partner,Authorname = "fxm508" && Partner,fvar(30))
+trigger2 = ID < Partner,ID
+anim = IfElse(power > 5000,4515,4510+Floor(Power/1000))
+ID = IfElse(power > 5000,4515,4510+Floor(Power/1000))
+bindtime = -1
+removetime = -1
+pos = -88,215
+postype = right
+facing = 1
+ownpal = 1
+ontop = 1
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+[State -2]
+type = RemoveExplod
+trigger1 = !fvar(30)
+trigger2 = power != [0,1000)
+ID = IfElse(TeamSide = 1,4500,4510)
+ignorehitpause = 1
+
+[State -2]
+type = RemoveExplod
+trigger1 = !fvar(30)
+trigger2 = power != [1000,2000)
+ID = IfElse(TeamSide = 1,4501,4511)
+ignorehitpause = 1
+
+[State -2]
+type = RemoveExplod
+trigger1 = !fvar(30)
+trigger2 = power != [2000,3000)
+ID = IfElse(TeamSide = 1,4502,4512)
+ignorehitpause = 1
+
+[State -2]
+type = RemoveExplod
+trigger1 = !fvar(30)
+trigger2 = var(57) = 3000
+trigger2 = power < 3000
+trigger3 = var(57) != 3000
+trigger3 = power != [3000,4000)
+ID = IfElse(TeamSide = 1,4503,4513)
+ignorehitpause = 1
+
+[State -2]
+type = RemoveExplod
+trigger1 = !fvar(30)
+trigger2 = var(57) = 4000
+trigger2 = power < 4000
+trigger3 = var(57) != 4000
+trigger3 = power != [4000,5000)
+ID = IfElse(TeamSide = 1,4504,4514)
+ignorehitpause = 1
+
+[State -2]
+type = RemoveExplod
+trigger1 = !fvar(30)
+trigger2 = power < 5000
+ID = IfElse(TeamSide = 1,4505,4515)
+ignorehitpause = 1
+
+
+[State -2];1Pパワーバー枠
+type = Explod
+triggerall = fvar(30)
+triggerall = (RoundState = 2 && RoundsExisted = 0) || RoundsExisted > 0
+triggerall = TeamSide = 1
+triggerall = NumExplod(4524) = 0
+triggerall = (var(57) = 3000 && power < 3000) || (var(57) = 4000 && power < 4000) || (var(57) >= 5000 && power < var(57))
+trigger1 = NumPartner = 0
+trigger2 = NumPartner = 1
+trigger2 = ID > Partner,ID
+trigger2 = !(Partner,Authorname = "fxm508" && Partner,fvar(30))
+trigger3 = NumPartner = 1
+trigger3 = ID < Partner,ID
+anim = 4524
+ID = 4524
+bindtime = -1
+removetime = -1
+pos = 82,231
+postype = left
+facing = -1
+ownpal = 1
+sprpriority = 7
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+[State -2, 1P側パワーバーA]
+type = Explod
+triggerall = fvar(30)
+triggerall = (RoundState = 2 && RoundsExisted = 0) || RoundsExisted > 0
+triggerall = TeamSide = 1
+triggerall = NumExplod(4530) = 0
+;triggerall = (power = [0,1000)) || (power = [3000,var(57)))
+;triggerall = (var(57) = 3000 && power < 3000) || (var(57) = 4000 && power < 4000) || (var(57) >= 5000 && power < var(57))
+trigger1 = NumPartner = 0
+trigger2 = NumPartner = 1
+trigger2 = ID > Partner,ID
+trigger2 = !(Partner,Authorname = "fxm508" && Partner,fvar(30))
+trigger3 = NumPartner = 1
+trigger3 = ID < Partner,ID
+anim = 4530
+ID = 4530
+bindtime = -1
+removetime = -1
+pos = 17,231
+postype = left
+facing = 1
+ownpal = 1
+ontop = 1
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+[State -2, 1P側パワーバーB]
+type = Explod
+triggerall = fvar(30)
+triggerall = (RoundState = 2 && RoundsExisted = 0) || RoundsExisted > 0
+triggerall = TeamSide = 1
+triggerall = NumExplod(4531) = 0
+triggerall = power = [1000,2000)
+triggerall = (var(57) = 3000 && power < 3000) || (var(57) = 4000 && power < 4000) || (var(57) >= 5000 && power < var(57))
+trigger1 = NumPartner = 0
+trigger2 = NumPartner = 1
+trigger2 = ID > Partner,ID
+trigger2 = !(Partner,Authorname = "fxm508" && Partner,fvar(30))
+trigger3 = NumPartner = 1
+trigger3 = ID < Partner,ID
+anim = 4531
+ID = 4531
+bindtime = -1
+removetime = -1
+pos = 17,231
+postype = left
+facing = 1
+ownpal = 1
+ontop = 1
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+[State -2, 1P側パワーバーC]
+type = Explod
+triggerall = fvar(30)
+triggerall = (RoundState = 2 && RoundsExisted = 0) || RoundsExisted > 0
+triggerall = TeamSide = 1
+triggerall = NumExplod(4532) = 0
+triggerall = power = [2000,3000)
+triggerall = (var(57) = 3000 && power < 3000) || (var(57) = 4000 && power < 4000) || (var(57) >= 5000 && power < var(57))
+trigger1 = NumPartner = 0
+trigger2 = NumPartner = 1
+trigger2 = ID > Partner,ID
+trigger2 = !(Partner,Authorname = "fxm508" && Partner,fvar(30))
+trigger3 = NumPartner = 1
+trigger3 = ID < Partner,ID
+anim = 4532
+ID = 4532
+bindtime = -1
+removetime = -1
+pos = 17,231
+postype = left
+facing = 1
+ownpal = 1
+ontop = 1
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+[State -2];1P側パワーバー(MAXIMUM)
+type = Explod
+triggerall = fvar(30)
+triggerall = (RoundState = 2 && RoundsExisted = 0) || RoundsExisted > 0
+triggerall = TeamSide = 1
+triggerall = NumExplod(4527) = 0
+triggerall = (var(57) = 3000 && power >= 3000) || (var(57) = 4000 && power >= 4000) || (var(57) >= 5000 && power >= var(57))
+trigger1 = NumPartner = 0
+trigger2 = NumPartner = 1
+trigger2 = ID > Partner,ID
+trigger2 = !(Partner,Authorname = "fxm508" && Partner,fvar(30))
+trigger3 = NumPartner = 1
+trigger3 = ID < Partner,ID
+anim = 4527
+ID = 4527
+bindtime = -1
+removetime = -1
+pos = 17,231
+postype = left
+facing = 1
+ownpal = 1
+ontop = 1
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+
+[State -2];2Pパワーバー枠
+type = Explod
+triggerall = fvar(30)
+triggerall = (RoundState = 2 && RoundsExisted = 0) || RoundsExisted > 0
+triggerall = TeamSide = 2
+triggerall = NumExplod(4524) = 0
+triggerall = (var(57) = 3000 && power < 3000) || (var(57) = 4000 && power < 4000) || (var(57) >= 5000 && power < var(57))
+trigger1 = NumPartner = 0
+trigger2 = NumPartner = 1
+trigger2 = ID > Partner,ID
+trigger2 = !(Partner,Authorname = "fxm508" && Partner,fvar(30))
+trigger3 = NumPartner = 1
+trigger3 = ID < Partner,ID
+anim = 4524
+ID = 4524
+bindtime = -1
+removetime = -1
+pos = -82,231
+postype = right
+facing = 1
+ownpal = 1
+sprpriority = 7
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+[State -2];2P側パワーバー
+type = Explod
+triggerall = fvar(30)
+triggerall = (RoundState = 2 && RoundsExisted = 0) || RoundsExisted > 0
+triggerall = TeamSide = 2
+triggerall = NumExplod(4530) = 0
+triggerall = (power = [0,1000)) || (power = [3000,var(57)))
+triggerall = (var(57) = 3000 && power < 3000) || (var(57) = 4000 && power < 4000) || (var(57) >= 5000 && power < var(57))
+trigger1 = NumPartner = 0
+trigger2 = NumPartner = 1
+trigger2 = ID > Partner,ID
+trigger2 = !(Partner,Authorname = "fxm508" && Partner,fvar(30))
+trigger3 = NumPartner = 1
+trigger3 = ID < Partner,ID
+anim = 4535
+ID = 4530
+bindtime = -1
+removetime = -1
+pos = -16,231
+postype = right
+facing = 1
+ownpal = 1
+ontop = 1
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+[State -2];2P側パワーバー
+type = Explod
+triggerall = fvar(30)
+triggerall = (RoundState = 2 && RoundsExisted = 0) || RoundsExisted > 0
+triggerall = TeamSide = 2
+triggerall = NumExplod(4531) = 0
+triggerall = power = [1000,2000)
+triggerall = (var(57) = 3000 && power < 3000) || (var(57) = 4000 && power < 4000) || (var(57) >= 5000 && power < var(57))
+trigger1 = NumPartner = 0
+trigger2 = NumPartner = 1
+trigger2 = ID > Partner,ID
+trigger2 = !(Partner,Authorname = "fxm508" && Partner,fvar(30))
+trigger3 = NumPartner = 1
+trigger3 = ID < Partner,ID
+anim = 4536
+ID = 4531
+bindtime = -1
+removetime = -1
+pos = -16,231
+postype = right
+facing = 1
+ownpal = 1
+ontop = 1
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+[State -2];2P側パワーバー
+type = Explod
+triggerall = fvar(30)
+triggerall = (RoundState = 2 && RoundsExisted = 0) || RoundsExisted > 0
+triggerall = TeamSide = 2
+triggerall = NumExplod(4532) = 0
+triggerall = power = [2000,3000)
+triggerall = (var(57) = 3000 && power < 3000) || (var(57) = 4000 && power < 4000) || (var(57) >= 5000 && power < var(57))
+trigger1 = NumPartner = 0
+trigger2 = NumPartner = 1
+trigger2 = ID > Partner,ID
+trigger2 = !(Partner,Authorname = "fxm508" && Partner,fvar(30))
+trigger3 = NumPartner = 1
+trigger3 = ID < Partner,ID
+anim = 4536
+ID = 4532
+bindtime = -1
+removetime = -1
+pos = -16,231
+postype = right
+facing = 1
+ownpal = 1
+ontop = 1
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+[State -2];2P側パワーバー(MAXIMUM)
+type = Explod
+triggerall = fvar(30)
+triggerall = (RoundState = 2 && RoundsExisted = 0) || RoundsExisted > 0
+triggerall = TeamSide = 2
+triggerall = NumExplod(4528) = 0
+triggerall = (var(57) = 3000 && power >= 3000) || (var(57) = 4000 && power >= 4000) || (var(57) >= 5000 && power >= var(57))
+trigger1 = NumPartner = 0
+trigger2 = NumPartner = 1
+trigger2 = ID > Partner,ID
+trigger2 = !(Partner,Authorname = "fxm508" && Partner,fvar(30))
+trigger3 = NumPartner = 1
+trigger3 = ID < Partner,ID
+anim = 4528
+ID = 4528
+bindtime = -1
+removetime = -1
+pos = -17,231
+postype = right
+facing = -1
+ownpal = 1
+ontop = 1
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+[State -2]
+type = ModifyExplod
+trigger1 = 1
+ID = 4530
+scale = (power%1000)/1000.0,1
+ignorehitpause = 1
+
+[State -2]
+type = ModifyExplod
+trigger1 = 1
+ID = 4531
+scale = (power%1000)/1000.0,1
+ignorehitpause = 1
+
+[State -2]
+type = ModifyExplod
+trigger1 = 1
+ID = 4532
+scale = (power%1000)/1000.0,1
+ignorehitpause = 1
+
+[State -2];パワーバー枠消去
+type = RemoveExplod
+trigger1 = !fvar(30)
+ID = 4524
+ignorehitpause = 1
+
+[State -2];パワーバー（ノーマル）消去
+type = RemoveExplod
+trigger1 = (var(57) = 3000 && power >= 3000) || (var(57) = 4000 && power >= 4000) || (var(57) >= 5000 && power >= var(57))
+trigger2 = (power != [0,1000)) && (power != [3000,var(57)))
+trigger3 = !fvar(30)
+ID = 4530
+ignorehitpause = 1
+
+[State -2];パワーバー（ノーマル）消去
+type = RemoveExplod
+trigger1 = (var(57) = 3000 && power >= 3000) || (var(57) = 4000 && power >= 4000) || (var(57) >= 5000 && power >= var(57))
+trigger2 = power != [1000,2000)
+trigger3 = !fvar(30)
+ID = 4531
+ignorehitpause = 1
+
+[State -2];パワーバー（ノーマル）消去
+type = RemoveExplod
+trigger1 = (var(57) = 3000 && power >= 3000) || (var(57) = 4000 && power >= 4000) || (var(57) >= 5000 && power >= var(57))
+trigger2 = power != [2000,3000)
+trigger3 = !fvar(30)
+ID = 4532
+ignorehitpause = 1
+
+[State -2];1Pパワーバー(MAXIMUM)消去
+type = RemoveExplod
+triggerall = TeamSide = 1
+trigger1 = (var(57) = 3000 && power < 3000) || (var(57) = 4000 && power < 4000) || (var(57) >= 5000 && power < var(57))
+trigger2 = !fvar(30)
+ID = 4527
+ignorehitpause = 1
+
+[State -2];2Pパワーバー(MAXIMUM)消去
+type = RemoveExplod
+triggerall = TeamSide = 2
+trigger1 = (var(57) = 3000 && power < 3000) || (var(57) = 4000 && power < 4000) || (var(57) >= 5000 && power < var(57))
+trigger2 = !fvar(30)
+ID = 4528
+ignorehitpause = 1
+
+
+;MAXゲージ
+[State -2];MAX発動1P
+type = Explod
+triggerall = fvar(30)
+triggerall = (RoundState = 2 && RoundsExisted = 0) || RoundsExisted > 0
+triggerall = TeamSide = 1
+triggerall = var(52) = [1,2]
+triggerall = NumExplod(4520) = 0
+trigger1 = NumPartner = 0
+trigger2 = NumPartner = 1
+trigger2 = ID > Partner,ID
+trigger2 = !(Partner,Authorname = "fxm508" && Partner,fvar(30))
+trigger3 = NumPartner = 1
+trigger3 = ID < Partner,ID
+anim = 4520
+ID = 4520
+bindtime = -1
+pos = 2,215
+postype = left
+facing = 1
+ownpal = 1
+ontop = 1
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+[State -2];MAX発動ゲージ1P
+type = Explod
+triggerall = fvar(30)
+triggerall = (RoundState = 2 && RoundsExisted = 0) || RoundsExisted > 0
+triggerall = TeamSide = 1
+triggerall = var(52)
+triggerall = NumExplod(4520) = 0
+triggerall = NumExplod(4521) = 0
+trigger1 = NumPartner = 0
+trigger2 = NumPartner = 1
+trigger2 = ID > Partner,ID
+trigger2 = !(Partner,Authorname = "fxm508" && Partner,fvar(30))
+trigger3 = NumPartner = 1
+trigger3 = ID < Partner,ID
+anim = 4521
+ID = 4521
+bindtime = -1
+pos = 2,215
+postype = left
+facing = 1
+ownpal = 1
+ontop = 1
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+[State -2];MAX発動バー1P
+type = Explod
+triggerall = fvar(30)
+triggerall = (RoundState = 2 && RoundsExisted = 0) || RoundsExisted > 0
+triggerall = TeamSide = 1
+triggerall = var(52)
+triggerall = NumExplod(4521) > 0
+triggerall = NumExplod(4526) = 0
+trigger1 = NumPartner = 0
+trigger2 = NumPartner = 1
+trigger2 = ID > Partner,ID
+trigger2 = !(Partner,Authorname = "fxm508" && Partner,fvar(30))
+trigger3 = NumPartner = 1
+trigger3 = ID < Partner,ID
+anim = 4526
+ID = 4526
+bindtime = -1
+removetime = -1
+pos = 41,227
+postype = left
+facing = 1
+ownpal = 1
+ontop = 1
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+[State -2];MAX発動2P
+type = Explod
+triggerall = fvar(30)
+triggerall = (RoundState = 2 && RoundsExisted = 0) || RoundsExisted > 0
+triggerall = TeamSide = 2
+triggerall = var(52) = [1,2]
+triggerall = NumExplod(4522) = 0
+trigger1 = NumPartner = 0
+trigger2 = NumPartner = 1
+trigger2 = ID > Partner,ID
+trigger2 = !(Partner,Authorname = "fxm508" && Partner,fvar(30))
+trigger3 = NumPartner = 1
+trigger3 = ID < Partner,ID
+anim = 4522
+ID = 4522
+bindtime = -1
+pos = -88,215
+postype = right
+facing = 1
+ownpal = 1
+ontop = 1
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+[State -2];MAX発動ゲージ2P
+type = Explod
+triggerall = fvar(30)
+triggerall = (RoundState = 2 && RoundsExisted = 0) || RoundsExisted > 0
+triggerall = TeamSide = 2
+triggerall = var(52)
+triggerall = NumExplod(4522) = 0
+triggerall = NumExplod(4523) = 0
+trigger1 = NumPartner = 0
+trigger2 = NumPartner = 1
+trigger2 = ID > Partner,ID
+trigger2 = !(Partner,Authorname = "fxm508" && Partner,fvar(30))
+trigger3 = NumPartner = 1
+trigger3 = ID < Partner,ID
+anim = 4523
+ID = 4523
+bindtime = -1
+pos = -88,215
+postype = right
+facing = 1
+ownpal = 1
+ontop = 1
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+[State -2];MAX発動バー2P
+type = Explod
+triggerall = fvar(30)
+triggerall = (RoundState = 2 && RoundsExisted = 0) || RoundsExisted > 0
+triggerall = TeamSide = 2
+triggerall = var(52)
+triggerall = NumExplod(4523) > 0
+triggerall = NumExplod(4526) = 0
+trigger1 = NumPartner = 0
+trigger2 = NumPartner = 1
+trigger2 = ID > Partner,ID
+trigger2 = !(Partner,Authorname = "fxm508" && Partner,fvar(30))
+trigger3 = NumPartner = 1
+trigger3 = ID < Partner,ID
+anim = 4529
+ID = 4526
+bindtime = -1
+removetime = -1
+pos = -40,227
+postype = right
+facing = 1
+ownpal = 1
+ontop = 1
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+[State -2]
+type = ModifyExplod
+trigger1 = 1
+ID = 4526
+scale = IfElse(var(52) > 780,0,(780-var(52))/780.0),1
+ignorehitpause = 1
+
+[State -2]
+type = RemoveExplod
+triggerall = TeamSide = 1
+trigger1 = NumExplod(4500) = 0 && NumExplod(4501) = 0
+trigger1 = NumExplod(4502) = 0 && NumExplod(4503) = 0
+trigger1 = NumExplod(4504) = 0
+trigger2 = NumExplod(4505) > 0
+trigger3 = !var(52)
+ID = 4521
+ignorehitpause = 1
+
+[State -2]
+type = RemoveExplod
+triggerall = TeamSide = 2
+trigger1 = NumExplod(4510) = 0 && NumExplod(4511) = 0
+trigger1 = NumExplod(4512) = 0 && NumExplod(4513) = 0
+trigger1 = NumExplod(4514) = 0
+trigger2 = NumExplod(4515) > 0
+trigger3 = !var(52)
+ID = 4523
+ignorehitpause = 1
+
+[State -2]
+type = RemoveExplod
+trigger1 = var(52) >= 780 || !var(52)
+ID = 4526
+ignorehitpause = 1
+
+;==================================================================
+;簡易版パワーゲージ
+
+[State -2];MAX発動1P（簡易）
+type = Explod
+triggerall = (RoundState = 2 && RoundsExisted = 0) || RoundsExisted > 0
+triggerall = TeamSide = 1
+triggerall = var(52) = [1,2]
+triggerall = NumExplod(4520) = 0
+trigger1 = !fvar(30)
+trigger2 = NumPartner = 1
+trigger2 = !(ID > Partner,ID && Partner,Authorname = "fxm508" && Partner,fvar(30))
+trigger2 = ID > Partner,ID
+anim = 4520
+ID = 4520
+bindtime = -1
+pos = IfElse(facing = 1,-50,50),-10
+postype = p1
+facing = facing
+ownpal = 1
+ontop = 1
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+[State -2];MAX発動ゲージ1P
+type = Explod
+triggerall = TeamSide = 1
+triggerall = (RoundState = 2 && RoundsExisted = 0) || RoundsExisted > 0
+triggerall = var(52)
+triggerall = NumExplod(4520) = 0
+triggerall = NumExplod(4521) = 0
+trigger1 = !fvar(30)
+trigger2 = NumPartner = 1
+trigger2 = !(ID > Partner,ID && Partner,Authorname = "fxm508" && Partner,fvar(30))
+trigger2 = ID > Partner,ID
+anim = 4521
+ID = 4521
+bindtime = -1
+pos = IfElse(facing = 1,-50,50),-10
+postype = p1
+facing = facing
+ownpal = 1
+ontop = 1
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+[State -2];MAX発動バー1P
+type = Explod
+triggerall = TeamSide = 1
+triggerall = (RoundState = 2 && RoundsExisted = 0) || RoundsExisted > 0
+triggerall = var(52)
+triggerall = NumExplod(4521) > 0
+triggerall = NumExplod(4526) = 0
+trigger1 = !fvar(30)
+trigger2 = NumPartner = 1
+trigger2 = !(ID > Partner,ID && Partner,Authorname = "fxm508" && Partner,fvar(30))
+trigger2 = ID > Partner,ID
+anim = 4526
+ID = 4526
+bindtime = -1
+removetime = -1
+pos = IfElse(Facing = 1,-11,11),2
+postype = p1
+facing = facing
+ownpal = 1
+ontop = 1
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+
+[State -2];MAX発動2P
+type = Explod
+triggerall = (RoundState = 2 && RoundsExisted = 0) || RoundsExisted > 0
+triggerall = TeamSide = 2
+triggerall = var(52) = [1,2]
+triggerall = NumExplod(4522) = 0
+trigger1 = !fvar(30)
+trigger2 = NumPartner = 1
+trigger2 = !(ID > Partner,ID && Partner,Authorname = "fxm508" && Partner,fvar(30))
+trigger2 = ID > Partner,ID
+anim = 4522
+ID = 4522
+bindtime = -1
+pos = IfElse(Facing = 1,-50,50),-10
+postype = p1
+facing = facing
+ownpal = 1
+ontop = 1
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+[State -2];MAX発動ゲージ2P
+type = Explod
+triggerall = (RoundState = 2 && RoundsExisted = 0) || RoundsExisted > 0
+triggerall = TeamSide = 2
+triggerall = var(52)
+triggerall = NumExplod(4522) = 0
+triggerall = NumExplod(4523) = 0
+trigger1 = !fvar(30)
+trigger2 = NumPartner = 1
+trigger2 = !(ID > Partner,ID && Partner,Authorname = "fxm508" && Partner,fvar(30))
+trigger2 = ID > Partner,ID
+anim = 4523
+ID = 4523
+bindtime = -1
+pos = IfElse(Facing = 1,-50,50),-10
+postype = p1
+facing = facing
+ownpal = 1
+ontop = 1
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+[State -2];MAX発動バー2P
+type = Explod
+triggerall = (RoundState = 2 && RoundsExisted = 0) || RoundsExisted > 0
+triggerall = TeamSide = 2
+triggerall = var(52)
+triggerall = NumExplod(4523) > 0
+triggerall = NumExplod(4526) = 0
+trigger1 = !fvar(30)
+trigger2 = NumPartner = 1
+trigger2 = !(ID > Partner,ID && Partner,Authorname = "fxm508" && Partner,fvar(30))
+trigger2 = ID > Partner,ID
+anim = 4529
+ID = 4526
+bindtime = -1
+removetime = -1
+pos = IfElse(Facing = 1,-2,2),2
+postype = p1
+facing = facing
+ownpal = 1
+ontop = 1
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+
+;==================================================================
+
+;AI Lv表示
+
+[State -2];パートナー、同作者フラグ
+type = varset
+trigger1 = NumPartner = 1
+trigger1 = Partner,Authorname = "fxm508" && Partner,fvar(31)
+trigger1 = ID < Partner,ID
+var(14) = 1
+ignorehitpause = 1
+
+[State -2]
+type = Explod
+triggerall = fvar(31)
+triggerall = (RoundState = 2 && RoundsExisted = 0) || RoundsExisted > 0
+triggerall = TeamSide = 1
+triggerall = NumExplod(4550+var(59)+(var(53))*20+(!Life)*20) = 0
+trigger1 = NumPartner = 0
+trigger2 = NumPartner = 1
+trigger2 = ID > Partner,ID
+anim = 4550+var(59)+(var(53))*20+(!Life)*20
+ID = 4550+var(59)+(var(53))*20+(!Life)*20
+bindtime = -1
+removetime = -1
+pos = 90,230
+postype = left
+facing = 1
+ownpal = 1
+ontop = 1
+pausemovetime = 2147483647
+supermovetime = 2147483647
+ignorehitpause = 1
+
+[State -2]
+type = Explod
+triggerall = fvar(31)
+triggerall = (RoundState = 2 && RoundsExisted = 0) || RoundsExisted > 0
+triggerall = TeamSide = 1
+triggerall = NumExplod(4550+var(59)+(var(53))*20+(!Life)*20) = 0
+trigger1 = NumPartner = 1
+trigger1 = ID < Partner,ID
+anim = 4550+var(59)+(var(53))*20+(!Life)*20
+ID = 4550+var(59)+(var(53))*20+(!Life)*20
+bindtime = -1
+removetime = -1
+pos = 90,220
+postype = left
+facing = 1
+ownpal = 1
+ontop = 1
+pausemovetime = 2147483647
+supermovetime = 2147483647
+ignorehitpause = 1
+
+[State -2]
+type = Explod
+triggerall = fvar(31)
+triggerall = (RoundState = 2 && RoundsExisted = 0) || RoundsExisted > 0
+triggerall = TeamSide = 2
+triggerall = NumExplod(4550+var(59)+(var(53))*20+(!Life)*20) = 0
+trigger1 = NumPartner = 0
+trigger2 = NumPartner = 1
+trigger2 = ID > Partner,ID
+anim = 4550+var(59)+(var(53))*20+(!Life)*20
+ID = 4550+var(59)+(var(53))*20+(!Life)*20
+bindtime = -1
+removetime = -1
+pos = -144,230
+postype = right
+facing = 1
+ownpal = 1
+ontop = 1
+pausemovetime = 2147483647
+supermovetime = 2147483647
+ignorehitpause = 1
+
+[State -2]
+type = Explod
+triggerall = fvar(31)
+triggerall = (RoundState = 2 && RoundsExisted = 0) || RoundsExisted > 0
+triggerall = TeamSide = 2
+triggerall = NumExplod(4550+var(59)+(var(53))*20+(!Life)*20) = 0
+trigger1 = NumPartner = 1
+trigger1 = ID < Partner,ID
+anim = 4550+var(59)+(var(53))*20+(!Life)*20
+ID = 4550+var(59)+(var(53))*20+(!Life)*20
+bindtime = -1
+removetime = -1
+pos = -144,220
+postype = right
+facing = 1
+ownpal = 1
+ontop = 1
+pausemovetime = 2147483647
+supermovetime = 2147483647
+ignorehitpause = 1
+
+[State -2]
+type = RemoveExplod
+trigger1 = NumExplod(4550) > 0 && var(59) != 0
+trigger2 = var(53)
+trigger3 = !fvar(31)
+trigger4 = life = 0
+ID = 4550
+ignorehitpause = 1
+
+[State -2]
+type = RemoveExplod
+trigger1 = NumExplod(4551) > 0 && var(59) != 1
+trigger2 = var(53)
+trigger3 = !fvar(31)
+trigger4 = life = 0
+ID = 4551
+ignorehitpause = 1
+
+[State -2]
+type = RemoveExplod
+trigger1 = NumExplod(4552) > 0 && var(59) != 2
+trigger2 = var(53)
+trigger3 = !fvar(31)
+trigger4 = life = 0
+ID = 4552
+ignorehitpause = 1
+
+[State -2]
+type = RemoveExplod
+trigger1 = NumExplod(4553) > 0 && var(59) != 3
+trigger2 = var(53)
+trigger3 = !fvar(31)
+trigger4 = life = 0
+ID = 4553
+ignorehitpause = 1
+
+[State -2]
+type = RemoveExplod
+trigger1 = NumExplod(4554) > 0 && var(59) != 4
+trigger2 = var(53)
+trigger3 = !fvar(31)
+trigger4 = life = 0
+ID = 4554
+ignorehitpause = 1
+
+[State -2]
+type = RemoveExplod
+trigger1 = NumExplod(4555) > 0 && var(59) != 5
+trigger2 = var(53)
+trigger3 = !fvar(31)
+trigger4 = life = 0
+ID = 4555
+ignorehitpause = 1
+
+[State -2]
+type = RemoveExplod
+trigger1 = NumExplod(4556) > 0 && var(59) != 6
+trigger2 = var(53)
+trigger3 = !fvar(31)
+trigger4 = life = 0
+ID = 4556
+ignorehitpause = 1
+
+[State -2]
+type = RemoveExplod
+trigger1 = NumExplod(4557) > 0 && var(59) != 7
+trigger2 = var(53)
+trigger3 = !fvar(31)
+trigger4 = life = 0
+ID = 4557
+ignorehitpause = 1
+
+[State -2]
+type = RemoveExplod
+trigger1 = NumExplod(4558) > 0 && var(59) != 8
+trigger2 = var(53)
+trigger3 = !fvar(31)
+trigger4 = life = 0
+ID = 4558
+ignorehitpause = 1
+
+[State -2]
+type = RemoveExplod
+trigger1 = NumExplod(4559) > 0 && var(59) != 9
+trigger2 = var(53)
+trigger3 = !fvar(31)
+trigger4 = life = 0
+ID = 4559
+ignorehitpause = 1
+
+[State -2]
+type = RemoveExplod
+trigger1 = NumExplod(4560) > 0 && var(59) != 10
+trigger2 = var(53)
+trigger3 = !fvar(31)
+trigger4 = life = 0
+ID = 4560
+ignorehitpause = 1
+
+[State -2]
+type = RemoveExplod
+trigger1 = NumExplod(4561) > 0 && var(59) != 11
+trigger2 = var(53)
+trigger3 = !fvar(31)
+trigger4 = life = 0
+ID = 4561
+ignorehitpause = 1
+
+[State -2]
+type = RemoveExplod
+trigger1 = NumExplod(4570) > 0 && var(59) != 0
+trigger2 = !var(53)
+trigger3 = !fvar(31)
+trigger4 = life = 0
+ID = 4570
+ignorehitpause = 1
+
+[State -2]
+type = RemoveExplod
+trigger1 = NumExplod(4571) > 0 && var(59) != 1
+trigger2 = !var(53)
+trigger3 = !fvar(31)
+trigger4 = life = 0
+ID = 4571
+ignorehitpause = 1
+
+[State -2]
+type = RemoveExplod
+trigger1 = NumExplod(4572) > 0 && var(59) != 2
+trigger2 = !var(53)
+trigger3 = !fvar(31)
+trigger4 = life = 0
+ID = 4572
+ignorehitpause = 1
+
+[State -2]
+type = RemoveExplod
+trigger1 = NumExplod(4573) > 0 && var(59) != 3
+trigger2 = !var(53)
+trigger3 = !fvar(31)
+trigger4 = life = 0
+ID = 4573
+ignorehitpause = 1
+
+[State -2]
+type = RemoveExplod
+trigger1 = NumExplod(4574) > 0 && var(59) != 4
+trigger2 = !var(53)
+trigger3 = !fvar(31)
+trigger4 = life = 0
+ID = 4574
+ignorehitpause = 1
+
+[State -2]
+type = RemoveExplod
+trigger1 = NumExplod(4575) > 0 && var(59) != 5
+trigger2 = !var(53)
+trigger3 = !fvar(31)
+trigger4 = life = 0
+ID = 4575
+ignorehitpause = 1
+
+[State -2]
+type = RemoveExplod
+trigger1 = NumExplod(4576) > 0 && var(59) != 6
+trigger2 = !var(53)
+trigger3 = !fvar(31)
+trigger4 = life = 0
+ID = 4576
+ignorehitpause = 1
+
+[State -2]
+type = RemoveExplod
+trigger1 = NumExplod(4577) > 0 && var(59) != 7
+trigger2 = !var(53)
+trigger3 = !fvar(31)
+trigger4 = life = 0
+ID = 4577
+ignorehitpause = 1
+
+[State -2]
+type = RemoveExplod
+trigger1 = NumExplod(4578) > 0 && var(59) != 8
+trigger2 = !var(53)
+trigger3 = !fvar(31)
+trigger4 = life = 0
+ID = 4578
+ignorehitpause = 1
+
+[State -2]
+type = RemoveExplod
+trigger1 = NumExplod(4579) > 0 && var(59) != 9
+trigger2 = !var(53)
+trigger3 = !fvar(31)
+trigger4 = life = 0
+ID = 4579
+ignorehitpause = 1
+
+[State -2]
+type = RemoveExplod
+trigger1 = NumExplod(4580) > 0 && var(59) != 10
+trigger2 = !var(53)
+trigger3 = !fvar(31)
+trigger4 = life = 0
+ID = 4580
+ignorehitpause = 1
+
+[State -2]
+type = RemoveExplod
+trigger1 = NumExplod(4581) > 0 && var(59) != 11
+trigger2 = !var(53)
+trigger3 = !fvar(31)
+trigger4 = life = 0
+ID = 4581
+ignorehitpause = 1
+
+[State -2]
+type = RemoveExplod
+trigger1 = NumExplod(4590) > 0 && var(59) != 0
+trigger2 = Life > 0
+trigger3 = !fvar(31)
+ID = 4590
+ignorehitpause = 1
+
+[State -2]
+type = RemoveExplod
+trigger1 = NumExplod(4591) > 0 && var(59) != 0
+trigger2 = Life > 0
+trigger3 = !fvar(31)
+ID = 4591
+ignorehitpause = 1
+
+[State -2]
+type = RemoveExplod
+trigger1 = NumExplod(4592) > 0 && var(59) != 0
+trigger2 = Life > 0
+trigger3 = !fvar(31)
+ID = 4592
+ignorehitpause = 1
+
+[State -2]
+type = RemoveExplod
+trigger1 = NumExplod(4593) > 0 && var(59) != 0
+trigger2 = Life > 0
+trigger3 = !fvar(31)
+ID = 4593
+ignorehitpause = 1
+
+[State -2]
+type = RemoveExplod
+trigger1 = NumExplod(4594) > 0 && var(59) != 0
+trigger2 = Life > 0
+trigger3 = !fvar(31)
+ID = 4594
+ignorehitpause = 1
+
+[State -2]
+type = RemoveExplod
+trigger1 = NumExplod(4595) > 0 && var(59) != 0
+trigger2 = Life > 0
+trigger3 = !fvar(31)
+ID = 4595
+ignorehitpause = 1
+
+[State -2]
+type = RemoveExplod
+trigger1 = NumExplod(4596) > 0 && var(59) != 0
+trigger2 = Life > 0
+trigger3 = !fvar(31)
+ID = 4596
+ignorehitpause = 1
+
+[State -2]
+type = RemoveExplod
+trigger1 = NumExplod(4597) > 0 && var(59) != 0
+trigger2 = Life > 0
+trigger3 = !fvar(31)
+ID = 4597
+ignorehitpause = 1
+
+[State -2]
+type = RemoveExplod
+trigger1 = NumExplod(4598) > 0 && var(59) != 0
+trigger2 = Life > 0
+trigger3 = !fvar(31)
+ID = 4598
+ignorehitpause = 1
+
+[State -2]
+type = RemoveExplod
+trigger1 = NumExplod(4599) > 0 && var(59) != 0
+trigger2 = Life > 0
+trigger3 = !fvar(31)
+ID = 4599
+ignorehitpause = 1
+
+[State -2]
+type = RemoveExplod
+trigger1 = NumExplod(4600) > 0 && var(59) != 0
+trigger2 = Life > 0
+trigger3 = !fvar(31)
+ID = 4600
+ignorehitpause = 1
+
+[State -2]
+type = RemoveExplod
+trigger1 = NumExplod(4601) > 0 && var(59) != 0
+trigger2 = Life > 0
+trigger3 = !fvar(31)
+ID = 4601
+ignorehitpause = 1
+
+
+;================================================
+;ゲージ最大値固定
+
+[State -2]
+type = varset
+trigger1 = TeamMode = Turns
+var(57) = 5000
+ignorehitpause = 1
+
+[State -2]
+type = varset
+triggerall = !(TeamMode = Turns)
+triggerall = NumPartner = 1
+trigger1 = Partner,PowerMax > 5000
+var(57) = Partner,PowerMax
+ignorehitpause = 1
+
+[State -2]
+type = varset
+triggerall = !(TeamMode = Turns)
+triggerall = NumPartner = 1
+trigger1 = Partner,PowerMax <= 5000
+var(57) = 5000
+ignorehitpause = 1
+
+[State -2]
+type = varset
+triggerall = !(TeamMode = Turns)
+trigger1 = NumPartner = 0
+trigger1 = RoundState = [1,2]
+trigger1 = RoundsExisted = 0
+var(57) = 3000
+ignorehitpause = 1
+
+[State -2]
+type = PowerSet
+triggerall = !(TeamMode = Turns)
+trigger1 = NumPartner = 0
+trigger1 = Power > var(57)
+value = var(57)
+ignorehitpause = 1
+
+[State -2];MAX時パワー増加防止
+type = PowerSet
+trigger1 = NumPartner = 0
+trigger1 = var(52)
+trigger1 = Power > var(56)
+value = var(56)
+ignorehitpause = 1
+
+[State -2]
+type = varset
+trigger1 = !var(52)
+var(56) = 0
+ignorehitpause = 1
+
+[State -2];ゲージ最大値変動用ヘルパー
+type = Helper
+triggerall = Lose
+triggerall = numhelper(20000+var(27)) = 0
+trigger1 = NumPartner = 0
+trigger1 = !(TeamMode = Turns)
+;trigger2 = NumPartner = 1
+;trigger2 = Partner,PowerMAX <= 5000
+ID = 20000+var(27)
+name = "powermax"
+postype = p1
+pos = 0,0
+sprpriority = 2
+stateno = 10000
+helpertype = normal
+keyctrl = 0
+persistent = 0
+ignorehitpause = 1
+ownpal = 1
+supermovetime = 2147483647
+pausemovetime = 2147483647
+
+
+;================================================
+
+[State -2];リバーサルコマンド入力受付用ヘルパー
+type = Helper
+triggerall = !var(59)
+trigger1 = numhelper(10000+var(27)) = 0
+ID = 10000+var(27)
+name = "Reversal"
+postype = p1
+pos = -999,-999
+sprpriority = -1
+stateno = 12000
+helpertype = normal
+keyctrl = 1
+pausemovetime = 2147483647
+supermovetime = 2147483647
+persistent = 0
+ignorehitpause = 1
+
+
+;================================================
+;超必殺技使用可能フラグ
+
+[State -2];瀕死フラグ
+type = varset
+trigger1 = (100*life/lifemax) > 25
+var(53) = 0
+ignorehitpause = 1
+
+[State -2]
+type = varset
+trigger1 = (100*life/lifemax) <= 25
+var(53) = 1
+ignorehitpause = 1
+
+[State -2];超必殺技使用可能フラグ
+type = varset
+trigger1 = Power < 1000 && !var(52)
+var(58) = 0
+ignorehitpause = 1
+
+[State -2]
+type = varset
+trigger1 = Power >= 1000 && !var(52)
+trigger2 = Power < 1000 && var(52)
+var(58) = 1
+ignorehitpause = 1
+
+[State -2]
+type = varset
+trigger1 = Power >= 1000 && var(52) && !var(53)
+var(58) = 2
+ignorehitpause = 1
+
+[State -2]
+type = varset
+trigger1 = Power >= 1000 && var(52) && var(53)
+var(58) = 3
+ignorehitpause = 1
+
+
+;================================================
+;MAX発動
+
+[State -2]
+type = varadd
+trigger1 = var(52)
+var(52) = 1
+ignorehitpause = 1
+
+[State -2]
+type = varset
+trigger1 = var(52) > 780
+trigger2 = RoundState = 4
+var(52) = 0
+ignorehitpause = 1
+
+[State -2]
+type = PalFX
+triggerall = RoundState = 2
+triggerall = var(52)
+triggerall = !var(54)
+trigger1 = (GameTime%2) = 0
+time = 1
+add = 64,64,0
+mul = 224,224,224
+ignorehitpause = 1
+
+[State -2];ダメージ補正
+type = varset
+trigger1 = var(52)
+fvar(10) = 0.75
+ignorehitpause = 1
+
+[State -2];ダメージ補正
+type = varset
+trigger1 = !var(52)
+fvar(10) = 1
+ignorehitpause = 1
+
+
+;================================================
+;どこキャン
+
+[State -2];どこキャン成立フラグ
+type = varset
+Triggerall = var(52)
+Trigger1 = StateNo = 200
+Trigger2 = StateNo = 205 && !(movecontact = [1,3])
+Trigger3 = StateNo = 210
+Trigger4 = StateNo = 215 && !(movecontact = [1,3])
+Trigger5 = StateNo = 220
+Trigger6 = StateNo = 225 && !(movecontact = [1,3])
+Trigger7 = StateNo = 230
+Trigger8 = StateNo = 235 && !(AnimElem = 10, < 0 && (movecontact = [1,3]))
+Trigger9 = StateNo = 240 && !(movecontact = [1,3])
+Trigger10 = StateNo = 250 && AnimElem = 12, >= 0 && (movecontact = [1,3])
+Trigger11 = StateNo = 400 && !(movecontact = [1,3])
+Trigger12 = StateNo = 410 && !(movecontact = [1,3])
+Trigger13 = StateNo = 420
+Trigger14 = StateNo = 430 && !(movecontact = [1,3])
+Trigger15 = NumTarget(1300) && (movecontact = [1,3])
+Trigger16 = NumTarget(1350) && (movecontact = [1,3])
+Trigger17 = NumTarget(1402) && (movecontact = [1,3])
+Trigger18 = NumTarget(1452) && (movecontact = [1,3])
+ignorehitpause = 1
+var(51) = 1
+
+[State -2]
+type = varadd
+trigger1 = var(51)
+var(51) = 1
+ignorehitpause = 1
+
+[State -2]
+type = varset
+trigger1 = var(51) > 10
+var(51) = 0
+ignorehitpause = 1
+
+[State -2]
+type = varadd
+trigger1 = var(54)
+var(54) = 1
+ignorehitpause = 1
+
+[State -2]
+type = varset
+trigger1 = var(54) > 8
+var(54) = 0
+ignorehitpause = 1
+
+
+;================================================
+;カウンターヒット
+
+[State -2]
+type = VarSet
+trigger1 = P2MoveType = A
+var(45) = 1
+
+[State -2]
+type = VarSet
+trigger1 = P2MoveType != A && ProjHit = 0
+var(45) = 0
+
+[State -2]
+type = TargetLifeAdd
+trigger1 = var(45)
+trigger1 = NumTarget = 1
+trigger1 = StateNo != [800,900)
+trigger1 = StateNo != [1200,1300)
+trigger1 = StateNo < 2000
+value = -Floor(Target,GetHitVar(damage)*0.25)
+ignorehitpause = 1
+
+[State -2]
+type = EnvColor
+triggerall = StateNo != [800,900)
+triggerall = StateNo != [1200,1300)
+triggerall = StateNo < 2000
+triggerall = var(45)
+trigger1 = movehit = 1
+trigger2 = projhit = 1
+value = 255,255,255
+time = 1
+under = 1
+ignorehitpause = 1
+
+[State -2]
+type = VarSet
+triggerall = !var(44)
+triggerall = var(45)
+triggerall = StateNo != [800,900)
+triggerall = StateNo != [1200,1300)
+triggerall = StateNo < 2000
+trigger1 = movehit = 1
+trigger2 = projhit = 1
+var(44) = 1
+ignorehitpause = 1
+
+[State -2, PowerReset]
+type = VarAdd
+trigger1 = var(44)
+var(44) = 1
+ignorehitpause = 0
+
+[State -2]
+type = VarSet
+trigger1 = var(44) > 40
+var(44) = 0
+
+[State -2]
+type = Explod
+triggerall = TeamSide = 1
+triggerall = NumExplod(8550) = 0
+triggerall = P2MoveType = H
+triggerall = var(45)
+trigger1 = movehit = 1
+trigger1 = StateNo != [800,900)
+trigger2 = Projhit = 1
+anim = 8550
+id = 8550
+pos = 2,100
+postype = Left
+bindtime = 34
+removetime = 41
+ontop = 1
+ownpal = 1
+ignorehitpause = 1
+vel = -10,0
+
+[State -2]
+type = Explod
+triggerall = TeamSide = 2
+triggerall = NumExplod(8550) = 0
+triggerall = P2MoveType = H
+triggerall = var(45)
+trigger1 = movehit = 1
+trigger1 = StateNo != [800,900)
+trigger2 = projhit = 1
+anim = 8550
+id = 8550
+pos = -69,100
+postype = right
+bindtime = 34
+removetime = 41
+ontop = 1
+ownpal = 1
+ignorehitpause = 1
+vel = 10,0
+
+
+;================================================
+;カイザーウェイブ、フェニックス
+
+[State -2]
+type = RemoveExplod
+trigger1 = NumExplod(1000) 
+trigger1 = StateNo != [1000,1010]
+ID = 1000
+ignorehitpause = 1
+
+[State -2]
+type = RemoveExplod
+trigger1 = NumExplod(1001) 
+trigger1 = StateNo != [1000,1010]
+ID = 1001
+ignorehitpause = 1
+
+[State -2]
+type = RemoveExplod
+trigger1 = NumExplod(1002) 
+trigger1 = StateNo != [1000,1010]
+ID = 1002
+ignorehitpause = 1
+
+[State -2]
+type = AssertSpecial
+trigger1 = NumProjID(1002) = 1
+trigger2 = NumProjID(3002) = 1
+trigger3 = NumProjID(3005) = 1
+trigger4 = NumProjID(3006) = 1
+trigger5 = NumProjID(3009) = 1
+trigger6 = NumProjID(3010) = 1
+trigger7 = var(11) = 2
+flag = unguardable
+ignorehitpause = 1
+
+[State -2];MAX2演出消去
+type = RemoveExplod
+trigger1 = ctrl
+Id = 8540
+ignorehitpause = 1
+
+[State -2];MAX2演出消去
+type = RemoveExplod
+trigger1 = ctrl || MoveGuarded
+Id = 8541
+ignorehitpause = 1
+
+;================================================
+;ダークバリヤー
+
+[State -2];反射飛び道具ヒット
+type = PowerAdd
+triggerall = !var(52)
+trigger1 = ProjContactTime(1501) = 1
+trigger2 = ProjContactTime(1502) = 1
+trigger3 = ProjContactTime(1503) = 1
+value = 100
+
+
+;================================================
+;屈伸ガードフラグ
+
+[State -2];初期化
+type = varset
+trigger1 = StateNo != [120,154]
+trigger2 = var(13) > 15
+trigger3 = StateNo = [120,154]
+trigger3 = Command != "holdback"
+var(13) = 0
+ignorehitpause = 1
+
+[State -2]
+type = varset
+triggerall = Time = 1
+triggerall = Command = "holdback"
+trigger1 = StateNo = 120
+trigger2 = PrevStateNo = 130 && StateNo = 131
+trigger2 = var(13) = [1,15]
+trigger3 = PrevStateNo = 131 && StateNo = 130
+trigger3 = var(13) = [1,15]
+var(13) = 1
+ignorehitpause = 1
+
+[State -2]
+type = varadd
+triggerall = var(13)
+trigger1 = Command = "holdback"
+trigger1 = StateNo = [120,154]
+trigger1 = StateType = S
+trigger1 = Command != "holddown"
+var(13) = 1
+ignorehitpause = 1
+
+[State -2]
+type = varadd
+triggerall = var(13)
+trigger1 = Command = "holdback"
+trigger1 = StateNo = [120,154]
+trigger1 = StateType = C
+trigger1 = Command = "holddown"
+var(13) = 1
+ignorehitpause = 1
+
+
+[State -2, 自動ステート脱出]
+type = VarAdd
+triggerall = Life > 0
+triggerall = MoveType = H && StateNo != [120,159]
+triggerall = P2MoveType = A
+triggerall = PalNo = 12
+trigger1 = GetHitVar(damage)
+var(8) = GetHitVar(damage)
+
+[State -2]
+type = VarSet
+triggerall = PalNo = 12
+trigger1 = MoveType != H
+trigger2 = StateNo = [120,159]
+trigger3 = Life = 0
+trigger4 = Ctrl
+trigger5 = StateType = L
+var(8) = 0
+
+[State -2]
+type = ChangeState
+triggerall = PalNo = 12
+triggerall = StateNo != 5050
+triggerall = MoveType = H && StateType != L
+trigger1 = var(8) >= Ceil(LifeMax/3.0)
+trigger2 = var(8) >= Ceil(LifeMax/5.0)
+trigger2 = GetHitVar(hitcount) > 20
+value = 5050
+ignorehitpause = 1
+
+[State -2];バグ回避（飛び道具用）
+type = TargetState
+triggerall = P2MoveType = H
+triggerall = NumTarget(1000) || NumTarget(8000)
+triggerall = Target,Time > 30
+trigger1 = Target,StateNo = 1050
+trigger2 = Target,StateNo = 1052
+value = 5050
+
+[State -2];バグ回避（飛び道具用）
+type = TargetState
+triggerall = P2MoveType = H
+trigger1 = P2StateNo = 1050
+trigger1 = EnemyNear(var(2)),Time > 30
+trigger2 = P2StateNo = 1052
+trigger2 = EnemyNear(var(2)),Time > 30
+value = 5050
+
+[State -2];バグ回避（ステート奪取技用）
+type = TargetState
+triggerall = P2MoveType = H
+trigger1 = NumTarget(1200)
+trigger1 = Target,StateNo = 1220 && StateNo != [1210,1212]
+trigger1 = Target,Time >= 5 && MoveType != A
+trigger2 = NumTarget(2000)
+trigger2 = Target,StateNo = 2020 && StateNo != 2010
+trigger2 = Target,Time >= 5 && MoveType != A
+trigger3 = NumTarget(2100)
+trigger3 = Target,StateNo = 2120 && StateNo != 2110 && StateNo != 2112
+trigger3 = Target,Time >= 5 && MoveType != A
+trigger4 = NumTarget(2500)
+trigger4 = Target,StateNo = 2520 && StateNo != 2510
+trigger4 = Target,Time >= 5 && MoveType != A
+trigger5 = NumTarget(2600)
+trigger5 = Target,StateNo = 2620 && StateNo != 2610
+trigger5 = Target,Time >= 5 && MoveType != A
+trigger6 = NumTarget(3500)
+trigger6 = Target,StateNo = 3520 && StateNo != 3510
+trigger6 = Target,Time >= 5 && MoveType != A
+trigger7 = P2StateNo = 1220 && StateNo != [1210,1212]
+trigger7 = EnemyNear(var(2)),Time >= 5 && MoveType != A
+trigger8 = P2StateNo = 2020 && StateNo != 2010
+trigger8 = EnemyNear(var(2)),Time >= 5 && MoveType != A
+trigger9 = P2StateNo = 2120 && StateNo != 2110 && StateNo != 2112
+trigger9 = EnemyNear(var(2)),Time >= 5 && MoveType != A
+trigger10 = P2StateNo = 2520 && StateNo != 2510
+trigger10 = EnemyNear(var(2)),Time >= 5 && MoveType != A
+trigger11 = P2StateNo = 2620 && StateNo != 2610
+trigger11 = EnemyNear(var(2)),Time >= 5 && MoveType != A
+trigger12 = P2StateNo = 3520 && StateNo != 3510
+trigger12 = EnemyNear(var(2)),Time >= 5 && MoveType != A
+value = 5050
+
+
+[State -2];RemoveExplod
+type = RemoveExplod
+trigger1 = StateNo != 980
+ID = 980
+
+[State -2]
+type = StopSnd
+trigger1 = StateNo != 930
+channel = 18
+
+;================================================
+
+
+
+
+;以下AI専用
+
+
+
+
+;==================================================================
+;==================================================================
+;==================================================================
+
+【AI用】
+
+
+;================================================
+;ランダム変数（10択）
+
+[State -2]
+type = varrandom
+trigger1 = 1
+v = 35
+range = 1,10
+ignorehitpause = 1
+
+
+;================================================
+;敵起き上がり時間
+
+[State -2];敵A、起き上がり時間
+type = varset
+triggerall = RoundState = 2
+triggerall = !var(15)
+trigger1 = Enemy(0),StateNo = 5120
+trigger1 = Enemy(0),Time = 1
+var(15) = Enemy(0),AnimTime
+
+[State -2];敵B、起き上がり時間
+type = varset
+triggerall = RoundState = 2
+triggerall = NumEnemy = 2
+triggerall = !var(16)
+trigger1 = Enemy(1),StateNo = 5120
+trigger1 = Enemy(1),Time = 1
+var(16) = Enemy(1),AnimTime
+
+[State -2]
+type = varset
+triggerall = RoundState = 2
+trigger1 = NumEnemy = 1
+var(17) = var(15)
+
+[State -2]
+type = varset
+triggerall = RoundState = 2
+triggerall = NumEnemy = 2
+trigger1 = abs(Pos X - Enemy(0),Pos X) <= abs(Pos X - Enemy(1),Pos X)
+var(17) = var(15)
+
+[State -2]
+type = varset
+triggerall = RoundState = 2
+triggerall = NumEnemy = 2
+trigger1 = abs(Pos X - Enemy(0),Pos X) >= abs(Pos X - Enemy(1),Pos X)
+var(17) = var(16)
+
+
+;================================================
+;対飛び道具＆ヘルパー用
+
+[State -2]
+type = varset
+trigger1 = RoundState != 2
+var(30) = 0
+
+[State -2]
+type = varset
+triggerall = !var(30)
+trigger1 = Ctrl
+var(30) = GameTime
+persistent = 0
+
+[State -2];敵Aヘルパー数
+type = varset
+triggerall = RoundState = 2
+trigger1 = GameTime = var(30)
+trigger2 = (GameTime - var(30))%200 = 1
+trigger2 = P2MoveType != A
+var(31) = Enemy(0),NumHelper
+ignorehitpause = 1
+
+[State -2];敵Bヘルパー数
+type = varset
+triggerall = NumEnemy = 2
+trigger1 = GameTime = var(30)
+trigger2 = (GameTime - var(30))%200 = 1
+trigger2 = P2MoveType != A
+var(32) = Enemy(1),NumHelper
+ignorehitpause = 1
+
+[State -2]
+type = varset
+triggerall = Enemy(0),NumHelper - var(31) > 0
+trigger1 = NumEnemy = 1
+trigger2 = NumEnemy = 2
+trigger2 = Enemy(1),NumHelper - var(32) > 0
+var(33) = 1
+ignorehitpause = 1
+
+[State -2]
+type = varset
+trigger1 = NumEnemy = 1
+trigger1 = Enemy(0),NumHelper - var(31) <= 0
+trigger2 = NumEnemy = 2
+trigger2 = Enemy(0),NumHelper - var(31) <= 0
+trigger2 = Enemy(1),NumHelper - var(32) <= 0
+var(33) = 0
+ignorehitpause = 1
+
+[State -2];敵飛び道具発射フラグ
+type = VarSet
+trigger1 = NumEnemy = 1
+trigger1 = Enemy,NumProj
+trigger2 = NumEnemy = 2
+trigger2 = Enemy(0),NumProj || Enemy(1),NumProj
+var(34) = 1
+ignorehitpause = 1
+
+[State -2]
+type = VarSet
+trigger1 = NumEnemy = 1
+trigger1 = Enemy,NumProj = 0
+trigger2 = NumEnemy = 2
+trigger2 = Enemy(0),NumProj = 0 && Enemy(1),NumProj = 0
+var(34) = 0
+ignorehitpause = 1
+
+;==================================================================
+;カイザーウェイブ着弾時間
+
+[State -2];カイザーウェイブ着弾時間（通常時）
+type = varset
+triggerall = StateNo != [1000,1100)
+trigger1 = var(11) != 1
+trigger1 = 10 + Floor((fvar(2) - 119)/16) >= 10
+fvar(1) = 10 + Floor((fvar(2) - 119)/16) 
+ignorehitpause = 1
+
+[State -2];カイザーウェイブ着弾時間（通常時）
+type = varset
+triggerall = StateNo != [1000,1100)
+trigger1 = var(11) = 1
+trigger1 = 10 + Floor((fvar(2) + 49)/16) >= 10
+fvar(1) = 10 + Floor((fvar(2) + 49)/16) 
+ignorehitpause = 1
+
+[State -2];カイザーウェイブ着弾時間（通常時）
+type = varset
+triggerall = StateNo != [1000,1100)
+trigger1 = var(11) != 1
+trigger1 = 10 + Floor((fvar(2) - 119)/16) < 10
+trigger2 = var(11) = 1
+trigger2 = 10 + Floor((fvar(2) + 49)/16) < 10
+fvar(1) = 10 
+ignorehitpause = 1
+
+[State -2];カイザーウェイブ着弾時間（発射時）
+type = varset
+triggerall = StateNo = [1000,1100)
+trigger1 = var(11) != 1
+trigger1 = 7 + Floor((fvar(2) - 119)/16) >= 7
+fvar(1) = 7 + Floor((fvar(2) - 119)/16) 
+ignorehitpause = 1
+
+[State -2];カイザーウェイブ着弾時間（発射時）
+type = varset
+triggerall = StateNo = [1000,1100)
+trigger1 = var(11) = 1
+trigger1 = 7 + Floor((fvar(2) + 49)/16) >= 7
+fvar(1) = 7 + Floor((fvar(2) + 49)/16) 
+ignorehitpause = 1
+
+[State -2];カイザーウェイブ着弾時間（発射時）
+type = varset
+triggerall = StateNo = [1000,1100)
+trigger1 = var(11) != 1
+trigger1 = 7 + Floor((fvar(2) - 119)/16) < 7
+trigger2 = var(11) = 1
+trigger2 = 7 + Floor((fvar(2) + 49)/16) < 7
+fvar(1) = 7 
+ignorehitpause = 1
+
+
+;==================================================================
+;カイザーウェイブ射程距離
+
+[State -2]
+type = varset
+trigger1 = StateNo != [1000,1100)
+fvar(2) = P2Dist X - 8 - EnemyNear(var(2)),Vel X * 10
+ignorehitpause = 1
+
+[State -2]
+type = varset
+trigger1 = StateNo = [1000,1100)
+fvar(2) = P2Dist X - 8 - EnemyNear(var(2)),Vel X * 7
+ignorehitpause = 1
+
+
+;==================================================================
+;座標計算（迎撃用）
+
+[State -2];カイザーウェイブ
+type = varset
+trigger1 = 1
+fvar(14) = P2BodyDist Y + EnemyNear(var(2)),Vel Y*fvar(1) + 0.5*EnemyNear(var(2)),Const(movement.yaccel)*fvar(1)*(fvar(1)-1)
+ignorehitpause = 1
+
+
+;==================================================================
+;座標計算（追撃用）
+
+[State -2];超必殺
+type = varset
+triggerall = P2StateNo = 1053
+triggerall = var(58) || var(52)
+Trigger1 = (P2Life >= (130*fvar(37)*fvar(10)/(50+EnemyNear(var(2)),Const(data.defence))))
+trigger1 = P2Dist X = [-12,110]
+trigger2 = P2Dist X = (110,140]
+fvar(15) = P2BodyDist Y + EnemyNear(var(2)),Vel Y*7 + 0.5*0.47*7*6
+ignorehitpause = 1
+
+[State -2];カイザーウェイブ
+type = varset
+triggerall = P2StateNo = 1053
+trigger1 = P2Dist X > IfElse(var(58),140,110)
+fvar(15) = P2BodyDist Y + EnemyNear(var(2)),Vel Y*fvar(1) + 0.5*0.47*fvar(1)*(fvar(1)-1)
+ignorehitpause = 1
+
+[State -2];ゴッドプレス
+type = varset
+triggerall = P2StateNo = 1053
+Triggerall = !var(58) || (P2Life < (130*fvar(37)*fvar(10)/(50+EnemyNear(var(2)),Const(data.defence))) && !var(52))
+trigger1 = P2Dist X = [-12,75]
+fvar(15) = P2BodyDist Y + EnemyNear(var(2)),Vel Y*11 + 0.5*0.47*11*10
+ignorehitpause = 1
+
+[State -2];ジェノサイドカッター
+type = varset
+triggerall = P2StateNo = 1053
+Triggerall = !var(58) || (P2Life < (130*fvar(37)*fvar(10)/(50+EnemyNear(var(2)),Const(data.defence))) && !var(52))
+trigger1 = P2Dist X = (75,110]
+fvar(15) = P2BodyDist Y + EnemyNear(var(2)),Vel Y*9 + 0.5*0.47*9*8
+ignorehitpause = 1
+
+[State -2];超必殺
+type = varset
+triggerall = P2StateNo = 1326
+triggerall = var(58) || var(52)
+Trigger1 = (P2Life >= (130*fvar(37)*fvar(10)/(50+EnemyNear(var(2)),Const(data.defence))))
+trigger1 = P2Dist X = [-12,110]
+trigger2 = P2Dist X = (110,140]
+fvar(15) = P2BodyDist Y + EnemyNear(var(2)),Vel Y*7 + 0.5*0.55*7*6
+ignorehitpause = 1
+
+[State -2];カイザーウェイブ
+type = varset
+triggerall = P2StateNo = 1326
+trigger1 = P2Dist X > IfElse(var(58),140,110)
+fvar(15) = P2BodyDist Y + EnemyNear(var(2)),Vel Y*fvar(1) + 0.5*0.55*fvar(1)*(fvar(1)-1.0)
+ignorehitpause = 1
+
+[State -2];ゴッドプレス
+type = varset
+triggerall = P2StateNo = 1326
+Triggerall = !var(58) || (P2Life < (130*fvar(37)*fvar(10)/(50+EnemyNear(var(2)),Const(data.defence))) && !var(52))
+trigger1 = P2Dist X = [-12,75]
+fvar(15) = P2BodyDist Y + EnemyNear(var(2)),Vel Y*11 + 0.5*0.55*11*10
+ignorehitpause = 1
+
+[State -2];ジェノサイドカッター
+type = varset
+triggerall = P2StateNo = 1326
+Triggerall = !var(58) || (P2Life < (130*fvar(37)*fvar(10)/(50+EnemyNear(var(2)),Const(data.defence))) && !var(52))
+trigger1 = P2Dist X = (75,110]
+fvar(15) = P2BodyDist Y + EnemyNear(var(2)),Vel Y*9 + 0.5*0.55*9*8
+ignorehitpause = 1
+
+[State -2];超必殺
+type = varset
+triggerall = P2StateNo = 1421
+Triggerall = var(58) || var(52)
+Trigger1 = (P2Life >= (130*fvar(37)*fvar(10)/(50+EnemyNear(var(2)),Const(data.defence))))
+trigger1 = P2Dist X = [-12,110]
+trigger2 = P2Dist X = (110,140]
+fvar(15) = P2BodyDist Y + EnemyNear(var(2)),Vel Y*7 + 0.5*0.65*7*6
+ignorehitpause = 1
+
+[State -2];カイザーウェイブ
+type = varset
+triggerall = P2StateNo = 1421
+trigger1 = P2Dist X > 140
+fvar(15) = P2BodyDist Y + EnemyNear(var(2)),Vel Y*fvar(1) + 0.5*0.65*fvar(1)*(fvar(1)-1.0)
+ignorehitpause = 1
+
+[State -2];ゴッドプレス
+type = varset
+triggerall = P2StateNo = 1421
+Triggerall = !var(58) || (P2Life < (130*fvar(37)*fvar(10)/(50+EnemyNear(var(2)),Const(data.defence))) && !var(52))
+trigger1 = P2Dist X = [-12,75]
+fvar(15) = P2BodyDist Y + EnemyNear(var(2)),Vel Y*11 + 0.5*0.65*11*10
+ignorehitpause = 1
+
+[State -2];ジェノサイドカッター
+type = varset
+triggerall = P2StateNo = 1421
+Triggerall = !var(58) || (P2Life < (130*fvar(37)*fvar(10)/(50+EnemyNear(var(2)),Const(data.defence))) && !var(52))
+trigger1 = P2Dist X = (75,110]
+fvar(15) = P2BodyDist Y + EnemyNear(var(2)),Vel Y*9 + 0.5*0.65*9*8
+ignorehitpause = 1
+
+
+[State -2]
+type = VarSet
+trigger1 = 1
+var(36) = EnemyNear(var(2)),GetHitVar(hittime)
+ignorehitpause = 1
+
+
+;==================================================================
+;==================================================================
+;==================================================================
+;【デバッグ用】
+
+[State -2]
+type = varset
+trigger1 = 1
+fvar(3) = Pos Y + Vel Y*9 + 0.5*Const(movement.yaccel)*9*8
+
+
+[State -2, デバック(変数確認)]
+Type = DisplayToClipBoard
+Trigger1 = 1
+Text = "(8)=%d,f(6)=%f,f(18)=%f,(36)=%d,(33)=%d,\n"
+Params = var(8),fvar(6),fvar(18),var(36),var(33)
+IgnoreHitPause = 1
+
+[State -2, 距離確認デバック]
+type = AppendToClipboard
+trigger1 = 1
+text =  "DistX:%f,BodyY:%f,body X:%f,Pos:%f,\n"
+params = P2Dist X, P2BodyDist Y, P2BodyDist X, abs(Pos X - EnemyNear,Pos X)
+IgnoreHitPause = 1
+

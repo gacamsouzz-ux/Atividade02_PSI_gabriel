@@ -1,0 +1,1098 @@
+﻿; Definitions of system screens
+
+; Motif: MUGEN1
+; Optimal resolution: 1280x720
+; Supported languages: en, ja
+
+; Notes about fonts:
+;   - up to 10 fonts can be specified in the [Files] section.
+;   - fonts indexed here do not refer to the ones in fight.def
+;   - fonts are search in directories in the following order:
+;     1. system directory
+;     2. mugen program directory (not recommended to keep custom fonts here)
+;     3. data/ (not recommended to keep custom fonts here)
+;     4. font/
+
+;----------------------------
+[Info]
+name = "MUGEN1"           ;Name of motif
+author = "Elecbyte"       ;Motif author name
+versiondate = 01,01,2011  ;Version date of motif (MM-DD-YYYY) (new in MUGEN 1.0)
+mugenversion = 1.0        ;Version of M.U.G.E.N motif is compatible with (new in MUGEN 1.0)
+localcoord = 640,480      ;Local coordinate space width and height (new in MUGEN 1.0)
+
+;----------------------------
+;Directories are checked in this order:
+;1. current directory system.def is in
+;2. data/
+;3. your MUGEN directory
+;eg. If you write "spr = system.sff", and this system.def file
+;    is in ~/mugen/data/mymotif/, then Mugen will first look
+;    for ~/mugen/data/mymotif/system.sff. If it does not find
+;    it there, it looks for ~/mugen/data/system.sff (the default).
+;    Finally, if that is not found, it will look for
+;    ~/mugen/system.sff. 
+
+[Files]
+spr = system.sff          ;Filename of sprite data
+snd = system.snd          ;Filename of sound data
+logo.storyboard =      ;Logo storyboard definition (optional)
+intro.storyboard =        ;Intro storyboard definition (optional)
+select = select.def       ;Character and stage selection list
+fight = data/fight.def      ;Fight definition filename
+;System fonts      ;Fight definition filename
+font4 = font/menu1.fnt
+font5 = font/menu0.fnt
+font6 = font/NAME.fnt
+font7 = font/smallfont.fnt
+font8 = font/main.fnt
+font9 = font/name-big.fnt 
+
+; Load alternative victory quote font (font5) if language is "ja".
+[ja.Files]
+spr = system.sff          ;Filename of sprite data
+snd = system.snd          ;Filename of sound data
+logo.storyboard =         ;Logo storyboard definition (optional)
+intro.storyboard =        ;Intro storyboard definition (optional)
+select = select.def       ;Character and stage selection list
+fight = fight.def         ;Fight definition filename
+;System fonts
+font1 = f-4x6.def
+font2 = name14.def
+font3 = enter48.def
+font4 = arcade.def
+font5 = msgothic-tt36.def
+;font5.height = 36         ;Uncomment to override the size of the font (Truetype fonts only)
+font6 = msgothic-tt36.def
+font6.height = 13
+
+;----------------------------
+[Music]
+ ;Put a filename for a MOD, MP3 or MIDI here, or just leave it
+ ;blank if you do not want music. If an invalid filename is
+ ;given, then no music will play.
+ ;To play mymusic.mp3 from the sound/ directory, put:
+ ;  title.bgm = sound/mymusic.mp3
+ ;Music will continue to play between screens if the files names
+ ;are the same, and both BGMs are specified to loop.
+  ;Music to play at title screen.
+title.bgm = 
+title.bgm.volume = 100    ;volume scaling factor in percent. 100 is default
+title.bgm.loop = 1        ;Set to 0 to prevent looping
+title.bgm.loopstart = 
+title.bgm.loopend = 
+  ;Music to play at char select screen.
+select.bgm = sound/select.mp3
+select.bgm.volume = 
+select.bgm.loop = 1
+select.bgm.loopstart =
+select.bgm.loopend = 
+  ;Music to play at versus screen.
+vs.bgm = sound/vs.mp3
+vs.bgm.volume = 
+vs.bgm.loop = 0
+vs.bgm.loopstart =
+vs.bgm.loopend = 
+  ;Music to play at victory screen.
+victory.bgm = sound/winners.mp3
+victory.bgm.volume =
+victory.bgm.loop = 0
+victory.bgm.loopstart =
+victory.bgm.loopend = 
+
+;-------------------------------------------------------------------
+;-------------------------------------------------------------------
+;Title screen definition
+;All but last 3 parameters are *2001.04.14 NEW*
+[Title Info]
+fadein.time=10
+fadeout.time=10
+menu.pos =320,240
+menu.item.font =;3,0,0
+menu.item.active.font =8,0,0
+menu.item.spacing =0, 0
+; Names for each of the items in the menu. Names must be in quotes.
+menu.itemname.arcade ="A";"ARCADE"
+menu.itemname.versus ="B";"VS MODE"
+menu.itemname.teamarcade ="C";"TEAM ARCADE"
+menu.itemname.teamversus ="D";"VS"
+menu.itemname.teamcoop =
+menu.itemname.survival=
+menu.itemname.survivalcoop=
+menu.itemname.training ="E";"TRAINING"
+menu.itemname.watch =
+menu.itemname.options ="F";"OPTIONS"
+menu.itemname.exit ="G";"EXIT"
+; These parameters define the window in which the items are visible
+; in.
+menu.window.margins.y = 320,240
+menu.window.visibleitems =240
+menu.boxcursor.visible =0				;Set to 0 to disable default cursor display
+menu.boxcursor.coords =-58,-10,57,2
+; These are the sounds for cursor movement
+cursor.move.snd =100,0
+cursor.done.snd =100,1
+cancel.snd =100,2
+
+
+;----------------------------
+;Å¸ÀÌÆ² ¹è°æ ¼³Á¤
+[TitleBGdef]
+bgclearcolor = 0,0,0
+
+[TitleBG 1]
+type = normal
+spriteno = 100, 0
+start = -160,0
+;--------------------------------------------------------------------------------------------------
+[Infobox] ;(new in MUGEN 1.0)
+text.font = 6,0,1
+
+;----------------------------
+[Infobox Text] ;(new in MUGEN 1.0)
+Welcome to M.U.G.E.N 1.0!
+_
+* New to M.U.G.E.N? Read docs/mugen.html to get started.
+_
+* Meet the M.U.G.E.N community! Visit http://elecbyte.com/forum.
+_
+* To add a character, extract it into its own directory in chars/ and edit data/select.def.
+* To add a stage, extract it into stages/ and edit data/select.def. Put music files inside sound/.
+_
+* The current motif is "mugen1". To make changes to this motif (including this text), open data/mugen1/system.def with a text editor such as Notepad.
+_
+* To increase then number of character slots, use the "big" motif. Change the motif line in mugen.cfg to: motif = data/big/system.def
+_
+* Installation instructions for motifs vary. Some require you to overwrite system files. If you do install a motif that overwrites files, you may need to change the motif line in mugen.cfg to: motif = data/system.def
+
+;----------------------------
+[ja.Infobox Text] ;(new in MUGEN 1.0)
+M.U.G.E.N 1.0 をご利用いただいてありがとうございます！
+_
+このメッセージは、data/mugen1/system.defで編集できます。
+
+;-------------------------------------------------------------------
+;Ä³¸¯ÅÍ ¼¿·ºÆ® ¹è°æ ¼³Á¤
+[Select Info]
+fadein.time = 10
+fadeout.time = 10
+rows = 7
+columns = 8
+wrapping = 0              ;1 to let cursor wrap around
+pos = 355,52           ;Position to draw to
+showEmptyBoxes = 1
+moveOverEmptyBoxes = 0
+cell.size = 31,51       ;x,y size of each cell (in pixels)
+cell.spacing = 5     ;space between each cell
+cell.bg.spr = 150,0       ;Note: Don't use animation for cells
+cell.random.spr = 151,0   ;Icon for random select (don't use animation)
+cell.random.switchtime = 4;Time to wait before changing to another random portrait
+p1.cursor.startcell =2,1
+p1.cursor.active.anim = 160
+p1.cursor.done.anim = 161
+p1.cursor.move.snd = 100,0
+p1.cursor.done.snd = 100,1
+p1.random.move.snd = 100,0
+p2.cursor.startcell = 4,1
+p2.cursor.active.anim = 170
+p2.cursor.done.anim = 171
+p2.cursor.blink = 1       ;1 to blink p2's cursor if overlapping p1's
+p2.cursor.move.snd = 100,0
+p2.cursor.done.snd = 100,1
+p2.random.move.snd = 100,0
+random.move.snd.cancel = 0;1 to have random move sound cancel itself when played repeatedly
+stage.move.snd = 100,0
+stage.done.snd = 100,1
+cancel.snd = 100,2
+portrait.offset = 0,0
+portrait.scale=0.01,0.01
+title.offset = 319,13     ;Position of title (Arcade Mode, etc)
+title.font = 7,0,0        ;Font of title (-1 for none)
+
+;ºòÆ÷Æ®¸´
+p1.face.offset = 27,50   ;Position to put big portrait
+p1.face.scale = 1,1
+p1.face.facing = 1
+p2.face.offset = 27,255
+p2.face.scale = 1,1
+p2.face.facing = 1
+
+;ÀÌ¸§
+p1.name.offset = 277,150  ;Position to put name
+p1.name.font = 7,0,0    ;Set to -1 for no display
+p2.name.offset = 277,350
+p2.name.font = 7,0,0
+
+;½ºÅ×ÀÌÁö ¼±ÅÃ
+stage.pos = 320,470
+stage.active.font = 7,0,0
+stage.active2.font = 7,0,0  ;Second font color for blinking
+stage.done.font = 7,0
+
+;=======Team menu=======
+
+teammenu.move.wrapping =1
+p1.teammenu.pos =18,100
+p1.teammenu.bg.spr =11,0
+p1.teammenu.selftitle.font =2,4,0
+p1.teammenu.selftitle.text =Team Mode
+p1.teammenu.enemytitle.font =2,3,0
+p1.teammenu.enemytitle.text =Enemy Team
+p1.teammenu.move.snd =0,0
+p1.teammenu.value.snd =0,0
+p1.teammenu.done.snd =0,1
+p1.teammenu.item.offset =30,25
+p1.teammenu.item.spacing =30,50
+p1.teammenu.item.font =2,3,0
+p1.teammenu.item.active.font =2,4,0
+p1.teammenu.item.active2.font =2,3,0
+p1.teammenu.value.spacing =15,0
+p1.teammenu.value.icon.offset =-15,2
+p1.teammenu.value.icon.spr =181,0
+p1.teammenu.value.empty.icon.offset =-15,2
+p1.teammenu.value.empty.icon.spr =6,0
+p1.teammenu.value.spacing = 6,0
+;p2 team
+p2.teammenu.pos =215,80
+p2.teammenu.bg.spr =11,1
+p2.teammenu.selftitle.font =2,4,0
+p2.teammenu.selftitle.text =Team Mode
+p2.teammenu.enemytitle.font =2,3,0
+p2.teammenu.enemytitle.text =Enemy Team
+p2.teammenu.move.snd =0,0
+p2.teammenu.value.snd =0,0
+p2.teammenu.done.snd =0,1
+p2.teammenu.item.offset =14,20
+p2.teammenu.item.spacing =0,20
+p2.teammenu.item.font =2,3,0
+p2.teammenu.item.active.font =2,4,0
+p2.teammenu.item.active2.font =2,3,0
+p2.teammenu.value.spacing =-15,0
+p2.teammenu.value.icon.offset =6,2
+p2.teammenu.value.icon.spr =7,1
+p2.teammenu.value.empty.icon.offset =181,0
+p2.teammenu.value.empty.icon.spr =7,0
+p2.teammenu.value.spacing = -6,0
+fadein.time=
+fadeout.time=
+p1.cursor.active.spr=
+p2.cursor.active.spr=
+random.move.snd.cancel=0
+p1.teammenu.item.cursor.offset=
+p1.teammenu.item.cursor.anim=
+p2.teammenu.item.cursor.offset=
+p2.teammenu.item.cursor.anim=
+
+;==============
+;Sounds
+
+[begin action 160]
+160, 0, -3, -2, 10, ,add1
+160, 0, -3, -2, 10,
+
+[begin action 161]
+160, 0, -3, -2, -1
+
+[begin action 170]
+170, 0, -3, -2, 10, ,add1
+170, 0, -3, -2, 10, 
+
+[begin action 171]
+170, 0, -3, -2, -1
+
+;-----------------------
+;Character select screen background
+[SelectBGdef]
+;spr = graphics/selectbg.sff  ;Filename of sprite data
+
+[SelectBG 3]
+type = normal
+start = 62, 216
+layerno = 1
+spriteno = 206,1
+mask = 1
+
+[SelectBG 3]
+type = normal
+start = 50, 20
+layerno = 1
+spriteno = 7,0
+mask = 1
+
+[SelectBG 0] ;ÀÎÆ®·Î
+type = anim
+actionno = 200
+layerno = 1
+
+[SelectBG 1] ;ÆÄ¶õ È­¸é
+type = anim
+actionno = 201
+layerno = 0
+
+[SelectBG 2-1] ;Æ÷Æ®¸´Ã¢ L
+type = anim
+mask = 1
+actionno = 203 
+start = -159, 27
+
+[SelectBG 2-2] ;Æ÷Æ®¸´Ã¢ R
+type = anim
+mask = 1
+actionno = 2032
+start = 155, 1
+
+;----------------------¡éLimited¡é----------------
+;[SelectBG 2-1] ;Æ÷Æ®¸´Ã¢ L
+;type = anim
+;actionno = 2031
+
+;[SelectBG 2-2] ;Æ÷Æ®¸´Ã¢ R
+;type = anim
+;actionno = 2032
+;-------------------------------------------------
+[SelectBG 4-1] ; p1 Ç¥½Ã
+type = normal
+spriteno = 205, 1
+trans = addalpha
+alpha = 100, 240
+start = -80, 45
+
+[SelectBG 4-1] ; p2 Ç¥½Ã
+type = normal
+spriteno = 205, 2
+trans = addalpha
+alpha = 100, 240
+start = -83, 250
+
+[SelectBG 5-1] ;ÀÌ¸§Ç¥1p
+type = normal
+spriteno = 204, 1
+start = -118, 209
+mask = 1
+
+[SelectBG 5-1] ;ÀÌ¸§Ç¥2p
+type = normal
+spriteno = 204, 1
+start = -118, 415
+mask = 1
+
+[begin action 200]
+200, 1, -320, 0, 1
+200, 2, -320, 0, 1
+200, 3, -320, 0, 1
+200, 4, -320, 0, 1
+200, 5, -320, 0, 1
+200, 6, -320, 0, 1
+200, 7, -320, 0, 1
+200, 8, -320, 0, 1
+200, 9, -320, 0, 1
+200, 10, -320, 0, 1
+200, 11, -320, 0, 1
+200, 12, -320, 0, 1
+200, 13, -320, 0, 1
+200, 14, -320, 0, 1
+200, 15, -320, 0, 1
+200, 16, -320, 0, 1
+200, 17, -320, 0, 1
+200, 18, -320, 0, 1
+200, 19, -320, 0, 1
+200, 20, -320, 0, 1
+200, 21, -320, 0, 1
+200, 22, -320, 0, 1
+200, 23, -320, 0, 1
+200, 24, -320, 0, 1
+200, 25, -320, 0, 1
+200, 26, -320, 0, 1
+200, 27, -320, 0, 1
+200, 28, -320, 0, 1
+200, 29, -320, 0, 1
+200, 30, -320, 0, 1
+200, 31, -320, 0, 1
+200, 32, -320, 0, 1
+200, 33, -320, 0, 1
+200, 34, -320, 0, 1
+200, 35, -320, 0, 1
+200, 36, -320, 0, 1
+200, 37, -320, 0, 1
+200, 38, -320, 0, 1
+200, 39, -320, 0, 1
+200, 40, -320, 0, 1
+200, 41, -320, 0, 1
+200, 42, -320, 0, 1
+200, 43, -320, 0, 1
+200, 44, -320, 0, 10
+200, 0, -320, 0, 10
+1, 0, -320 ,0 ,-1
+
+[begin action 201]
+200, 0, -320, 0, 75
+201, 1, -320, 0, 3
+201, 2, -320, 0, 3
+201, 3, -320, 0, 3
+201, 4, -320, 0, 3
+201, 5, -320, 0, 3
+201, 6, -320, 0, 3
+201, 7, -320, 0, 3
+201, 8, -320, 0, 3
+201, 9, -320, 0, 3
+201, 10, -320, 0, 3
+201, 11, -320, 0, 3
+201, 12, -320, 0, 3
+201, 13, -320, 0, 3
+201, 14, -320, 0, 3
+201, 15, -320, 0, 3
+201, 16, -320, 0, 3
+201, 17, -320, 0, 3
+201, 18, -320, 0, 3
+201, 19, -320, 0, 3
+201, 20, -320, 0, 3
+201, 21, -320, 0, 3
+201, 22, -320, 0, 3
+loopstart
+202, 1, -320, 0, 6
+202, 2, -320, 0, 6
+202, 3, -320, 0, 6
+202, 4, -320, 0, 6
+202, 5, -320, 0, 6
+202, 6, -320, 0, 6
+202, 7, -320, 0, 6
+202, 8, -320, 0, 6
+202, 9, -320, 0, 6
+202, 10, -320, 0, 6
+202, 11, -320, 0, 6
+202, 12, -320, 0, 6
+202, 13, -320, 0, 6
+202, 14, -320, 0, 6
+
+;----------------------¡éLimited¡é-------------------
+[begin action 203]
+200 ,0, -320, 0, 70
+203, 1, -480, 48, 2
+203, 1, -440, 48, 2
+203, 1, -400, 48, 2
+203, 1, -360, 48, 2
+203, 1, -340, 48, 2
+203, 1, -320, 48, 2
+203, 1, -310, 48, 3
+203, 1, -306, 48, 3
+203, 1, -302, 48, 3
+203, 1, -299, 48, 3
+203, 1, -297, 48, 3
+203, 1, -296, 48, 3
+203, 1, -295, 48, -1
+
+[begin action 2032]
+200 ,0, -320, 0, 70
+203, 2, 247, 48, 2
+203, 2, 207, 48, 2
+203, 2, 167, 48, 2
+203, 2, 127, 48, 2
+203, 2, 107, 48, 2
+203, 2, 87, 48, 2
+203, 2, 77, 48, 3
+203, 2, 73, 48, 3
+203, 2, 69, 48, 3
+203, 2, 66, 48, 3
+203, 2, 64, 48, 3
+203, 2, 63, 48, 3
+203, 2, 62, 48, -1
+
+;------------------------------------
+[SelectBG 2] 
+type = anim
+actionno = 5
+layerno = 0
+start = 0,-15
+
+;------------------------------------
+[Begin Action 5]
+5,15,0,0,60
+5,14,0,0,60
+5,13,0,0,60
+5,12,0,0,60
+5,11,0,0,60
+5,10,0,0,60
+5,9,0,0,60
+5,8,0,0,60
+5,7,0,0,60
+5,6,0,0,60
+5,5,0,0,60
+5,4,0,0,60
+5,3,0,0,60
+5,2,0,0,60
+5,1,0,0,60
+5,0,0,0,60
+loopstart
+5,15,0,0,60
+5,14,0,0,60
+5,13,0,0,60
+5,12,0,0,60
+5,11,0,0,60
+5,10,0,0,60
+5,9,0,0,60
+5,8,0,0,60
+5,7,0,0,60
+5,6,0,0,60
+5,5,0,0,60
+5,4,0,0,60
+5,3,0,0,60
+5,2,0,0,60
+5,1,0,0,60
+5,0,0,0,60
+
+;------------------------------------
+[SelectBG 2] 
+type = anim
+actionno = 6
+layerno = 0
+start = 55,1
+
+[Begin Action 6]
+6,9,0,0,5
+6,8,0,0,5
+6,7,0,0,5
+6,6,0,0,5
+6,5,0,0,5
+6,4,0,0,5
+6,3,0,0,5
+6,2,0,0,5
+6,1,0,0,5
+6,0,0,0,5
+loopstart
+6,9,0,0,5
+6,8,0,0,5
+6,7,0,0,5
+6,6,0,0,5
+6,5,0,0,5
+6,4,0,0,5
+6,3,0,0,5
+6,2,0,0,5
+6,1,0,0,5
+6,0,0,0,5
+
+;------------------------------------
+[SelectBG 2] 
+type = anim
+actionno = 7
+layerno = 0
+start = 70,1
+
+[Begin Action 7]
+6,9,0,0,1
+6,8,0,0,1
+6,7,0,0,1
+6,6,0,0,1
+6,5,0,0,1
+6,4,0,0,1
+6,3,0,0,1
+6,2,0,0,1
+6,1,0,0,1
+6,0,0,0,1
+loopstart
+6,9,0,0,1
+6,8,0,0,1
+6,7,0,0,1
+6,6,0,0,1
+6,5,0,0,1
+6,4,0,0,1
+6,3,0,0,1
+6,2,0,0,1
+6,1,0,0,1
+6,0,0,0,1
+
+;-------------------------------------------------------------------
+
+[VS Screen]
+time = 1000                ;Time to show screen
+fadein.time = 0
+fadeout.time = 0
+;Big portraits
+p1.pos =  40,-485
+p1.facing = 1
+p1.scale = 1,1
+p2.pos = 600,-485
+p2.facing = -1
+p2.scale = 1,1
+;Names
+p1.name.pos  = 66,219
+p1.name.font = 2,0
+p2.name.pos  = 254,219
+p2.name.font = 2,0
+;-----------------------
+;VS Match up screen background
+[VersusBGdef] 
+type = normal
+layerno = 0
+spriteno = 800,0
+start = 128,120
+tile = 1,1
+trans = sub
+
+
+
+[VersusBG 2]
+type = anim
+actionno = 7000
+layerno = 0
+start = -160,0
+
+[VersusBG 3]
+type = anim
+actionno = 7005
+layerno = 1
+start = -160,0
+
+[VersusBG 4]
+type = anim
+actionno = 7006
+layerno = 1
+start = -160,0
+
+[VersusBG 5]
+type  = anim
+actionno = 7010
+layerno = 1
+start = -160,1
+
+
+;-------------------------------------------------------------------------------------------------------
+;Demo mode definition
+[Demo Mode]
+enabled = 1               ;Set to 1 to enable demo mode, 0 to disable
+select.enabled = 0        ;Set to 1 to display select screen, 0 to disable
+vsscreen.enabled = 0      ;Set to 1 to display versus screen, 0 to disable
+title.waittime = 600      ;Time to wait at title before starting demo mode
+fight.endtime = 1500      ;Time to display the fight before returning to title
+fight.playbgm = 0         ;Set to 1 to enable in-fight BGM, 0 to disable
+fight.stopbgm = 1		  ;Set to 1 to stop title BGM (only if playbgm = 0)
+fight.bars.display = 0    ;Set to 1 to display lifebar, 0 to disable
+intro.waitcycles = 1      ;Cycles to wait before intro cutscene is played again
+debuginfo = 0             ;Set to 0 to hide debugging info (debug mode only)
+
+;-------------------------------------------------------------------
+;Continue screen definition
+[Continue Screen]
+enabled = 1               ;Set to 1 to show continue screen, 0 to disable
+pos = 640,240             ;Position
+;***Known issue*** The display elements below use the fight.def resources
+;instead of the ones defined in this file.
+continue.text = "CONTINUE?"
+continue.font = 9,0,0
+continue.offset = 0,0
+;Inactive and active (selected) YES/NO text
+yes.text = "YES"
+yes.font = 1,0,0, 128,128,128
+yes.offset = -80, 60
+yes.active.text = "YES"
+yes.active.font = 1,3,0
+yes.active.offset = -80, 60
+no.text = "NO"
+no.font = 1,0,0, 128,128,128
+no.offset = 80, 60
+no.active.text = "NO"
+no.active.font = 1,3,0
+no.active.offset = 80, 60
+
+;-------------------------------------------------------------------
+;Game over screen definition
+[Game Over Screen]
+enabled = 0               ;Set to 1 to show game over screen, 0 to disable
+storyboard =              ;Game over storyboard filename
+
+;-------------------------------------------------------------------
+;Victory screen definition
+;This is the screen that is shown when you win a match in arcade mode.
+;It will not be displayed on the last match of arcade mode.
+[Victory Screen]
+enabled = 1
+time = 300                ;Time to show screen
+fadein.time = 8
+fadeout.time = 15
+;Winner's portrait and name
+p1.offset = -50,-1460
+p1.spr = 9000,3
+p1.facing = 1
+p1.scale = 1,1
+p1.window = 2,20, 1279,500
+p1.name.offset = 40,570
+p1.name.font = 3,3,1
+;Win quote text
+winquote.text = "Winner!" ;Default win quote text to show
+winquote.offset = 40,615
+winquote.font = 5,0,1
+winquote.window = 38,521, 1241,708
+winquote.textwrap = w     ;Word wrap
+
+;-----------------------
+;Victory screen background
+[VictoryBGdef] 
+
+[VictoryBG 1] 
+type  = normal
+spriteno = 100,2
+start = 0,0
+tile  = 1,1
+velocity = 0,1.5
+window = 0,501, 1279,959
+
+[VictoryBG 2]
+type  = normal
+spriteno = 100,2
+start = 0,0
+tile  = 1,1
+window = 0,0, 1279,500
+velocity = 0,0
+
+[VictoryBG 3] 
+type = anim
+actionno = 8
+layerno = 1
+start = 0,-15
+
+[Begin Action 8]
+8,0,0,0,1
+8,0,10,0,1
+8,0,20,0,1
+8,0,30,0,1
+8,0,40,0,1
+8,0,50,0,1
+8,0,60,0,1
+8,0,70,0,1
+8,0,80,0,1
+8,0,90,0,1
+8,0,100,0,1
+8,0,110,0,1
+8,0,120,0,1
+8,0,130,0,1
+8,0,140,0,1
+8,0,150,0,1
+8,0,160,0,1
+8,0,170,0,1
+8,0,180,0,1
+8,0,190,0,1
+8,0,200,0,1
+8,0,210,0,1
+8,0,220,0,1
+8,0,230,0,1
+8,0,240,0,1
+8,0,250,0,1
+8,0,260,0,1
+8,0,270,0,1
+8,0,280,0,1
+8,0,290,0,1
+8,0,300,0,1
+8,0,310,0,1
+8,0,320,0,1
+8,0,330,0,1
+8,0,340,0,1
+8,0,350,0,1
+8,0,360,0,1
+8,0,370,0,1
+8,0,380,0,1
+8,0,390,0,1
+8,0,400,0,1
+8,0,410,0,1
+8,0,420,0,1
+8,0,430,0,1
+8,0,440,0,1
+8,0,450,0,1
+8,0,460,0,1
+8,0,470,0,1
+8,0,480,0,1
+8,0,490,0,1
+8,0,500,0,1
+8,0,510,0,1
+8,0,520,0,1
+8,0,530,0,1
+8,0,540,0,1
+8,0,550,0,1
+8,0,560,0,1
+8,0,570,0,1
+8,0,580,0,1
+8,0,590,0,1
+8,0,600,0,1
+8,0,610,0,1
+8,0,620,0,1
+8,0,630,0,6000
+
+
+
+
+
+
+
+;-------------------------------------------------------------------
+;Win screen definition
+;This is the screen that is shown when you win in arcade mode.
+;It will not be displayed if the winning character has an ending.
+[Win Screen]
+enabled = 1               ;Set to 1 to show win screen, 0 to disable
+wintext.text = "Congratulations!"
+wintext.font = 3,0,0
+wintext.offset = 640,240
+wintext.displaytime = -1
+wintext.layerno = 2
+fadein.time = 32
+pose.time = 300
+fadeout.time = 64
+
+;-------------------------------------------------------------------
+;Game ending screen definition
+;This screen shows up after the Win Screen.
+;It will not be displayed if the winning character has an ending.
+[Default Ending]
+enabled = 0               ;Set to 1 to show default ending, 0 to disable
+storyboard =              ;Default ending storyboard filename
+
+;-------------------------------------------------------------------
+;Ending credits screen definition
+;This screen shows up after the Win Screen and Ending
+[End Credits]
+enabled = 0               ;Set to 1 to show credits, 0 to disable
+storyboard =              ;Credits storyboard filename
+
+;-------------------------------------------------------------------
+;Survival mode results screen definition
+;This is the screen that is shown when you win in survival mode.
+;It will not be displayed if the winning character has an ending.
+[Survival Results Screen]
+enabled = 1
+winstext.text = "Rounds survived: %i"  ;Use %i for win counter
+winstext.font = 3,0,0
+winstext.offset = 640,240
+winstext.displaytime = -1
+winstext.layerno = 2
+fadein.time = 32
+show.time = 300
+fadeout.time = 64
+roundstowin = 5           ;Number of rounds to get win pose (lose pose otherwise)
+
+;-------------------------------------------------------------------
+[Option Info]
+option.font = 3,0,0
+cursor.move.snd =0,0
+cursor.done.snd =0,1
+cancel.snd =0,1
+
+;-------------------
+;Options screen background
+[OptionBGdef] 
+
+[OptionBG 1]
+type  = normal
+spriteno = 100,1
+start = -160,0
+
+
+[Begin Action 6500]
+6500,0,0,0,3
+6500,1,0,0,3
+6500,2,0,0,3
+6500,3,0,0,3
+6500,4,0,0,3
+6500,0,0,0,3
+6500,1,0,0,3
+6500,2,0,0,3
+6500,3,0,0,3
+6500,4,0,0,3
+6500,5,0,0,5
+6500,6,0,0,5
+6500,7,0,0,5
+6500,8,0,0,5
+6500,9,0,0,5
+6500,10,0,0,8
+6500,9,0,0,2
+6500,8,0,0,2
+6500,7,0,0,2
+6500,6,0,0,2
+6500,5,0,0,2
+0,0,0,0,-1
+
+[Begin Action 7010] 
+0,0,0,0,90
+7010,41,0,0,60
+7010,40,0,0,60
+7010,39,0,0,60
+7010,38,0,0,60
+7010,37,0,0,60
+7010,36,0,0,60
+7010,35,0,0,60
+7010,34,0,0,60
+7010,33,0,0,60
+7010,32,0,0,60
+7010,31,0,0,60
+7010,30,0,0,60
+7010,29,0,0,60
+7010,28,0,0,60
+7010,27,0,0,60
+7010,26,0,0,60
+
+;--------------------------------------------------
+[Begin Action 300]
+-1,0,0,0,22
+300, 0,-44, 0, 1,, aS0D256
+300, 0,-40, 0, 1,, aS20D250
+-1,0,0,0,4
+300, 0,-36, 0, 1,, aS40D240
+300, 0,-32, 0, 1,, aS60D230
+-1,0,0,0,4
+300, 0,-28, 0, 1,, aS80D220
+300, 0,-24, 0, 1,, aS100D210
+-1,0,0,0,4
+300, 0,-20, 0, 1,, aS120D200
+300, 0,-18, 0, 1,, aS140D190
+300, 0,-16, 0, 1,, aS160D180
+300, 0,-14, 0, 1,, aS180D170
+300, 0,-12, 0, 1,, aS200D160
+-1,0,0,0,3
+300, 0,-10, 0, 2,, aS220D150
+300, 0, -8, 0, 2,, aS230D140
+300, 0, -6, 0, 3,, aS240D130
+300, 0, -4, 0, 4,, aS250D120
+300, 0, -2, 0, 5,, aS256D110
+300, 0,  0, 0,-1,, aS256D100
+;------------------------------------
+[Begin Action 301]
+-1,0,0,0,35
+300, 1, -6, 0, 1,,aS0D256
+300, 1, -4, 0, 1,,aS10D250
+300, 1, -2, 0, 1,,aS20D240
+300, 1,  0, 0, 1,,aS40D230
+300, 1,  2, 0, 1,,aS60D220
+300, 1,  4, 0, 1,,aS80D210
+-1,0,0,0,4
+300, 1,  6, 0, 1,,aS100D200
+300, 1,  8, 0, 1,,aS120D190
+300, 1, 10, 0, 1,,aS140D180
+300, 1, 12, 0, 1,,aS160D170
+300, 1, 14, 0, 1,,aS180D160
+-1,0,0,0,3
+300, 1, 16, 0, 2,,aS200D150
+300, 1, 18, 0, 2,,aS220D140
+300, 1, 20, 0, 2,,aS240D130
+300, 1, 22, 0, 3,,aS250D120
+300, 1, 24, 0, 4,,aS256D110
+300, 1, 26, 0, 5,,aS256D100
+300, 1, 28, 0,-1,, aS256D100
+;------------------------------------
+[Begin Action 302]
+-1,0,0,0,37
+300, 2, 24, 0, 1,,aS0D256
+300, 2, 26, 0, 1,,aS10D250
+300, 2, 28, 0, 1,,aS20D240
+300, 2, 30, 0, 1,,aS40D230
+300, 2, 32, 0, 1,,aS60D220
+300, 2, 34, 0, 1,,aS80D210
+-1,0,0,0,4
+300, 2, 36, 0, 1,,aS100D200
+300, 2, 38, 0, 1,,aS120D190
+300, 2, 40, 0, 1,,aS140D180
+300, 2, 42, 0, 1,,aS160D170
+300, 2, 44, 0, 1,,aS180D160
+-1,0,0,0,3
+300, 2, 46, 0, 2,,aS200D150
+300, 2, 48, 0, 2,,aS220D140
+300, 2, 50, 0, 3,,aS240D130
+300, 2, 52, 0, 4,,aS250D120
+300, 2, 54, 0, 5,,aS256D110
+300, 2, 56, 0,-1,,aS256D100
+;------------------------------------
+[Begin Action 303]
+-1,0,0,0,39
+300, 3, 52, 0, 1,,aS0D256
+300, 3, 54, 0, 1,,aS10D250
+300, 3, 56, 0, 1,,aS20D240
+300, 3, 58, 0, 1,,aS40D230
+300, 3, 60, 0, 1,,aS60D220
+300, 3, 62, 0, 1,,aS80D210
+-1,0,0,0,4
+300, 3, 64, 0, 1,,aS100D200
+300, 3, 66, 0, 1,,aS120D190
+300, 3, 68, 0, 1,,aS140D180
+300, 3, 70, 0, 1,,aS160D170
+300, 3, 72, 0, 1,,aS180D160
+-1,0,0,0,3
+300, 3, 74, 0, 2,,aS200D150
+300, 3, 76, 0, 2,,aS220D140
+300, 3, 78, 0, 3,,aS240D130
+300, 3, 80, 0, 4,,aS250D120
+300, 3, 82, 0, 5,,aS256D110
+300, 3, 84, 0,-1,,aS256D100
+;------------------------------------
+[Begin Action 304]
+-1,0,0,0,41
+300, 4, 80, 0, 1,,aS0D256
+300, 4, 82, 0, 1,,aS10D250
+300, 4, 84, 0, 1,,aS20D240
+300, 4, 86, 0, 1,,aS40D230
+300, 4, 88, 0, 1,,aS60D220
+300, 4, 90, 0, 1,,aS80D210
+-1,0,0,0,4
+300, 4, 92, 0, 1,,aS100D200
+300, 4, 94, 0, 1,,aS120D190
+300, 4, 96, 0, 1,,aS140D180
+300, 4, 98, 0, 1,,aS160D170
+300, 4,100, 0, 1,,aS180D160
+-1,0,0,0,3
+300, 4,102, 0, 2,,aS200D150
+300, 4,104, 0, 2,,aS220D140
+300, 4,106, 0, 3,,aS240D130
+300, 4,108, 0, 4,,aS250D120
+300, 4,110, 0, 5,,aS256D110
+300, 4,112, 0,-1,,aS256D100
+;------------------------------------
+[Begin Action 305]
+-1,0,0,0,42
+300, 3,108, 0, 1,,aS0D256
+300, 3,110, 0, 1,,aS10D250
+300, 3,112, 0, 1,,aS20D240
+300, 3,114, 0, 1,,aS40D230
+300, 3,116, 0, 1,,aS60D220
+300, 3,118, 0, 1,,aS80D210
+-1,0,0,0,4
+300, 3,120, 0, 1,,aS100D200
+300, 3,122, 0, 1,,aS120D190
+300, 3,124, 0, 1,,aS140D180
+300, 3,126, 0, 1,,aS160D170
+300, 3,128, 0, 1,,aS180D160
+-1,0,0,0,3
+300, 3,130, 0, 2,,aS200D150
+300, 3,132, 0, 2,,aS220D140
+300, 3,134, 0, 3,,aS240D130
+300, 3,136, 0, 4,,aS250D120
+300, 3,138, 0, 5,,aS256D110
+300, 3,140, 0,-1,,aS256D100
+
+[Begin Action 7000]
+;7000,0,0,0,6
+7000,1,0,0,7
+7000,2,0,0,7
+7000,3,0,0,6
+7000,4,0,0,6
+7000,5,0,0,5
+7000,6,0,0,5
+7000,7,0,0,4
+7000,8,0,0,4
+;7000,9,0,0,3
+7000,8,0,0,4
+7000,7,0,0,4
+7000,6,0,0,5
+7000,5,0,0,5
+7000,4,0,0,6
+7000,3,0,0,6
+7000,2,0,0,7
+;7000,1,0,0,6
+;------------------------------------------------------
+;        @@@@@@VersusƒAƒjƒ‚P–‡
+;------------------------------------------------------
+[Begin Action 7005]
+0,0,0,0,70
+7005,0,0,0,1
+7005,0,0,0,-1
+;------------------------------------------------------
+;        @@@@@@VersusƒAƒjƒ‚P–‡
+;------------------------------------------------------
+[Begin Action 7006]
+0,0,0,0,70
+7005,1,0,0,1,, aS256D140
+7005,1,0,0,-1,, aS256D140

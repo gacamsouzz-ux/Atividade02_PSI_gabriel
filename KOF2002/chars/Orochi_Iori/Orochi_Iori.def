@@ -1,0 +1,33 @@
+; Definition file for Kung Fu Man
+; Contains all the filenames needed for the character
+
+; Player information
+[Info]
+name ="Orochi Iori"
+displayname ="Orochi Iori"
+versiondate =04,14,2002
+mugenversion =04,14,2002
+author ="Ahuron"
+pal.defaults =6,3,4,2
+
+; Files for the player
+[Files]
+cmd     =Orochi_Iori.cmd
+cns     =Orochi_Iori.cns
+st      =Orochi_Iori.cns
+stcommon =common1.cns
+sprite  =Orochi_Iori.sff
+anim    =Orochi_Iori.air
+sound   =Orochi_Iori.snd
+pal1=Orochi_Iori4.act
+pal2=Orochi_Iori5.act
+pal3=Orochi_Iori6.act
+pal4=Orochi_Iori.act
+pal5=Orochi_Iori2.act
+pal6=Orochi_Iori3.act
+st1=Orochi_Iori2.cns
+st2=helper.cns
+st3=helper.cns
+[Arcade]
+intro.storyboard=
+ending.storyboard=

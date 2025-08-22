@@ -1,0 +1,2010 @@
+
+;\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+;パワーゲージ管理ヘルパー
+[Statedef 8000]
+type = A
+ctrl = 0
+anim = 9999
+velset = 0,0
+movetype = I
+physics = N
+sprpriority = 10
+
+[State 8000, AssertSpecial]
+type = AssertSpecial
+trigger1 = 1
+flag = NoShadow
+flag2 = Invisible
+
+[State 8000, Explod]
+type = Explod
+triggerall = !(Root,var(17) || Root,var(18) || Root,var(19))
+triggerall = RoundState = 2
+triggerall = Root,Power < 1000
+triggerall = TeamSide = 1
+trigger1 = NumExplod(4000) = 0
+anim = 4000
+ID = 4000
+bindtime = -1
+removetime = -1
+pos = 15,50
+postype = Left
+facing = 1
+ownpal = 1
+sprpriority = 6
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+[State 8000, Explod]
+type = Explod
+triggerall = !(Root,var(17) || Root,var(18) || Root,var(19))
+triggerall = RoundState = 2
+triggerall = Root,Power < 1000
+triggerall = TeamSide = 2
+trigger1 = NumExplod(4100) = 0
+anim = 4100
+ID = 4100
+bindtime = -1
+removetime = -1
+pos = -81,50
+postype = Right
+facing = 1
+ownpal = 1
+sprpriority = 6
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+[State 8000, RemoveExplod]
+type = RemoveExplod
+triggerall = NumExplod(4000)
+trigger1 = RoundState != 2
+trigger2 = Root,Power >= 1000
+trigger3 = (Root,var(17) || Root,var(18) || Root,var(19))
+ID = 4000
+
+[State 8000, RemoveExplod]
+type = RemoveExplod
+triggerall = NumExplod(4100)
+trigger1 = RoundState != 2
+trigger2 = Root,Power >= 1000
+trigger3 = (Root,var(17) || Root,var(18) || Root,var(19))
+ID = 4100
+
+[State 8000, Explod]
+type = Explod
+triggerall = !(Root,var(17) || Root,var(18) || Root,var(19))
+triggerall = RoundState = 2
+triggerall = Root,Power = [1000,2000)
+triggerall = TeamSide = 1
+trigger1 = NumExplod(4200) = 0
+anim = 4200
+ID = 4200
+bindtime = -1
+removetime = -1
+pos = 15,50
+postype = Left
+facing = 1
+ownpal = 1
+sprpriority = 6
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+[State 8000, Explod]
+type = Explod
+triggerall = !(Root,var(17) || Root,var(18) || Root,var(19))
+triggerall = RoundState = 2
+triggerall = Root,Power = [1000,2000)
+triggerall = TeamSide = 2
+trigger1 = NumExplod(4300) = 0
+anim = 4300
+ID = 4300
+bindtime = -1
+removetime = -1
+pos = -81,50
+postype = Right
+facing = 1
+ownpal = 1
+sprpriority = 6
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+[State 8000, RemoveExplod]
+type = RemoveExplod
+triggerall = NumExplod(4200)
+trigger1 = RoundState != 2
+trigger2 = Root,Power != [1000,2000)
+trigger3 = (Root,var(17) || Root,var(18) || Root,var(19))
+ID = 4200
+
+[State 8000, RemoveExplod]
+type = RemoveExplod
+triggerall = NumExplod(4300)
+trigger1 = RoundState != 2
+trigger2 = Root,Power != [1000,2000)
+trigger3 = (Root,var(17) || Root,var(18) || Root,var(19))
+ID = 4300
+
+[State 8000, Explod]
+type = Explod
+triggerall = !(Root,var(17) || Root,var(18) || Root,var(19))
+triggerall = RoundState = 2
+triggerall = Root,Power = [2000,3000)
+triggerall = TeamSide = 1
+trigger1 = NumExplod(4400) = 0
+anim = 4400
+ID = 4400
+bindtime = -1
+removetime = -1
+pos = 15,50
+postype = Left
+facing = 1
+ownpal = 1
+sprpriority = 6
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+[State 8000, Explod]
+type = Explod
+triggerall = !(Root,var(17) || Root,var(18) || Root,var(19))
+triggerall = RoundState = 2
+triggerall = Root,Power = [2000,3000)
+triggerall = TeamSide = 2
+trigger1 = NumExplod(4500) = 0
+anim = 4500
+ID = 4500
+bindtime = -1
+removetime = -1
+pos = -81,50
+postype = Right
+facing = 1
+ownpal = 1
+sprpriority = 6
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+[State 8000, RemoveExplod]
+type = RemoveExplod
+triggerall = NumExplod(4400)
+trigger1 = RoundState != 2
+trigger2 = Root,Power != [2000,3000)
+trigger3 = (Root,var(17) || Root,var(18) || Root,var(19))
+ID = 4400
+
+[State 8000, RemoveExplod]
+type = RemoveExplod
+triggerall = NumExplod(4500)
+trigger1 = RoundState != 2
+trigger2 = Root,Power != [2000,3000)
+trigger3 = (Root,var(17) || Root,var(18) || Root,var(19))
+ID = 4500
+
+[State 8000, Explod]
+type = Explod
+triggerall = !(Root,var(17) || Root,var(18) || Root,var(19))
+triggerall = RoundState = 2
+triggerall = Root,Power >= 3000
+triggerall = TeamSide = 1
+trigger1 = NumExplod(4600) = 0
+anim = 4600
+ID = 4600
+bindtime = -1
+removetime = -1
+pos = 15,50
+postype = Left
+facing = 1
+ownpal = 1
+sprpriority = 6
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+[State 8000, Explod]
+type = Explod
+triggerall = !(Root,var(17) || Root,var(18) || Root,var(19))
+triggerall = RoundState = 2
+triggerall = Root,Power >= 3000
+triggerall = TeamSide = 2
+trigger1 = NumExplod(4700) = 0
+anim = 4700
+ID = 4700
+bindtime = -1
+removetime = -1
+pos = -81,50
+postype = Right
+facing = 1
+ownpal = 1
+sprpriority = 6
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+[State 8000, RemoveExplod]
+type = RemoveExplod
+triggerall = NumExplod(4600)
+trigger1 = RoundState != 2
+trigger2 = Root,Power < 3000
+trigger3 = (Root,var(17) || Root,var(18) || Root,var(19))
+ID = 4600
+
+[State 8000, RemoveExplod]
+type = RemoveExplod
+triggerall = NumExplod(4700)
+trigger1 = RoundState != 2
+trigger2 = Root,Power < 3000
+trigger3 = (Root,var(17) || Root,var(18) || Root,var(19))
+ID = 4700
+
+[State 8000, Explod]
+type = Explod
+triggerall = !(Root,var(17) || Root,var(18) || Root,var(19))
+triggerall = RoundState = 2
+triggerall = Root,Power < 1000
+triggerall = TeamSide = 1
+trigger1 = NumExplod(4050) = 0
+anim = 4050
+ID = 4050
+bindtime = -1
+removetime = -1
+pos = 37,59
+postype = Left
+facing = 1
+ownpal = 1
+ontop = 1
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+[State 8000, Explod]
+type = Explod
+triggerall = !(Root,var(17) || Root,var(18) || Root,var(19))
+triggerall = RoundState = 2
+triggerall = Root,Power < 1000
+triggerall = TeamSide = 2
+trigger1 = NumExplod(4150) = 0
+anim = 4050
+ID = 4150
+bindtime = -1
+removetime = -1
+pos = -34,59
+postype = Right
+facing = -1
+ownpal = 1
+ontop = 1
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+[State 8000, RemoveExplod]
+type = RemoveExplod
+triggerall = NumExplod(4050)
+trigger1 = RoundState != 2
+trigger2 = Root,Power >= 1000
+trigger3 = (Root,var(17) || Root,var(18) || Root,var(19))
+ID = 4050
+
+[State 8000, RemoveExplod]
+type = RemoveExplod
+triggerall = NumExplod(4150)
+trigger1 = RoundState != 2
+trigger2 = Root,Power >= 1000
+trigger3 = (Root,var(17) || Root,var(18) || Root,var(19))
+ID = 4150
+
+[State 8000, ModifyExplod]
+type = ModifyExplod
+trigger1 = 1
+ID = 4050
+scale = IfElse(Root,Power%1000 = 0,0,(Root,Power%1000)/1000.0),1
+
+[State 8000, ModifyExplod]
+type = ModifyExplod
+trigger1 = 1
+ID = 4150
+scale = IfElse(Root,Power%1000 = 0,0,(Root,Power%1000)/1000.0),1
+
+[State 8000, Explod]
+type = Explod
+triggerall = !(Root,var(17) || Root,var(18) || Root,var(19))
+triggerall = RoundState = 2
+triggerall = Root,Power = [1000,2000)
+triggerall = TeamSide = 1
+trigger1 = NumExplod(4051) = 0
+anim = 4050
+ID = 4051
+bindtime = -1
+removetime = -1
+pos = 37,59
+postype = Left
+facing = 1
+ownpal = 1
+ontop = 1
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+[State 8000, Explod]
+type = Explod
+triggerall = !(Root,var(17) || Root,var(18) || Root,var(19))
+triggerall = RoundState = 2
+triggerall = Root,Power = [1000,2000)
+triggerall = TeamSide = 2
+trigger1 = NumExplod(4151) = 0
+anim = 4050
+ID = 4151
+bindtime = -1
+removetime = -1
+pos = -34,59
+postype = Right
+facing = -1
+ownpal = 1
+ontop = 1
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+[State 8000, RemoveExplod]
+type = RemoveExplod
+triggerall = NumExplod(4051)
+trigger1 = RoundState != 2
+trigger2 = Root,Power != [1000,2000)
+trigger3 = (Root,var(17) || Root,var(18) || Root,var(19))
+ID = 4051
+
+[State 8000, RemoveExplod]
+type = RemoveExplod
+triggerall = NumExplod(4151)
+trigger1 = RoundState != 2
+trigger2 = Root,Power != [1000,2000)
+trigger3 = (Root,var(17) || Root,var(18) || Root,var(19))
+ID = 4151
+
+[State 8000, ModifyExplod]
+type = ModifyExplod
+trigger1 = 1
+ID = 4051
+scale = IfElse(Root,Power%1000 = 0,0,(Root,Power%1000)/1000.0),1
+
+[State 8000, ModifyExplod]
+type = ModifyExplod
+trigger1 = 1
+ID = 4151
+scale = IfElse(Root,Power%1000 = 0,0,(Root,Power%1000)/1000.0),1
+
+[State 8000, Explod]
+type = Explod
+triggerall = !(Root,var(17) || Root,var(18) || Root,var(19))
+triggerall = RoundState = 2
+triggerall = Root,Power = [2000,3000)
+triggerall = TeamSide = 1
+trigger1 = NumExplod(4052) = 0
+anim = 4050
+ID = 4052
+bindtime = -1
+removetime = -1
+pos = 37,59
+postype = Left
+facing = 1
+ownpal = 1
+ontop = 1
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+[State 8000, Explod]
+type = Explod
+triggerall = !(Root,var(17) || Root,var(18) || Root,var(19))
+triggerall = RoundState = 2
+triggerall = Root,Power = [2000,3000)
+triggerall = TeamSide = 2
+trigger1 = NumExplod(4152) = 0
+anim = 4050
+ID = 4152
+bindtime = -1
+removetime = -1
+pos = -34,59
+postype = Right
+facing = -1
+ownpal = 1
+ontop = 1
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+[State 8000, RemoveExplod]
+type = RemoveExplod
+triggerall = NumExplod(4052)
+trigger1 = RoundState != 2
+trigger2 = Root,Power != [2000,3000)
+trigger3 = (Root,var(17) || Root,var(18) || Root,var(19))
+ID = 4052
+
+[State 8000, RemoveExplod]
+type = RemoveExplod
+triggerall = NumExplod(4152)
+trigger1 = RoundState != 2
+trigger2 = Root,Power != [2000,3000)
+trigger3 = (Root,var(17) || Root,var(18) || Root,var(19))
+ID = 4152
+
+[State 8000, ModifyExplod]
+type = ModifyExplod
+trigger1 = 1
+ID = 4052
+scale = IfElse(Root,Power%1000 = 0,0,(Root,Power%1000)/1000.0),1
+
+[State 8000, ModifyExplod]
+type = ModifyExplod
+trigger1 = 1
+ID = 4152
+scale = IfElse(Root,Power%1000 = 0,0,(Root,Power%1000)/1000.0),1
+
+[State 8000, Explod]
+type = Explod
+triggerall = RoundState = 2
+triggerall = Root,var(17)
+triggerall = TeamSide = 1
+trigger1 = NumExplod(4800) = 0
+anim = 4800
+ID = 4800
+bindtime = -1
+removetime = -1
+pos = 15,50
+postype = Left
+facing = 1
+ownpal = 1
+sprpriority = 6
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+[State 8000, Explod]
+type = Explod
+triggerall = RoundState = 2
+triggerall = Root,var(17)
+triggerall = TeamSide = 2
+trigger1 = NumExplod(4850) = 0
+anim = 4850
+ID = 4850
+bindtime = -1
+removetime = -1
+pos = -81,50
+postype = Right
+facing = 1
+ownpal = 1
+sprpriority = 6
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+[State 8000, RemoveExplod]
+type = RemoveExplod
+triggerall = NumExplod(4800)
+trigger1 = RoundState != 2
+trigger2 = !Root,var(17)
+ID = 4800
+
+[State 8000, RemoveExplod]
+type = RemoveExplod
+triggerall = NumExplod(4850)
+trigger1 = RoundState != 2
+trigger2 = !Root,var(17)
+ID = 4850
+
+[State 8000, Explod]
+type = Explod
+triggerall = RoundState = 2
+triggerall = Root,var(17)
+triggerall = TeamSide = 1
+trigger1 = NumExplod(4801) = 0
+anim = 4801
+ID = 4801
+bindtime = -1
+removetime = -1
+pos = 37,59
+postype = Left
+facing = 1
+ownpal = 1
+ontop = 1
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+[State 8000, Explod]
+type = Explod
+triggerall = RoundState = 2
+triggerall = Root,var(17)
+triggerall = TeamSide = 2
+trigger1 = NumExplod(4851) = 0
+anim = 4801
+ID = 4851
+bindtime = -1
+removetime = -1
+pos = -35,59
+postype = Right
+facing = -1
+ownpal = 1
+ontop = 1
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+[State 8000, RemoveExplod]
+type = RemoveExplod
+triggerall = NumExplod(4801)
+trigger1 = RoundState != 2
+trigger2 = !Root,var(17)
+ID = 4801
+
+[State 8000, RemoveExplod]
+type = RemoveExplod
+triggerall = NumExplod(4851)
+trigger1 = RoundState != 2
+trigger2 = !Root,var(17)
+ID = 4851
+
+[State 8000, ModifyExplod]
+type = ModifyExplod
+trigger1 = 1
+ID = 4801
+scale = IfElse(Root,var(17)%1200 = 0,0,(Root,var(17)%1200)/1200.0),1
+
+[State 8000, ModifyExplod]
+type = ModifyExplod
+trigger1 = 1
+ID = 4851
+scale = IfElse(Root,var(17)%1200 = 0,0,(Root,var(17)%1200)/1200.0),1
+
+[State 8000, Explod]
+type = Explod
+triggerall = RoundState = 2
+triggerall = Root,var(18)
+triggerall = TeamSide = 1
+trigger1 = NumExplod(4900) = 0
+anim = 4900
+ID = 4900
+bindtime = -1
+removetime = -1
+pos = 15,50
+postype = Left
+facing = 1
+ownpal = 1
+sprpriority = 6
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+[State 8000, Explod]
+type = Explod
+triggerall = RoundState = 2
+triggerall = Root,var(18)
+triggerall = TeamSide = 2
+trigger1 = NumExplod(4950) = 0
+anim = 4950
+ID = 4950
+bindtime = -1
+removetime = -1
+pos = -81,50
+postype = Right
+facing = 1
+ownpal = 1
+sprpriority = 6
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+[State 8000, RemoveExplod]
+type = RemoveExplod
+triggerall = NumExplod(4900)
+trigger1 = RoundState != 2
+trigger2 = !Root,var(18)
+ID = 4900
+
+[State 8000, RemoveExplod]
+type = RemoveExplod
+triggerall = NumExplod(4950)
+trigger1 = RoundState != 2
+trigger2 = !Root,var(18)
+ID = 4950
+
+[State 8000, Explod]
+type = Explod
+triggerall = RoundState = 2
+triggerall = Root,var(18)
+triggerall = TeamSide = 1
+trigger1 = NumExplod(4901) = 0
+anim = 4901
+ID = 4901
+bindtime = -1
+removetime = -1
+pos = 37,59
+postype = Left
+facing = 1
+ownpal = 1
+ontop = 1
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+[State 8000, Explod]
+type = Explod
+triggerall = RoundState = 2
+triggerall = Root,var(18)
+triggerall = TeamSide = 2
+trigger1 = NumExplod(4951) = 0
+anim = 4901
+ID = 4951
+bindtime = -1
+removetime = -1
+pos = -35,59
+postype = Right
+facing = -1
+ownpal = 1
+ontop = 1
+supermovetime = 2147483647
+pausemovetime = 2147483647
+ignorehitpause = 1
+
+[State 8000, RemoveExplod]
+type = RemoveExplod
+triggerall = NumExplod(4901)
+trigger1 = RoundState != 2
+trigger2 = !Root,var(18)
+ID = 4901
+
+[State 8000, RemoveExplod]
+type = RemoveExplod
+triggerall = NumExplod(4951)
+trigger1 = RoundState != 2
+trigger2 = !Root,var(18)
+ID = 4951
+
+[State 8000, ModifyExplod]
+type = ModifyExplod
+trigger1 = 1
+ID = 4901
+scale = IfElse(Root,var(18)%500 = 0,0,(Root,var(18)%500)/500.0),1
+
+[State 8000, ModifyExplod]
+type = ModifyExplod
+trigger1 = 1
+ID = 4951
+scale = IfElse(Root,var(18)%500 = 0,0,(Root,var(18)%500)/500.0),1
+
+[State 8000, DestroySelf]
+type = DestroySelf
+trigger1 = RoundState != 2
+
+;\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+;スロー処理
+[Statedef 9000]
+type = A
+physics = N
+movetype = I
+ctrl = 0
+anim = 9999
+velset = 0,0
+sprpriority = 9
+
+[State 9000, AssertSpecial]
+type = AssertSpecial
+trigger1 = 1
+flag = NoShadow
+flag2 = NoAutoTurn
+
+[State 9000, Pause]
+type = Pause
+trigger1 = (GameTime%2) = 0
+time = 1
+ignorehitpause = 1
+
+[State 9000, DestroySelf]
+type = DestroySelf
+trigger1 = Time = 10
+ignorehitpause = 1
+
+;\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+;テュホンレイジ
+[Statedef 9100]
+type = S
+physics = N
+movetype = A
+ctrl = 0
+anim = 9100
+velset = 3,0
+sprpriority = 7
+
+[State -2, AttackDist]
+type = AttackDist
+trigger1 = AnimElem = 14, >= 0
+value = 0
+
+[State -2, PowerAdd]
+type = PowerAdd
+trigger1 = MoveContact = 1
+value = 200
+
+[State 9230, AssertSpecial]
+type = AssertSpecial
+trigger1 = 1
+flag = NoShadow
+flag2 = NoAutoTurn
+
+[State 9100, HitDef1]
+type = HitDef
+trigger1 = AnimElem = 3
+trigger1 = EnemyNear,StateNo = [130,160)
+trigger1 = EnemyNear,StateType != A
+attr = S,SP
+damage = 0,Ceil((1+Root,var(5))*(100-Random%11)*10/103)
+animtype = Hard
+air.animtype = Back
+ground.type = High
+guardflag = M
+hitflag = MAFP
+priority = 7,Hit
+sparkno = S7102
+guard.sparkno = S7102
+sparkxy = -15,Ceil(P2BodyDist Y)-50
+hitsound = S6,1
+guardsound = S6,1
+pausetime = 0,0
+guard.pausetime = 0,5
+ground.slidetime = 17
+ground.hittime = 17
+guard.ctrltime = 17
+air.hittime = 60
+ground.velocity = -4-(Root,var(17)||Root,var(18)),-7.5
+guard.velocity = -13.75-(Root,var(17)||Root,var(18))*2.25
+air.velocity = -4-(Root,var(17)||Root,var(18)),-7.5
+ground.cornerpush.veloff = 0
+guard.cornerpush.veloff = 0
+air.cornerpush.veloff = 0
+air.fall = 1
+fall.recovertime = 24+11+Ceil((-EnemyNear(var(58)),Pos Y)/10)
+yaccel = .55
+getpower = 0,0
+givepower = 20,20
+
+[State 9100, HitDef2]
+type = HitDef
+trigger1 = AnimElem = 4
+trigger1 = EnemyNear,StateNo = [130,160)
+trigger1 = EnemyNear,StateType != A
+attr = S,SP
+damage = 0,Ceil((1+Root,var(5))*(100-Random%11)*10/103)
+animtype = Hard
+air.animtype = Back
+ground.type = High
+guardflag = M
+hitflag = MAFP
+priority = 7,Hit
+sparkno = S7102
+guard.sparkno = S7102
+sparkxy = -15,Ceil(P2BodyDist Y)-50
+hitsound = S6,1
+guardsound = S6,1
+pausetime = 0,0
+guard.pausetime = 0,5
+ground.slidetime = 17
+ground.hittime = 17
+guard.ctrltime = 17
+air.hittime = 60
+ground.velocity = -4-(Root,var(17)||Root,var(18)),-7.5
+guard.velocity = -13.75-(Root,var(17)||Root,var(18))*2.25
+air.velocity = -4-(Root,var(17)||Root,var(18)),-7.5
+ground.cornerpush.veloff = 0
+guard.cornerpush.veloff = 0
+air.cornerpush.veloff = 0
+air.fall = 1
+fall.recovertime = 24+11+Ceil((-EnemyNear(var(58)),Pos Y)/10)
+yaccel = .55
+getpower = 0,0
+givepower = 20,20
+
+[State 9100, HitDef3]
+type = HitDef
+trigger1 = AnimElem = 5
+trigger1 = EnemyNear,StateNo = [130,160)
+trigger1 = EnemyNear,StateType != A
+attr = S,SP
+damage = 0,Ceil((1+Root,var(5))*(100-Random%11)*10/103)
+animtype = Hard
+air.animtype = Back
+ground.type = High
+guardflag = M
+hitflag = MAFP
+priority = 7,Hit
+sparkno = S7102
+guard.sparkno = S7102
+sparkxy = -15,Ceil(P2BodyDist Y)-50
+hitsound = S6,1
+guardsound = S6,1
+pausetime = 0,0
+guard.pausetime = 0,5
+ground.slidetime = 17
+ground.hittime = 17
+guard.ctrltime = 17
+air.hittime = 60
+ground.velocity = -4-(Root,var(17)||Root,var(18)),-7.5
+guard.velocity = -13.75-(Root,var(17)||Root,var(18))*2.25
+air.velocity = -4-(Root,var(17)||Root,var(18)),-7.5
+ground.cornerpush.veloff = 0
+guard.cornerpush.veloff = 0
+air.cornerpush.veloff = 0
+air.fall = 1
+fall.recovertime = 24+11+Ceil((-EnemyNear(var(58)),Pos Y)/10)
+yaccel = .55
+getpower = 0,0
+givepower = 20,20
+
+[State 9100, HitDef4]
+type = HitDef
+trigger1 = AnimElem = 6
+trigger1 = EnemyNear,StateNo = [130,160)
+trigger1 = EnemyNear,StateType != A
+attr = S,SP
+damage = 0,Ceil((1+Root,var(5))*(100-Random%11)*10/103)
+animtype = Hard
+air.animtype = Back
+ground.type = High
+guardflag = M
+hitflag = MAFP
+priority = 7,Hit
+sparkno = S7102
+guard.sparkno = S7102
+sparkxy = -15,Ceil(P2BodyDist Y)-50
+hitsound = S6,1
+guardsound = S6,1
+pausetime = 0,0
+guard.pausetime = 0,5
+ground.slidetime = 17
+ground.hittime = 17
+guard.ctrltime = 17
+air.hittime = 60
+ground.velocity = -4-(Root,var(17)||Root,var(18)),-7.5
+guard.velocity = -13.75-(Root,var(17)||Root,var(18))*2.25
+air.velocity = -4-(Root,var(17)||Root,var(18)),-7.5
+ground.cornerpush.veloff = 0
+guard.cornerpush.veloff = 0
+air.cornerpush.veloff = 0
+air.fall = 1
+fall.recovertime = 24+11+Ceil((-EnemyNear(var(58)),Pos Y)/10)
+yaccel = .55
+getpower = 0,0
+givepower = 20,20
+
+[State 9100, HitDef5]
+type = HitDef
+trigger1 = AnimElem = 7
+trigger1 = EnemyNear,StateNo = [130,160)
+trigger1 = EnemyNear,StateType != A
+attr = S,SP
+damage = 0,Ceil((1+Root,var(5))*(100-Random%11)*10/103)
+animtype = Hard
+air.animtype = Back
+ground.type = High
+guardflag = M
+hitflag = MAFP
+priority = 7,Hit
+sparkno = S7102
+guard.sparkno = S7102
+sparkxy = -15,Ceil(P2BodyDist Y)-50
+hitsound = S6,1
+guardsound = S6,1
+pausetime = 0,0
+guard.pausetime = 0,5
+ground.slidetime = 17
+ground.hittime = 17
+guard.ctrltime = 17
+air.hittime = 60
+ground.velocity = -4-(Root,var(17)||Root,var(18)),-7.5
+guard.velocity = -13.75-(Root,var(17)||Root,var(18))*2.25
+air.velocity = -4-(Root,var(17)||Root,var(18)),-7.5
+ground.cornerpush.veloff = 0
+guard.cornerpush.veloff = 0
+air.cornerpush.veloff = 0
+air.fall = 1
+fall.recovertime = 24+11+Ceil((-EnemyNear(var(58)),Pos Y)/10)
+yaccel = .55
+getpower = 0,0
+givepower = 20,20
+
+[State 9100, HitDef6]
+type = HitDef
+trigger1 = AnimElem = 8
+trigger1 = EnemyNear,StateNo = [130,160)
+trigger1 = EnemyNear,StateType != A
+attr = S,SP
+damage = 0,Ceil((1+Root,var(5))*(100-Random%11)*10/103)
+animtype = Hard
+air.animtype = Back
+ground.type = High
+guardflag = M
+hitflag = MAFP
+priority = 7,Hit
+sparkno = S7102
+guard.sparkno = S7102
+sparkxy = -15,Ceil(P2BodyDist Y)-50
+hitsound = S6,1
+guardsound = S6,1
+pausetime = 0,0
+guard.pausetime = 0,5
+ground.slidetime = 17
+ground.hittime = 17
+guard.ctrltime = 17
+air.hittime = 60
+ground.velocity = -4-(Root,var(17)||Root,var(18)),-7.5
+guard.velocity = -13.75-(Root,var(17)||Root,var(18))*2.25
+air.velocity = -4-(Root,var(17)||Root,var(18)),-7.5
+ground.cornerpush.veloff = 0
+guard.cornerpush.veloff = 0
+air.cornerpush.veloff = 0
+air.fall = 1
+fall.recovertime = 24+11+Ceil((-EnemyNear(var(58)),Pos Y)/10)
+yaccel = .55
+getpower = 0,0
+givepower = 20,20
+
+[State 9100, HitDef7]
+type = HitDef
+trigger1 = AnimElem = 9
+trigger1 = EnemyNear,StateNo = [130,160)
+trigger1 = EnemyNear,StateType != A
+attr = S,SP
+damage = 0,Ceil((1+Root,var(5))*(100-Random%11)*10/103)
+animtype = Hard
+air.animtype = Back
+ground.type = High
+guardflag = M
+hitflag = MAFP
+priority = 7,Hit
+sparkno = S7102
+guard.sparkno = S7102
+sparkxy = -15,Ceil(P2BodyDist Y)-50
+hitsound = S6,1
+guardsound = S6,1
+pausetime = 0,0
+guard.pausetime = 0,5
+ground.slidetime = 17
+ground.hittime = 17
+guard.ctrltime = 17
+air.hittime = 60
+ground.velocity = -4-(Root,var(17)||Root,var(18)),-7.5
+guard.velocity = -13.75-(Root,var(17)||Root,var(18))*2.25
+air.velocity = -4-(Root,var(17)||Root,var(18)),-7.5
+ground.cornerpush.veloff = 0
+guard.cornerpush.veloff = 0
+air.cornerpush.veloff = 0
+air.fall = 1
+fall.recovertime = 24+11+Ceil((-EnemyNear(var(58)),Pos Y)/10)
+yaccel = .55
+getpower = 0,0
+givepower = 20,20
+
+[State 9100, HitDef8]
+type = HitDef
+trigger1 = AnimElem = 10
+trigger1 = EnemyNear,StateNo = [130,160)
+trigger1 = EnemyNear,StateType != A
+attr = S,SP
+damage = 0,Ceil((1+Root,var(5))*(100-Random%11)*10/103)
+animtype = Hard
+air.animtype = Back
+ground.type = High
+guardflag = M
+hitflag = MAFP
+priority = 7,Hit
+sparkno = S7102
+guard.sparkno = S7102
+sparkxy = -15,Ceil(P2BodyDist Y)-50
+hitsound = S6,1
+guardsound = S6,1
+pausetime = 0,0
+guard.pausetime = 0,5
+ground.slidetime = 17
+ground.hittime = 17
+guard.ctrltime = 17
+air.hittime = 60
+ground.velocity = -4-(Root,var(17)||Root,var(18)),-7.5
+guard.velocity = -13.75-(Root,var(17)||Root,var(18))*2.25
+air.velocity = -4-(Root,var(17)||Root,var(18)),-7.5
+ground.cornerpush.veloff = 0
+guard.cornerpush.veloff = 0
+air.cornerpush.veloff = 0
+air.fall = 1
+fall.recovertime = 24+11+Ceil((-EnemyNear(var(58)),Pos Y)/10)
+yaccel = .55
+getpower = 0,0
+givepower = 20,20
+
+[State 9100, HitDef9]
+type = HitDef
+trigger1 = AnimElem = 11
+trigger1 = EnemyNear,StateNo = [130,160)
+trigger1 = EnemyNear,StateType != A
+attr = S,SP
+damage = 0,Ceil((1+Root,var(5))*(100-Random%11)*10/103)
+animtype = Hard
+air.animtype = Back
+ground.type = High
+guardflag = M
+hitflag = MAFP
+priority = 7,Hit
+sparkno = S7102
+guard.sparkno = S7102
+sparkxy = -15,Ceil(P2BodyDist Y)-50
+hitsound = S6,1
+guardsound = S6,1
+pausetime = 0,0
+guard.pausetime = 0,5
+ground.slidetime = 17
+ground.hittime = 17
+guard.ctrltime = 17
+air.hittime = 60
+ground.velocity = -4-(Root,var(17)||Root,var(18)),-7.5
+guard.velocity = -13.75-(Root,var(17)||Root,var(18))*2.25
+air.velocity = -4-(Root,var(17)||Root,var(18)),-7.5
+ground.cornerpush.veloff = 0
+guard.cornerpush.veloff = 0
+air.cornerpush.veloff = 0
+air.fall = 1
+fall.recovertime = 24+11+Ceil((-EnemyNear(var(58)),Pos Y)/10)
+yaccel = .55
+getpower = 0,0
+givepower = 20,20
+
+[State 9100, HitDef10]
+type = HitDef
+trigger1 = AnimElem = 12
+trigger1 = EnemyNear,StateNo = [130,160)
+trigger1 = EnemyNear,StateType != A
+attr = S,SP
+damage = 0,Ceil((1+Root,var(5))*(100-Random%11)*10/103)
+animtype = Hard
+air.animtype = Back
+ground.type = High
+guardflag = M
+hitflag = MAFP
+priority = 7,Hit
+sparkno = S7102
+guard.sparkno = S7102
+sparkxy = -15,Ceil(P2BodyDist Y)-50
+hitsound = S6,1
+guardsound = S6,1
+pausetime = 0,0
+guard.pausetime = 0,5
+ground.slidetime = 17
+ground.hittime = 17
+guard.ctrltime = 17
+air.hittime = 60
+ground.velocity = -4-(Root,var(17)||Root,var(18)),-7.5
+guard.velocity = -13.75-(Root,var(17)||Root,var(18))*2.25
+air.velocity = -4-(Root,var(17)||Root,var(18)),-7.5
+ground.cornerpush.veloff = 0
+guard.cornerpush.veloff = 0
+air.cornerpush.veloff = 0
+air.fall = 1
+fall.recovertime = 24+11+Ceil((-EnemyNear(var(58)),Pos Y)/10)
+yaccel = .55
+getpower = 0,0
+givepower = 20,20
+
+[State 9100, HitDef11]
+type = HitDef
+trigger1 = AnimElem = 13
+trigger1 = EnemyNear,StateNo = [130,160)
+trigger1 = EnemyNear,StateType != A
+attr = S,SP
+damage = 0,Ceil((1+Root,var(5))*(100-Random%11)*10/103)
+animtype = Hard
+air.animtype = Back
+ground.type = High
+guardflag = M
+hitflag = MAFP
+priority = 7,Hit
+sparkno = S7102
+guard.sparkno = S7102
+sparkxy = -15,Ceil(P2BodyDist Y)-50
+hitsound = S6,1
+guardsound = S6,1
+pausetime = 0,0
+guard.pausetime = 0,5
+ground.slidetime = 17
+ground.hittime = 17
+guard.ctrltime = 17
+air.hittime = 60
+ground.velocity = -4-(Root,var(17)||Root,var(18)),-7.5
+guard.velocity = -13.75-(Root,var(17)||Root,var(18))*2.25
+air.velocity = -4-(Root,var(17)||Root,var(18)),-7.5
+ground.cornerpush.veloff = 0
+guard.cornerpush.veloff = 0
+air.cornerpush.veloff = 0
+air.fall = 1
+fall.recovertime = 24+11+Ceil((-EnemyNear(var(58)),Pos Y)/10)
+yaccel = .55
+getpower = 0,0
+givepower = 20,20
+
+[State 9100, DestroySelf]
+type = DestroySelf
+trigger1 = AnimTime = 0
+ignorehitpause = 1
+
+;\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+;テュホンレイジヘルパー
+[Statedef 9200]
+type = S
+physics = N
+movetype = I
+ctrl = 0
+anim = 9200
+velset = 0,0
+sprpriority = 5
+
+[State 9200, BindtoRoot]
+type = BindtoRoot
+trigger1 = 1
+pos = 100,0
+facing = 1
+
+[State 9200, AssertSpecial]
+type = AssertSpecial
+trigger1 = 1
+flag = NoShadow
+flag2 = NoAutoTurn
+
+[State 9200, HitBy]
+type = HitBy
+trigger1 = 1
+value = SCA,AP
+time = 1 
+
+[State 9200, HitOverride]
+type = HitOverride
+trigger1 = 1
+attr = SCA,AP
+stateno = 9201
+ignorehitpause = 1
+
+[State 9200, DestroySelf]
+type = DestroySelf
+trigger1 = AnimTime = 0
+trigger2 = Root,MoveType = H
+trigger3 = Root,StateNo != 1050
+ignorehitpause = 1
+
+;-------------------------------------------------------------------------
+[Statedef 9201]
+type    = S
+movetype= A
+physics = S
+juggle  = 4
+poweradd = 0
+velset = 0,0
+anim = 9999
+ctrl = 0
+sprpriority = 2
+
+[State 9201, Projectile]
+type = Projectile
+trigger1 = Time = 0
+attr = S,SP
+projID = 9001
+animtype = DigUp
+hitflag = MAF
+guardflag = M
+projpriority = 7
+projID = 9200
+projanim = 1052
+projhitanim = 1053
+projremove = 1
+offset = 25,-60
+postype = P1
+velocity = 12,0
+damage = Ceil((18+Root,var(5))*Root,fvar(6)*(100-Random%11)*10/103),Ceil((2+Root,var(5))*(100-Random%11)*10/103)
+projedgebound = 50
+projstagebound = 50
+pausetime = 0,11
+guard.pausetime = 0,9
+ground.hittime = 17
+guard.slidetime = 17
+guard.ctrltime = 17
+ground.velocity = -7,-9
+guard.velocity = -10.35
+air.velocity = -7,-9
+yaccel = .5
+air.hittime = 60
+sparkno = S7006
+guard.sparkno = S7102
+sparkxy = 20,-20
+hitsound = S5,4
+guardsound = S6,1
+fall = 1
+fall.recovertime = 26+11+Ceil((-EnemyNear(var(58)),Pos Y)/10)
+getpower = 0,0
+givepower = 20,20
+
+[State 9201, DestroySelf]
+type = DestroySelf
+trigger1 = Time = 3
+
+;\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+;エンド・オブ・ヘブン
+[Statedef 9300]
+type = A
+physics = N
+movetype = A
+ctrl = 0
+anim = 2101
+velset = 0,0
+sprpriority = 7
+
+[State -2. ParentVarSet]
+type = ParentVarSet
+trigger1 = Time = 0
+var(6) = 0
+
+[State -2. ParentVarAdd]
+type = ParentVarAdd
+trigger1 = NumTarget(9300)
+trigger1 = MoveContact = 1
+var(6) = 1
+ignorehitpause = 1
+
+[State -2. ParentVarAdd]
+type = ParentVarAdd
+trigger1 = NumTarget(9301)
+trigger1 = MoveContact = 1
+var(6) = 1
+ignorehitpause = 1
+
+[State 9300, ParentVarSet]
+type = ParentVarSet
+trigger1 = Floor((18+Root,var(5))*(0.5**Root,var(6)))-1 >= 1
+fvar(2) = Floor((18+Root,var(5))*(0.5**Root,var(6)))-1
+ignorehitpause = 1
+
+[State 9300, ParentVarSet]
+type = ParentVarSet
+trigger1 = Floor((18+Root,var(5))*(0.5**Root,var(6)))-1 < 1
+fvar(2) = 1
+ignorehitpause = 1
+
+[State 9300, AssertSpecial]
+type = AssertSpecial
+trigger1 = 1
+flag = NoShadow
+flag2 = NoAutoTurn
+
+[State 9300, BindToRoot]
+type = BindToRoot
+trigger1 = 1
+pos = 0,0
+
+[State 9300, Trans]
+type = Trans
+trigger1 = AnimElem = 4, >= 0
+trans = AddAlpha
+alpha = 256,256
+
+[State 9300, HitDef1]
+type = HitDef
+trigger1 = !Root,var(9)
+trigger1 = AnimElem = 4
+attr = S,HP
+damage = Ceil(Root,fvar(2)*(100-Random%11)*10/103),Ceil((1+Root,var(5))*(100-Random%11)*10/103)
+animtype = Hard
+air.animtype = Back
+ground.type = High
+guardflag = M
+hitflag = MAFP
+priority = 7,Hit
+sparkno = S7002
+guard.sparkno = S7102
+sparkxy = -15,Ceil(P2BodyDist Y)-50
+hitsound = S4,8
+guardsound = S6,1
+pausetime = 0,0
+guard.pausetime = 0,0
+ground.slidetime = 17
+ground.hittime = 17
+guard.ctrltime = 17
+air.hittime = 60
+ground.velocity = -2,-20
+air.velocity = -2,-11
+ground.cornerpush.veloff = 0
+guard.cornerpush.veloff = 0
+air.cornerpush.veloff = 0
+fall = 1
+fall.recovertime = 38+11+Ceil((-EnemyNear(var(58)),Pos Y)/10)
+yaccel = .55
+getpower = 0,0
+givepower = 20,20
+palfx.time = 33
+palfx.mul = 240,200,100
+palfx.sinadd = 63,65,68,18
+palfx.add = 230,180,124
+ID = 9300
+p2facing = 1
+
+[State 9300, HitDef2]
+type = HitDef
+trigger1 = !Root,var(9)
+trigger1 = AnimElem = 6
+attr = S,HP
+damage = Ceil(Root,fvar(2)*(100-Random%11)*10/103),Ceil((1+Root,var(5))*(100-Random%11)*10/103)
+animtype = Hard
+air.animtype = Back
+ground.type = High
+guardflag = M
+hitflag = MAFP
+priority = 7,Hit
+sparkno = S7002
+guard.sparkno = S7102
+sparkxy = -15,Ceil(P2BodyDist Y)-50
+hitsound = S4,8
+guardsound = S6,1
+pausetime = 0,0
+guard.pausetime = 0,0
+ground.slidetime = 17
+ground.hittime = 17
+guard.ctrltime = 17
+air.hittime = 60
+ground.velocity = -2,-20
+air.velocity = -2,-11
+ground.cornerpush.veloff = 0
+guard.cornerpush.veloff = 0
+air.cornerpush.veloff = 0
+fall = 1
+fall.recovertime = 38+11+Ceil((-EnemyNear(var(58)),Pos Y)/10)
+yaccel = .55
+getpower = 0,0
+givepower = 20,20
+palfx.time = 33
+palfx.mul = 240,200,100
+palfx.sinadd = 63,65,68,18
+palfx.add = 230,180,124
+ID = 9301
+p2facing = 1
+
+[State 9300, HitDef3]
+type = HitDef
+trigger1 = !Root,var(9)
+trigger1 = AnimElem = 8
+attr = S,HP
+damage = Ceil(Root,fvar(2)*(100-Random%11)*10/103),Ceil((1+Root,var(5))*(100-Random%11)*10/103)
+animtype = Hard
+air.animtype = Back
+ground.type = High
+guardflag = M
+hitflag = MAFP
+priority = 7,Hit
+sparkno = S7002
+guard.sparkno = S7102
+sparkxy = -15,Ceil(P2BodyDist Y)-50
+hitsound = S4,8
+guardsound = S6,1
+pausetime = 0,0
+guard.pausetime = 0,0
+ground.slidetime = 17
+ground.hittime = 17
+guard.ctrltime = 17
+air.hittime = 60
+ground.velocity = -2,-11
+air.velocity = -2,-11
+ground.cornerpush.veloff = 0
+guard.cornerpush.veloff = 0
+air.cornerpush.veloff = 0
+fall = 1
+fall.recovertime = 38+11+Ceil((-EnemyNear(var(58)),Pos Y)/10)
+yaccel = .48
+getpower = 0,0
+givepower = 20,20
+palfx.time = 33
+palfx.mul = 240,200,100
+palfx.sinadd = 63,65,68,18
+palfx.add = 230,180,124
+ID = 9302
+p2facing = 1
+
+[State 9300, DestroySelf]
+type = DestroySelf
+trigger1 = AnimTime = 0
+trigger2 = Root,MoveType = H
+ignorehitpause = 1
+
+;\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+;エンド・オブ・ヘブン飛び道具消去ヘルパー
+[Statedef 9400]
+type = S
+physics = N
+movetype = I
+ctrl = 0
+anim = 9400
+velset = 0,0
+sprpriority = 5
+
+[State 9400, BindtoRoot]
+type = BindtoRoot
+trigger1 = 1
+pos = 0,0
+facing = 1
+
+[State 9400, AssertSpecial]
+type = AssertSpecial
+trigger1 = 1
+flag = NoShadow
+flag2 = NoAutoTurn
+
+[State 9400, HitBy]
+type = HitBy
+trigger1 = 1
+value = SCA,AP
+time = 1 
+
+[State 9400, HitOverride]
+type = HitOverride
+trigger1 = 1
+attr = SCA,AP
+stateno = 9401
+ignorehitpause = 1
+
+[State 9400, DestroySelf]
+type = DestroySelf
+trigger1 = AnimTime = 0
+trigger2 = MoveContact = 1
+ignorehitpause = 1
+
+;-------------------------------------------------------------------------
+[Statedef 9401]
+type = S
+movetype = I
+physics = N
+anim = 9400
+velset = 0,0
+
+[State 9401, ChangeState]
+type = ChangeState
+trigger1 = !IsHelper
+value = 0
+ctrl = 1
+
+[State 9401, AssertSpecial]
+type = AssertSpecial
+trigger1 = 1
+flag = NoShadow
+ignorehitpause = 1
+
+[State 9401, HitBy]
+type = HitBy
+trigger1 = 1
+value = SCA,AP
+time = 1
+ignorehitpause = 1
+
+[State 9401, HitOverride]
+type = HitOverride
+trigger1 = 1
+attr = SCA,AP
+slot = 1
+stateno = 9401
+time = -1
+ignorehitpause = 1
+
+[State 9401, PlayerPush]
+type = PlayerPush
+trigger1 = 1
+value = 0
+ignorehitpause = 1
+
+[State 9401, DestroySelf]
+type = DestroySelf
+trigger1 = Root,StateNo = [2100,2150]
+trigger1 = Root,AnimElem = 30
+trigger2 = Root,StateNo != [2100,2150]
+
+;\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+;エンド・オブ・エデン飛び道具消去ヘルパー
+[Statedef 9500]
+type = S
+physics = N
+movetype = I
+ctrl = 0
+anim = 9500
+velset = 0,0
+sprpriority = 5
+
+[State 9500, BindtoRoot]
+type = BindtoRoot
+trigger1 = 1
+pos = 0,0
+facing = 1
+
+[State 9500, AssertSpecial]
+type = AssertSpecial
+trigger1 = 1
+flag = NoShadow
+flag2 = NoAutoTurn
+
+[State 9500, HitBy]
+type = HitBy
+trigger1 = 1
+value = SCA,AP
+time = 1 
+
+[State 9500, HitOverride]
+type = HitOverride
+trigger1 = 1
+attr = SCA,AP
+stateno = 9501
+ignorehitpause = 1
+
+[State 9500, DestroySelf]
+type = DestroySelf
+trigger1 = AnimTime = 0
+trigger2 = MoveContact = 1
+ignorehitpause = 1
+
+;-------------------------------------------------------------------------
+[Statedef 9501]
+type = S
+movetype = I
+physics = N
+anim = 9500
+velset = 0,0
+
+[State 9501, ChangeState]
+type = ChangeState
+trigger1 = !IsHelper
+value = 0
+ctrl = 1
+
+[State 9501, AssertSpecial]
+type = AssertSpecial
+trigger1 = 1
+flag = NoShadow
+ignorehitpause = 1
+
+[State 9501, HitBy]
+type = HitBy
+trigger1 = 1
+value = SCA,AP
+time = 1
+ignorehitpause = 1
+
+[State 9501, HitOverride]
+type = HitOverride
+trigger1 = 1
+attr = SCA,AP
+slot = 1
+stateno = 9501
+time = -1
+ignorehitpause = 1
+
+[State 9501, PlayerPush]
+type = PlayerPush
+trigger1 = 1
+value = 0
+ignorehitpause = 1
+
+[State 9501, DestroySelf]
+type = DestroySelf
+trigger1 = Root,StateNo = 3100
+trigger1 = Root,AnimElem = 46
+trigger2 = Root,StateNo != 3100
+
+;\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+;画面フラッシュヘルパー
+[Statedef 12000]
+type    = A
+movetype= I
+physics = N
+anim = 9999
+
+[State 12000, Envcolor]
+type = Envcolor
+trigger1 = Time < 10
+trigger1 = Timemod = 2,0
+value = 255,255,255
+time = 2
+under = 1
+ignorehitpause = 1
+
+[State 12000, Envcolor]
+type = Envcolor
+trigger1 = Time < 10
+trigger1 = Timemod = 2,1
+value = 255,0,0
+time = 2
+under = 1
+ignorehitpause = 1
+
+[State 12000, Envcolor]
+type = Envcolor
+trigger1 = Time = 10
+ignorehitpause = 1
+value = 255,255,255
+time = 1
+under = 1
+
+[State 12000, DestroySelf]
+type = DestroySelf
+trigger1 = RoundState != [2,4]
+
+;\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+;AI起動用ヘルパー
+[Statedef 20000]
+anim = 9999
+ctrl = 0
+
+[State 20000, SelfState]
+type = SelfState
+trigger1 = !IsHelper
+value = 0
+
+[State 20000, VarSet]
+type = VarSet
+trigger1 = Command = "up" && Root,Command = "up"
+trigger2 = Command = "down" && Root,Command = "down"
+trigger3 = Command = "back" && Root,Command = "back"
+trigger4 = Command = "fwd" && Root,Command = "fwd"
+trigger5 = Command = "a" && Root,Command = "a"
+trigger6 = Command = "b" && Root,Command = "b"
+trigger7 = Command = "c" && Root,Command = "c"
+trigger8 = Command = "x" && Root,Command = "x"
+trigger9 = Command = "y" && Root,Command = "y"
+trigger10 = Command = "z" && Root,Command = "z"
+trigger11 = Command = "start" && Root,Command = "start"
+var(59) = -1
+
+[State 20000, DestroySelf]
+Type = DestroySelf
+triggerall = IsHelper
+trigger1 = Root,var(59) || var(59) = -1
+trigger2 = Command = "up" && Root,Command = "up"
+trigger3 = Command = "down" && Root,Command = "down"
+trigger4 = Command = "back" && Root,Command = "back"
+trigger5 = Command = "fwd" && Root,Command = "fwd"
+trigger6 = Command = "a" && Root,Command = "a"
+trigger7 = Command = "b" && Root,Command = "b"
+trigger8 = Command = "c" && Root,Command = "c"
+trigger9 = Command = "x" && Root,Command = "x"
+trigger10 = Command = "y" && Root,Command = "y"
+trigger11 = Command = "z" && Root,Command = "z"
+trigger12 = Command = "start" && Root,Command = "start"
+
+[State 20000, VarSet]
+type = VarSet
+triggerall = var(59) != -1
+trigger1 = Root,Command = "up"
+trigger2 = Root,Command = "down"
+trigger3 = Root,Command = "back"
+trigger4 = Root,Command = "fwd"
+trigger5 = Root,Command = "a"
+trigger6 = Root,Command = "b"
+trigger7 = Root,Command = "c"
+trigger8 = Root,Command = "x"
+trigger9 = Root,Command = "y"
+trigger10 = Root,Command = "z"
+trigger11 = Root,Command = "start"
+var(59) = 1
+
+;\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+;ガードヘルパー
+[Statedef 30000]
+type = S
+physics = N
+movetype = I
+anim = 9999
+ctrl = 0
+
+[State 30000, BindToRoot]
+type = BindToRoot
+trigger1 = 1
+pos = -60,0
+facing = 1
+
+[State -2, VarSet]
+type = VarSet
+triggerall = RoundState = 2
+trigger1 = !var(50)
+trigger2 = Enemy(0),MoveType = I && !InGuardDist
+var(50) = Enemy(0),NumHelper
+ignorehitpause = 1
+
+[State -2, VarSet]
+type = VarSet
+triggerall = NumEnemy > 1
+triggerall = RoundState = 2
+trigger1 = !var(51)
+trigger2 = Enemy(1),MoveType = I && !InGuardDist
+var(51) = Enemy(1),NumHelper
+ignorehitpause = 1
+
+[State -2, ParentVarSet]
+type = ParentVarSet
+trigger1 = NumEnemy = 1
+trigger1 = Enemy(0),NumHelper - var(50) > 0
+trigger1 = Enemy(0),MoveType = A || (Enemy(0),MoveType != A && InGuardDist)
+trigger2 = NumEnemy = 2
+trigger2 = Enemy(0),NumHelper - var(50) > 0
+trigger2 = Enemy(0),MoveType = A || (Enemy(0),MoveType != A && InGuardDist)
+trigger3 = NumEnemy = 2
+trigger3 = Enemy(1),NumHelper - var(51) > 0
+trigger3 = Enemy(1),MoveType = A || (Enemy(1),MoveType != A && InGuardDist)
+var(56) = 1
+ignorehitpause = 1
+
+[State -2, ParentVarSet]
+type = ParentVarSet
+trigger1 = NumEnemy = 1
+trigger1 = !(Enemy(0),NumHelper - var(50) > 0 && (Enemy(0),MoveType = A || (Enemy(0),MoveType != A && InGuardDist)))
+trigger2 = NumEnemy = 2
+trigger2 = !(Enemy(0),NumHelper - var(50) > 0 && (Enemy(0),MoveType = A || (Enemy(0),MoveType != A && InGuardDist)))
+trigger2 = !(Enemy(1),NumHelper - var(51) > 0 && (Enemy(1),MoveType = A || (Enemy(1),MoveType != A && InGuardDist)))
+var(56) = 0
+ignorehitpause = 1
+
+[State 30000, DestroySelf]
+type = DestroySelf
+trigger1 = !(Root,var(59) || Root,fvar(1))
+
+;\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+;画面端測定（左）
+[Statedef 50000]
+type = S
+anim = 9999
+ctrl = 0
+
+[State 50000, Turn]
+type = Turn
+trigger1 = Time = 0
+trigger1 = Facing = -1
+
+[State 50000, AssertSpecial]
+type = AssertSpecial
+trigger1 = 1
+flag = NoAutoTurn
+
+[State 50000, Projectile]
+type = Projectile
+triggerall = Root,NumProjID(50000) = 0
+trigger1 = Time = 1
+projanim = 9999
+projID = 50000
+projremovetime = -1
+projremove = 0
+velocity = -20
+offset = 0,0
+postype = P1
+projedgebound = 9999999
+projstagebound = 0
+supermovetime = 9999999
+pausemovetime = 9999999
+persistent = 0
+
+[State 50000, VarAdd]
+type = VarAdd
+trigger1 = Root,NumProjID(50000) > 0
+var(41) = 1
+
+[State 50000, PosAdd]
+type = PosAdd
+triggerall = var(41)
+trigger1 = Root,NumProjID(50000) = 0
+x = -20*(var(41)-1)
+persistent = 0
+
+[State 50000, VarSet]
+type = VarSet
+triggerall = var(41)
+trigger1 = Root,NumProjID(50000) = 0
+var(41) = 0
+persistent = 0
+
+[State 50000, Projectile]
+type = Projectile
+triggerall = Root,NumProjID(50000) = 0
+trigger1 = Time > 1
+trigger1 = !var(41)
+projanim = 9999
+projID = 50000
+projremovetime = -1
+projremove = 0
+velocity = -1
+offset = 0,0
+postype = P1
+projedgebound = 9999999
+projstagebound = 0
+supermovetime = 9999999
+pausemovetime = 9999999
+persistent = 0
+
+[State 50000, PosAdd]
+type = PosAdd
+triggerall = var(41)
+trigger1 = Root,NumProjID(50000) = 0
+x = -1*(var(41))
+persistent = 0
+
+[State 50000, VarSet]
+type = VarSet
+triggerall = RoundState = 2
+trigger1 = Time > 60
+trigger1 = ScreenPos X = [-1,1]
+var(42) = BackEdgeBodyDist
+
+[State 50000, ParentVarSet]
+type = ParentVarSet
+trigger1 = var(42)
+trigger1 = !Parent,var(42)
+var(42) = -abs(var(42))
+persistent = 0
+
+[State 50000, PosAdd]
+type = PosAdd
+triggerall = Time > 120
+trigger1 = Parent,var(42)
+x = -Parent,var(42)
+persistent = 0
+
+[State 50000, ParentVarSet]
+type = ParentVarSet
+trigger1 = Root,Facing = -1
+var(53) = Floor(abs(Pos X - Parent,Pos X))
+
+[State 50000, VarSet]
+type = VarSet
+trigger1 = NumEnemy = 1
+trigger2 = NumEnemy > 1
+trigger2 = abs(Root,Pos X - Enemy(0),Pos X) <= abs(Root,Pos X - Enemy(1),Pos X)
+var(43) = 0
+
+[State 50000, VarSet]
+type = VarSet
+triggerall = NumEnemy > 1
+trigger1 = abs(Root,Pos X - Enemy(0),Pos X) > abs(Root,Pos X - Enemy(1),Pos X)
+var(43) = 1
+
+[State 50000, ParentVarSet]
+type = ParentVarSet
+trigger1 = Enemy(var(43)),Facing = 1
+var(52) = Floor(abs(Pos X - Enemy(var(43)),Pos X))
+
+[State 50000, DestroySelf]
+type = DestroySelf
+trigger1 = !(Root,var(59) || Root,fvar(1))
+
+;\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+;画面端測定（右）
+[Statedef 50010]
+type = S
+anim = 9999
+ctrl = 0
+
+[State 50010, Turn]
+type = Turn
+trigger1 = Time = 0
+trigger1 = Facing = 1
+
+[State 50010, AssertSpecial]
+type = AssertSpecial
+trigger1 = 1
+flag = NoAutoTurn
+
+[State 50010, Projectile]
+type = Projectile
+triggerall = Root,NumProjID(50010) = 0
+trigger1 = Time = 1
+projanim = 9999
+projID = 50010
+projremovetime = -1
+projremove = 0
+velocity = -20
+offset = 0,0
+postype = P1
+projedgebound = 9999999
+projstagebound = 0
+supermovetime = 9999999
+pausemovetime = 9999999
+persistent = 0
+
+[State 50010, VarAdd]
+type = VarAdd
+trigger1 = Root,NumProjID(50010) > 0
+var(41) = 1
+
+[State 50010, PosAdd]
+type = PosAdd
+triggerall = var(41)
+trigger1 = Root,NumProjID(50010) = 0
+x = -20*(var(41)-1)
+persistent = 0
+
+[State 50010, VarSet]
+type = VarSet
+triggerall = var(41)
+trigger1 = Root,NumProjID(50010) = 0
+var(41) = 0
+persistent = 0
+
+[State 50010, Projectile]
+type = Projectile
+triggerall = Root,NumProjID(50010) = 0
+trigger1 = Time > 1
+trigger1 = !var(41)
+projanim = 9999
+projID = 50010
+projremovetime = -1
+projremove = 0
+velocity = -1
+offset = 0,0
+postype = P1
+projedgebound = 9999999
+projstagebound = 0
+supermovetime = 9999999
+pausemovetime = 9999999
+persistent = 0
+
+[State 50010, PosAdd]
+type = PosAdd
+triggerall = var(41)
+trigger1 = Root,NumProjID(50010) = 0
+x = -1*(var(41))
+persistent = 0
+
+[State 50010, VarSet]
+type = VarSet
+triggerall = RoundState = 2
+trigger1 = Time > 60
+trigger1 = ScreenPos X = [319,321]
+var(42) = BackEdgeBodyDist
+
+[State 50010, ParentVarSet]
+type = ParentVarSet
+trigger1 = var(42)
+trigger1 = !Parent,var(42)
+var(42) = -abs(var(42))
+persistent = 0
+
+[State 50010, PosAdd]
+type = PosAdd
+triggerall = Time > 120
+trigger1 = Parent,var(42)
+x = -Parent,var(42)
+persistent = 0
+
+[State 50010, ParentVarSet]
+type = ParentVarSet
+trigger1 = Root,Facing = 1
+var(53) = Floor(abs(Pos X - Parent,Pos X))
+
+[State 50000, VarSet]
+type = VarSet
+trigger1 = NumEnemy = 1
+trigger2 = NumEnemy > 1
+trigger2 = abs(Root,Pos X - Enemy(0),Pos X) <= abs(Root,Pos X - Enemy(1),Pos X)
+var(43) = 0
+
+[State 50000, VarSet]
+type = VarSet
+triggerall = NumEnemy > 1
+trigger1 = abs(Root,Pos X - Enemy(0),Pos X) > abs(Root,Pos X - Enemy(1),Pos X)
+var(43) = 1
+
+[State 50000, ParentVarSet]
+type = ParentVarSet
+trigger1 = Enemy(var(43)),Facing = -1
+var(52) = Floor(abs(Pos X - Enemy(var(43)),Pos X))
+
+[State 50000, DestroySelf]
+type = DestroySelf
+trigger1 = !(Root,var(59) || Root,fvar(1))
+
+

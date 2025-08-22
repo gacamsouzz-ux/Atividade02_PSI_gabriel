@@ -1,0 +1,178 @@
+;---------------------------------------------------------------------
+[Characters]
+ ;How to add characters
+ ;---------------------
+ ;Use the format:
+ ;    charname, stagefilename
+ ;
+ ;eg. For a player with filename "kfm", 
+ ;    and stage filename "stages/mybg.def"
+ ;type (without the semicolon):
+ ;    kfm, stages/mybg.def
+ ;
+ ;If you want to load a different def file, you can enter it
+ ;as a directory plus the def file. This example loads up
+ ;chars/kfm/alt-kfm.def:
+ ;    kfm/alt-kfm.def, stages/mybg.def
+ ;
+ ;If you put "random" as the stagefilename, then a random stage will
+ ;be selected for that player. eg.
+ ;    kfm, random
+ ;
+ ;Zipped characters are also supported (experimental).
+ ;Place the ZIP file in the chars/ directory. The name of the
+ ;character's .def must match the name of the .zip. For example, if
+ ;you have suave.def, then the zip file should be named suave.zip:
+ ;    suave.zip, stages/mybg.def
+ ;
+ ;Optional parameters may follow on the same line, separated
+ ;by commas. Each parameter has the form:
+ ;    paramname = paramvalue
+ ;where paramname is the name of the parameter type, and
+ ;paramvalue is the value to assign that parameter.
+ ;The optional parameters are:
+ ;
+ ; - music
+ ;   Set the paramvalue to the name of the music file to use
+ ;   as the BGM for that character. This overrides the bgmusic
+ ;   parameter in the stage's .def file, so you can re-use the
+ ;   same stage for multiple characters, but have a different
+ ;   BGM playing for each person.
+ ;
+ ; - includestage
+ ;   Set the paramvalue to 0 to avoid including this stage
+ ;   in the stage select list (in VS, training modes, etc)
+ ;
+ ; - order
+ ;   Set the paramvalue to the ordering priority to give the
+ ;   character. Valid values are from 1 to 10. A smaller value
+ ;   means you will fight the character sooner. You will never
+ ;   fight an order 2 character before an order 1 character,
+ ;   and never an order 3 character before an order 2 one.
+ ;   For example, you might want to set your boss character
+ ;   to have order=3. The default order value is 1 if you omit
+ ;   this param. See *.maxmatches under [Options] for how to
+ ;   limit the number of matches per order priority.
+ ;
+ ;   Some examples:
+ ;        kfm, stages/mybg.def, includestage=0
+ ;        kfm, stages/mybg.def, music=sound/song.mp3
+ ;        kfm, stages/mybg.def, music=sound/song.mp3, includestage=0
+ ;        kfm, stages/mybg.def, order=3
+ ;
+ ;You can also add a randomize icon to the select screen. To do
+ ;this, put the word "randomselect" on a line of its own, with no
+ ;extra parameters.
+ ;
+ ;Insert your characters below.
+Orochi_Leona,stages/kusanagi.def,order=2
+K',,order=1
+Maxima,,order=1
+Whip,,order=1
+Ryo,,order=1
+Robert,,order=1
+02Takuma,,order=1
+YGeese2k2UM,stages/RB2-GeeseStage.def,order=2
+ ----secret chars
+Orochi_Iori,stages/kusanagi.def,order=2
+Terry,stages/KOF2004_Railway_Stage.def,order=1
+Andy,stages/KOF2004_Railway_Stage.def,order=1
+Joe,stages/KOF2004_Railway_Stage.def,order=1
+Athena,,order=1
+Kensou
+Chin,,order=1
+,,order=0
+kensou ----secret chars
+KUSANAGI-KOF02UM,stages/kusanagi.def,order=2
+kyo,stages/KOF2k2-japan1.def
+Benimaru,stages/KOF2k2-japan1.def,order=1
+Daimon,stages/KOF2k2-japan1.def
+Mai,,order=1
+Yuri 2002
+Maylee,,order=1
+cciking,,order=0
+kusanagi ----secret chars
+x
+,,order=0
+Goenitz,stages/KOF96-GoenitzStage.def,order=2
+Geese,stages/KOF96-GoenitzStage.def,order=2
+Yashiro,,order=1
+Shermie,,order=1
+Chris,,order=1
+Nameless,,order=0
+orochi yashiro ----secret chars
+rugal2k2,stages/rugal2k2.def,order=3
+Iori,,order=1
+Mature,,order=1
+Vice,,order=1
+Yamazaki,,order=1
+Mary,,order=1
+Billy,,order=1
+Dgeese,,order=0
+x
+Shingo,,order=0
+Leona,,order=1
+Ralf,,order=1
+Clark,,order=1
+KIM kof2002,stages/KOF2k2-korea1.def,order=1
+CHANG,stages/KOF2k2-korea1.def,order=1
+Choi,stages/KOF2k2-korea1.def,order=1
+,,order=0
+orochi shermie ----secret chars
+x
+Vanessa,,order=1
+Seth_N,,order=1
+Ramon,,order=1
+Kula,stages/KOF2002-NAPOLITAN TRANCE.def,order=2
+k9999,stages/KOF2002-NAPOLITAN TRANCE.def,order=2
+Angel,stages/KOF2002-NAPOLITAN TRANCE.def,order=2
+
+x
+x
+x
+x
+x
+x
+x
+x
+x
+x
+x
+x
+x
+x
+x
+x
+x
+x
+x
+;-----------------------
+[ExtraStages]
+ ;Put extra stages here. They will be available in VS and Watch modes.
+ ;For example, you can insert "stages/mybg.def".
+
+stages/KOF2k2-korea1.def
+stages/KOF2k2-japan1.def
+stages/KOF2k2-holland1.def
+stages/KOF2k2-china3.def
+stages/KOF2k2-china1.def
+stages/KOF2k2-KOREA-1.def
+stages/KOF2k2-holland2.def
+stages/KOF-2k2mexico2.def
+stages/KOF2k2-italy2.def
+stages/KOF2002-NAPOLITAN TRANCE.def
+stages/rugal2k2.def
+stages/KOF96-GoenitzStage.def
+
+stages/RB2-GeeseStage.def
+
+
+
+
+;---------------------------------------------------------------------
+[Options]
+
+arcade.maxmatches = 15,2,1,0,0,0,0,0,0,0
+
+
+team.maxmatches = 5,2,1,0,0

@@ -1,0 +1,581 @@
+[Statedef 900]
+type    = S
+movetype= I
+physics = N
+velset = 0,0
+ctrl = 0
+anim = 900+IfElse(var(7)<2,0,10000*Var(7))
+
+[State 0, PlaySnd]
+type = PlaySnd
+trigger1 =  AnimElem = 5
+value = 310,0
+volume = 0
+channel = 6
+
+[State 170, 1]
+type = NotHitBy
+trigger1 = time <8
+value = SCA
+time = 1
+
+[State -3 , helper]
+type = VarSet
+trigger1 = AnimElem = 3
+v=52
+value = 1
+
+[State 4500, 6]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;;;;;;;;;;;;
+
+[Statedef 4000]
+type = A
+movetype = A
+physics = N
+ctrl = 0
+velset = 8,0
+anim = 4000
+sprpriority = 1
+
+[State 0, PlaySnd]
+type = PlaySnd
+trigger1 =  time =0
+value = 1300,0
+volume = 0
+channel = 6
+
+[State 0, PlaySnd]
+type = PlaySnd
+trigger1 =  time =0
+value = f6,10
+volume = 0
+channel = 6
+
+[State 0, PosSet]
+type = PosSet
+trigger1 =  time =0
+y = -90
+
+[State 6000, 1]
+type = Velset
+trigger1 = time = 0
+x = 8
+y = -5
+
+[State 0, PosFreeze]
+type = PosFreeze
+trigger1 = animelem =2,>=0 && time <18
+
+[State 6150, 0]
+type = Veladd
+trigger1 = animelem =2,<0
+y = .5
+
+[State 6000, 1]
+type = Velset
+trigger1 =  time >18
+x = 12.5
+
+[State 6150, 0]
+type = Veladd
+trigger1 = time >18
+y = 2.9
+
+[State 4100,1]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+
+
+[State 4100,2]
+type = HitOverride
+trigger1 = 1
+time = 1
+attr = SCA, AA, AT, AP
+slot = 0
+stateno = 4130
+
+
+[State 620, 2]
+type = HitDef
+triggerall = partner,var(43)!=1
+trigger1 = animelem = 3,>0
+attr = A, NA
+damage    = 5
+getpower  = 15,15
+givepower = 15,15
+hitflag = MAF
+guardflag = HA
+priority = 3
+pausetime = 8,10
+sparkno = 6
+guard.sparkno = 41
+sparkxy = -10,-40
+hitsound = 1,2
+guardsound = 1,5
+ground.type = Low
+air.type = High
+ground.slidetime = 10
+ground.hittime  = 10
+guard.slidetime = 18
+guard.hittime  = 18
+ground.velocity = -6
+guard.velocity = -12
+ground.cornerpush.veloff = 0
+guard.cornerpush.veloff = 0
+air.velocity = -4,-7
+yaccel = .5
+
+[State 4100,4]
+type = ChangeState
+trigger1 = pos y >=-10
+value = 4001
+
+
+[Statedef 4001]
+type    = S
+movetype= A
+physics = S
+ctrl = 0
+anim = 4001
+velset = 0,0
+movehitpersist = 1
+[State 4100,2]
+type = HitOverride
+trigger1 = 1
+time = 1
+attr = SCA, AA, AT, AP
+slot = 0
+stateno = 4130
+[State 0, PosSet]
+type = PosSet
+trigger1 = time =0
+y = 0
+
+[State 0, PlaySnd]
+type = PlaySnd
+trigger1 =  time =0
+value = 10,1
+
+[State 0, ChangeState]
+type = ChangeState
+trigger1 =movehit && time =2
+value = 4002
+ctrl = 0
+[State 0, ChangeState]
+type = ChangeState
+trigger1 =animtime =0
+value = 4003
+ctrl = 0
+
+[Statedef 4002]
+type    = S
+movetype= A
+physics = S
+ctrl = 0
+anim = 4002
+velset = 0,0
+
+[State 4100,2]
+type = HitOverride
+trigger1 = 1
+time = 1
+attr = SCA, AA, AT, AP
+slot = 0
+stateno = 4130
+[State 240,ÆÕÍ¨Ì¬¹¥»÷²ÎÊý]
+type=HitDef
+triggerall = partner,var(43)!=1
+trigger1=Time=0
+getpower  = 0
+attr=S,NA
+animtype=Back
+damage= 20
+hitflag=MA
+guardflag=
+sparkno=1
+guard.sparkno=41
+sparkxy=0,-70
+hitsound= 1,0
+guardsound = 1,5
+ground.type=low
+pausetime=11,12
+guard.pausetime=11,12
+ground.slidetime=18
+ground.hittime=18
+guard.hittime=18
+air.hittime=16
+ground.velocity= -15,-7
+guard.velocity= -15
+air.velocity= -15,-7
+p2stateno = 5400
+p2getp1state = 0
+ground.cornerpush.veloff= 0
+guard.cornerpush.veloff= 0
+air.cornerpush.veloff= 0
+fall=1
+fall.recover = 0
+yaccel=.5
+ID=70000
+[State 0, ChangeState]
+type = ChangeState
+trigger1 =animtime =0
+value = 4004
+ctrl = 0
+[Statedef 4003]
+type    = S
+movetype= I
+physics = S
+ctrl = 0
+anim = 0
+velset = 0,0
+[State 4100,2]
+type = HitOverride
+trigger1 = 1
+time = 1
+attr = SCA, AA, AT, AP
+slot = 0
+stateno = 4130
+[State 0, ChangeState]
+type = ChangeState
+trigger1 =animtime =0
+value = 4004
+ctrl = 0
+
+[Statedef 4004]
+type    = S
+movetype= I
+physics = N
+ctrl = 0
+anim = 21
+velset = -2,0
+[State 0, NotHitBy]
+type = NotHitBy
+trigger1 = 1
+value = SCA,NA,SA,HA,NP,SP,HP,NT,ST,HT
+;value2 = S,NA
+time = 100
+;ignorehitpause =
+;persistent =
+
+[State 4103,2]
+type = DestroySelf
+trigger1 =  backEdgeDist <  -50
+
+
+
+[Statedef 4103]
+velset = 0,0
+ctrl = 0
+anim = 4103
+
+[State 105, 1]
+type = PlaySnd
+trigger1 = Time = 0
+value = F2,8
+
+[State 4103,1]
+type = VelSet
+trigger1 = Animelem = 2
+x = -12
+y = -2
+
+[State 4103,2]
+type = DestroySelf
+trigger1 = Animelem = 2, > 24
+trigger2 = time >100
+
+
+[Statedef 4130]
+type = A
+movetype = H
+physics = N
+anim = 4130
+velset = -4.5,-8
+
+[State 170, 1]
+type = NotHitBy
+trigger1 = time = 0
+value = SCA
+time = 120
+
+[State 4030, 2]
+type = veladd
+trigger1 = 1
+y = .5
+
+[State 706, 4]
+type = SelfState
+trigger1 = Pos Y >= 0 && Vel Y > 0
+value = 4140
+
+[Statedef 4140]
+type = S
+movetype = H
+physics = N
+velset = 0,0
+
+[State 5100, 8]
+type = Posset
+trigger1 = Time = 0
+y = 0 
+
+[State 5100, 8]
+type = GameMakeAnim
+trigger1 = Time = 0
+value = 61
+pos = 0, 0
+under = 1
+
+[State 5100, 8]
+type = PlaySnd
+trigger1 = Time = 0
+value = F1,9 
+
+[State 4035, 2]
+type = velset
+trigger1 = time = 4
+x = -4
+y = -2
+
+[State 2120, 1]
+type = ChangeAnim
+trigger1 = Time = 0
+value = 4140
+
+[State 4035, 2]
+type = veladd
+trigger1 = time > 4
+y = .5
+
+[State 706, 4]
+type = SelfState
+trigger1 = Pos Y >= 0 && Vel Y > 0
+trigger1 = time > 4
+value = 4145
+
+[Statedef 4145]
+type = S
+movetype = H
+physics = N
+anim = 4145
+velset = 0,0
+
+[State 5100, 8]
+type = Posset
+trigger1 = Time = 0
+y = 0 
+
+[State 5100, 8]
+type = PlaySnd
+trigger1 = Time = 0
+value = F1,9 
+
+[State 4040, 4]
+type = SelfState
+trigger1 = animtime = 0
+value = 4150
+
+[Statedef 4150]
+type = S
+movetype = H
+physics = N
+anim = 5120
+velset = 0,0
+
+[State 170, 1]
+type = NotHitBy
+trigger1 = time = 0
+value = SCA
+time = 27
+
+[State 4045, 4]
+type = SelfState
+trigger1 = animtime = 0
+value = 4103
+
+
+
+;;;;;;;;;;;;
+
+;;;;;;;;;;;;
+
+[Statedef 10000]
+type    = L
+movetype= H
+physics = N
+sprpriority = 0
+ctrl = 0
+anim = 10000
+
+[State -3, 000]
+type = ChangeState
+trigger1 = Var(39)!=1
+trigger1 = RoundState <2
+value = 5900
+;var(51)=0
+
+[State -3, 000]
+type = VarSet
+trigger1 = RoundState >=2
+var(51)=1
+
+[State -3, 000]
+type = CtrlSet
+trigger1 = RoundState =3
+value = 0
+
+[State 9990, 4.1]
+type = Lifeset
+trigger1 = RoundState = 3
+value = 0
+
+[State 4045, 4]
+type = ChangeState
+triggerall = life>0
+trigger1 = partner,StateNo = 10600
+value = 10610
+ctrl = 1
+
+[State 4045, 4]
+type = ChangeState
+triggerall = life>0
+trigger1 = partner,StateNo = 10102
+value = 10200
+
+[State 4045, 4]
+type = ChangeState
+triggerall = life>0
+trigger1 = partner,StateNo = 10106 ||partner,StateNo = 10401
+trigger2 = partner,life=0 && partner,StateNo = 10000
+value = 10300
+
+[State -3 , helper]
+type = Helper
+triggerall = Life >0
+triggerall = helper(99999),var(58)!=1
+trigger1 = partner,var(52) = 1
+triggerall = NumHelper(4000) = 0
+name = "9999"
+helpertype = normal
+ID = 4000
+pos = -90,-20
+postype = back
+stateno = 4000
+keyctrl = 0
+ownpal = 1
+
+[State 6000, 4]
+type = PlayerPush
+trigger1 = 1
+ignorehitpause = 1
+value = 0
+
+[State 170, 1]
+type = width
+trigger1 = 1
+ignorehitpause = 1
+edge = 0,0
+
+[State 170, 1]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+time = -1
+[State 10000, offSet]
+type = velSet
+trigger1 = roundstate = 2
+ignorehitpause = 1
+x = partner,vel x
+y = 0
+
+[State 10000, offSet]
+type = posSet
+trigger1 = roundstate = 2
+ignorehitpause = 1
+x = partner,pos x
+y = 0
+
+[State 10000, offSet]
+type = posSet
+trigger1 = roundstate != 2
+x = -1000
+y = 0
+
+
+[State 10000, offSet]
+type = changeanim
+trigger1 = roundstate >= 3
+value = 5110
+
+[State 9990, 4.2]
+type = AssertSpecial
+trigger1 = roundstate >= 3
+flag = invisible
+
+[State 9990, 4.2]
+type = null;AssertSpecial
+trigger1 = 1
+;trigger1 = roundstate != 3
+flag = nokosnd
+
+[State 9990, 2]
+type = turn
+trigger1 = partner, facing != facing
+;trigger1 = partner,P2dist X <= 0
+
+[State 9990, 3]
+type = screenbound
+trigger1 = 1
+value = 0
+
+[State -3, 000]
+type = ChangeState
+trigger1 = Win ||DrawGame
+value = 5150
+
+[State -3, 000]
+type = changestate
+trigger1 = enemy,Win;roundstate > 2
+value = 5150
+
+[State -3, 000]
+type = StateTypeSet
+trigger1 = partner,movetype =A
+movetype = A
+
+[State -3, 000]
+type = StateTypeSet
+trigger1 = partner,movetype =H
+movetype = H
+
+[State -3, 000]
+type = StateTypeSet
+trigger1 = partner,movetype =I
+movetype = I
+
+
+[State -3, 000]
+type = StateTypeSet
+trigger1 = partner,stateType =A
+stateType = A
+
+[State -3, 000]
+type = StateTypeSet
+trigger1 = partner,stateType =C
+stateType = C
+
+[State -3, 000]
+type = StateTypeSet
+trigger1 = partner,stateType =S
+stateType = S
+
+[State -3, 000]
+type = StateTypeSet
+trigger1 = partner,stateType =L
+stateType = L

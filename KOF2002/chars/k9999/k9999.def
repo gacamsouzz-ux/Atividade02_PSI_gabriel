@@ -1,0 +1,38 @@
+;====================================================
+; Definition file for K9999
+;====================================================
+
+; Player information
+[Info]
+name ="K9999"
+displayname ="K9999"
+versiondate =04,14,2001
+mugenversion =04,14,2001
+author ="BLACK"
+pal.defaults =4,7
+
+; Files for the player
+[Files]
+cmd      =k9999.cmd
+cns      =k9999.cns
+st       =k9999.cns
+stcommon =common1.cns
+sprite   =k9999.sff
+anim     =k9999.air
+anim2    = k99992.air
+sound    =WHITE.snd
+pal1=k9999_04.act
+pal2=k9999_02.act
+pal3=k9999_03.act
+pal4=k9999_AKOF.act
+pal5=k9999_05.act
+pal6=k9999_06.act
+pal7=k9999_01.act
+st1=common.cns
+;sound    = snd/BLACK.snd;Ç®çDÇ›Ç≈ 
+
+
+; Arcade mode
+[Arcade]
+intro.storyboard =
+ending.storyboard =

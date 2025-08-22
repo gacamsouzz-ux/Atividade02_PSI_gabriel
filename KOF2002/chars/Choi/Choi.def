@@ -1,0 +1,40 @@
+;***************************************************************************;
+;******************* Created in Fighter Factory Ultimate *******************;
+;*******************      http://www.virtualltek.com     *******************;
+;***************************************************************************;
+
+[Info]
+name ="Choi Bounge"
+displayname ="Choi"
+versiondate =10,24,2004
+mugenversion =1.0
+author ="HÅh"
+pal.defaults =1,2,3,4,5,6
+
+[Files]
+sprite =choi.sff
+anim =choi.air
+sound =choi.snd
+cmd =choi.cmd
+cns =choi-N.cns
+stcommon =common1.cns
+st =choi-N.cns
+pal1=act\choi04.act
+pal2=act\choi05.act
+pal3=act\choi06.act
+pal4=act\choi01.act
+pal5=act\choi02.act
+pal6=act\choi03.act
+pal7=act\choi10.act
+pal8=act\choi11.act
+pal9=act\choi12.act
+pal10=act\choi07.act
+pal11=act\choi08.act
+pal12=act\choi09.act
+st1=choi-S.cns
+st2=choi-H.cns
+
+[Arcade]
+;intro.storyboard = 
+ending.storyboard =ending.def
+intro.storyboard=

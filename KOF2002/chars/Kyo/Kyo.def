@@ -1,0 +1,35 @@
+;***************************************************************************;
+;******************* Created in Fighter Factory Ultimate *******************;
+;*******************      http://www.virtualltek.com     *******************;
+;***************************************************************************;
+
+[Info]
+name ="Kyo Kusanagi"
+displayname ="kyo"
+versiondate =08,07,2009
+mugenversion =06,14,2003
+author ="jin"
+pal.defaults =1,2,3,4,5,6
+
+[Files]
+sprite =EX-Kyo.sff
+anim =EX-Kyo.air
+sound =EX-Kyo.snd
+cmd =EX-Kyo.cmd
+cns =EX-Kyo.cns
+stcommon =common1.cns
+st =EX-Kyo.cns
+pal1=EX-Kyo01.act
+pal2=EX-Kyo02.act
+pal3=EX-Kyo03.act
+pal4=EX-Kyo04.act
+pal5=EX-Kyo05.act
+pal6=EX-Kyo06.act
+st1=EX-Kyo-N.cns
+st2=EX-Kyo-S.cns
+st3=EX-Kyo-H.cns
+st4=EX-Kyo-2-3.cns
+
+[Arcade]
+intro.storyboard = 
+ending.storyboard =ending.def

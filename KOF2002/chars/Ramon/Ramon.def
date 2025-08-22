@@ -1,0 +1,42 @@
+;***************************************************************************;
+;******************* Created in Fighter Factory Ultimate *******************;
+;*******************      http://www.virtualltek.com     *******************;
+;***************************************************************************;
+
+[Info]
+name ="Ramon"
+displayname ="Ramon"
+versiondate =06,02,2007
+mugenversion =1.0
+author ="Tin"
+pal.defaults =1,2,3,4,5,6
+
+[Files]
+sprite =ramon.sff
+anim =ramon.air
+sound =ramon.snd
+cmd =ramon.cmd
+cns =ramon.cns
+stcommon =common1.cns
+st =ramon.cns
+pal1=pal\00ramon.act
+pal2=pal\01ramon.act
+pal3=pal\02ramon.act
+pal4=pal\03ramon.act
+pal5=pal\04ramon.act
+pal6=pal\05ramon.act
+pal7=pal\06ramon.act
+pal8=pal\07ramon.act
+pal9=pal\08ramon.act
+pal10=pal\09ramon.act
+pal11=pal\10ramon.act
+pal12=pal\11ramon.act
+st1=ramon-N.cns
+st2=Ramon-S.cns
+st3=Ramon-H.cns
+st4=Ramon-2-3.cns
+
+[Arcade]
+;intro.storyboard = 
+ending.storyboard =ending.def
+intro.storyboard=

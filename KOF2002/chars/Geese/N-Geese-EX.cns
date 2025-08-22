@@ -1,0 +1,1084 @@
+;---------------------------------------------------------------------------
+; ここからは必殺技のステート
+;---------------------------------------------------------------------------
+; EX烈風拳
+; CNS レベル: 中級
+
+[Statedef 1700]
+type     = S
+movetype = A
+physics  = S
+juggle   = 0
+poweradd = 0
+velset   = 0,0
+anim     = 1700
+ctrl     = 0
+sprpriority = 2
+
+[State a];点滅
+type = palfx
+triggerall = var(20) > 0
+triggerall = time <= 5
+trigger1 = prevstateno = [200,499]
+trigger2 = prevstateno = [1000,3000]
+time = 1
+add = 256,256,256
+color = 1
+ignorehitpause = 1
+
+[State a];MAXゲージ
+type = varadd
+triggerall = var(20) > 0
+triggerall = time = 0
+trigger1 = prevstateno = [200,499]
+trigger2 = prevstateno = [1000,3000]
+v = 20
+value = -150
+
+[State 1000, 音を鳴らす]
+type = PlaySnd
+trigger1 = AnimElem = 4
+value = s10,12
+
+[State 1000, 音を鳴らす]
+type = PlaySnd
+trigger1 = AnimElem = 4
+value = s12,0
+
+[State 1000, 音を鳴らす]
+type = PlaySnd
+trigger1 = AnimElem = 4
+value = s12,16
+
+[State 700, エフェクト表示]
+type = Explod
+trigger1 = AnimElem = 4
+anim = 1705
+postype = P1
+pos = 20, 0
+bindtime = -1
+sprpriority = 10
+ownpal = 0
+removeongethit = 1
+
+[State 1000]
+type = Projectile
+trigger1 = AnimElem = 6
+projID = 1010
+projanim = 1715
+projremove = 1
+projpriority = 1
+projhitanim = 1716
+projremanim = 1716
+projsprpriority = 5
+projshadow = 0,0,0
+projremovetime = -1
+getpower = 50
+ownpal = 0
+offset = 20,1
+velocity = 4.3, 0
+attr = S, SP
+animtype = Hard
+damage = 74 ,7
+hitflag = MAF
+guardflag = M
+hitsound = s1,1
+guardsound = s2,1
+pausetime = 0,8
+sparkno = 7002
+guard.sparkno = 7012
+sparkxy = 20,-40
+ground.type = High
+ground.hittime = 20
+ground.slidetime = 20
+ground.velocity = -9
+air.juggle = 7
+air.velocity = -3.6,-3.8
+air.fall = 1
+fall.recover = 0
+
+[State 1000, ステート変更]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+; EXダブル烈風拳
+
+[Statedef 1750]
+type     = S
+movetype = A
+physics  = S
+juggle   = 0
+poweradd = 0
+velset   = 0,0
+anim     = 1750
+ctrl     = 0
+sprpriority = 2
+
+[State a];点滅
+type = palfx
+triggerall = var(20) > 0
+triggerall = time <= 5
+trigger1 = prevstateno = [200,499]
+trigger2 = prevstateno = [1000,3000]
+time = 1
+add = 256,256,256
+color = 1
+ignorehitpause = 1
+
+[State a];MAXゲージ
+type = varadd
+triggerall = var(20) > 0
+triggerall = time = 0
+trigger1 = prevstateno = [200,499]
+trigger2 = prevstateno = [1000,3000]
+v = 20
+value = -150
+
+[State 1000, 音を鳴らす]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = s10,13
+
+[State 1000, 音を鳴らす]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = s12,0
+
+[State 1000, 音を鳴らす]
+type = PlaySnd
+trigger1 = AnimElem = 12
+value = s12,1
+
+[State 1000, 音を鳴らす]
+type = PlaySnd
+trigger1 = AnimElem = 3
+trigger2 = AnimElem = 12
+value = s12,16
+
+[State 700, エフェクト表示]
+type = Explod
+trigger1 = AnimElem = 3
+anim = 1705
+postype = P1
+pos = 10, 10
+bindtime = -1
+sprpriority = -5
+ownpal = 0
+removeongethit = 1
+
+[State 700, エフェクト表示]
+type = Explod
+trigger1 = AnimElem = 12
+anim = 1710
+postype = P1
+pos = 20, 10
+bindtime = -1
+sprpriority = 10
+ownpal = 0
+removeongethit = 1
+
+[State 3000]
+type = Projectile
+trigger1 = AnimElem = 4
+projID = 1060
+projanim = 1060
+projremove = 1
+projpriority = 1
+projhitanim = 1070
+projremanim = -1
+projsprpriority = 10
+projshadow = 0,0,0
+projremovetime = 26
+getpower = 50
+ownpal = 0
+offset = 55,0
+velocity = 0,0
+attr = S, SP
+animtype = Hard
+damage = 45 ,5
+hitflag = MAF
+guardflag = M
+hitsound = s1,1
+guardsound = s2,1
+pausetime = 0,8
+sparkno = 7002
+guard.sparkno = 7012
+sparkxy = 20,-40
+ground.type = High
+ground.hittime = 21
+ground.slidetime = 21
+ground.velocity = -4
+air.juggle = 3
+air.velocity = -3.6,-3.8
+air.fall = 1
+fall.recover = 0
+
+[State 3000]
+type = Projectile
+triggerall = numprojID(1060) = 1
+trigger1 = AnimElem = 12
+projID = 1065
+projanim = 1720
+projremove = 1
+projpriority = 2
+projhitanim = 1070
+projremanim = 1070
+projsprpriority = 5
+projshadow = 0,0,0
+projremovetime = -1
+getpower = 50
+ownpal = 0
+offset = 45,1
+velocity = 8, 0
+attr = S, SP
+animtype = Hard
+damage = 120 ,12
+hitflag = MAF
+guardflag = M
+hitsound = s1,1
+guardsound = s2,1
+pausetime = 0,8
+sparkno = 7002
+guard.sparkno = 7012
+sparkxy = 20,-50
+ground.type = High
+ground.hittime = 21
+ground.slidetime = 21
+ground.velocity = -10
+air.juggle = 4
+air.velocity = -3.8,-4
+air.fall = 1
+fall.recover = 0
+
+[State 3000]
+type = Projectile
+triggerall = numprojID(1060) = 0
+trigger1 = AnimElem = 12
+projID = 1010
+projanim = 1715
+projremove = 1
+projpriority = 1
+projhitanim = 1716
+projremanim = 1716
+projsprpriority = 5
+projshadow = 0,0,0
+projremovetime = -1
+getpower = 50
+ownpal = 0
+offset = 35,1
+velocity = 4.3, 0
+attr = S, SP
+animtype = Hard
+damage = 50 ,5
+hitflag = MAF
+guardflag = M
+hitsound = s1,1
+guardsound = s2,1
+pausetime = 0,8
+sparkno = 7002
+guard.sparkno = 7012
+sparkxy = 20,-40
+ground.type = High
+ground.hittime = 21
+ground.slidetime = 21
+ground.velocity = -9
+air.juggle = 4
+air.velocity = -3.6,-3.8
+air.fall = 1
+fall.recover = 0
+
+[State 1000, ステート変更]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+;EX疾風拳
+
+[Statedef 1800]
+type     = A
+movetype = A
+physics  = N
+juggle   = 0
+poweradd = 0
+anim     = 1100
+ctrl     = 0
+sprpriority = 2
+
+[State a];点滅
+type = palfx
+triggerall = var(20) > 0
+triggerall = time <= 5
+trigger1 = prevstateno = [200,499]
+trigger2 = prevstateno = [1000,3000]
+time = 1
+add = 256,256,256
+color = 1
+ignorehitpause = 1
+
+[State a];MAXゲージ
+type = varadd
+triggerall = var(20) > 0
+triggerall = time = 0
+trigger1 = prevstateno = [200,499]
+trigger2 = prevstateno = [1000,3000]
+v = 20
+value = -150
+
+[State 1000, 音を鳴らす]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = s10,14
+
+[State 1000, 音を鳴らす]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = s12,0
+
+[State 1000, 音を鳴らす]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = s12,16
+
+[State 1000, ]
+type = Velset
+trigger1 = AnimElem = 4
+x = -2
+y = -4
+
+[State 1000, ]
+type = Veladd
+trigger1 = AnimElemtime(4) >= 0
+y = .28
+
+[State 700, エフェクト表示]
+type = Explod
+trigger1 = AnimElem = 2
+anim = 1165
+postype = P1
+pos = 0, -80
+bindtime = -1
+sprpriority = 10
+ownpal = 0
+removeongethit = 1
+
+[State 3000]
+type = Projectile
+trigger1 = AnimElem = 4
+projID = 1100
+projanim = 1170
+projremove = 1
+projpriority = 1
+projhitanim = 1175
+projremanim = 1175
+projsprpriority = 5
+projshadow = 0,0,0
+projremovetime = -1
+projheightbound = -240,0
+getpower = 50
+ownpal = 0
+offset = 50,-60
+velocity = 3.5, 3.5
+attr = A, SP
+animtype = Hard
+damage = 94 ,9
+hitflag = MAFD
+guardflag = H
+hitsound = s1,1
+guardsound = s2,1
+pausetime = 0,10
+guard.pausetime = 0, 12
+sparkno = 7002
+guard.sparkno = 7012
+sparkxy = 20,0
+ground.type = High
+ground.hittime = 21
+ground.slidetime = 21
+ground.velocity = -7
+air.juggle = 7
+air.velocity = -5,-5
+air.fall = 1
+fall.recover = 0
+
+[State 1000, ステート変更]
+type = ChangeState
+trigger1 = Pos Y >= 0
+value = 1120
+
+;---------------------------------------------------------------------------
+;EXダブル疾風拳
+
+[Statedef 1850]
+type     = A
+movetype = A
+physics  = N
+juggle   = 0
+poweradd = 0
+anim     = ifelse(stateno=1100,1101,1100)
+ctrl     = 0
+sprpriority = 2
+
+[State a];点滅
+type = palfx
+triggerall = var(20) > 0
+triggerall = time <= 5
+trigger1 = prevstateno = [200,499]
+trigger2 = prevstateno = [1000,3000]
+time = 1
+add = 256,256,256
+color = 1
+ignorehitpause = 1
+
+[State a];MAXゲージ
+type = varadd
+triggerall = var(20) > 0
+triggerall = time = 0
+trigger1 = prevstateno = [200,499]
+trigger2 = prevstateno = [1000,3000]
+v = 20
+value = -150
+
+[State 1000, 音を鳴らす]
+type = PlaySnd
+trigger1 = AnimElem = 4
+value = s10,37
+
+[State 1000, 音を鳴らす]
+type = PlaySnd
+trigger1 = AnimElem = 4
+trigger2 = AnimElem = 8
+value = s12,1
+
+[State 1000, ]
+type = Veladd
+trigger1 = AnimElemtime(4) >= 0
+y = .38
+
+[State 3000]
+type = Projectile
+trigger1 = AnimElem = 2
+projID = 1150
+projanim = 1180
+projremove = 0
+projpriority = 1
+projhitanim = -1
+projremanim = 1110
+projsprpriority = 5
+projshadow = 0,0,0
+projremovetime = 16
+getpower = 50
+ownpal = 0
+offset = 20,-80
+velocity = 7, 3.2
+attr = A, SP
+animtype = Hard
+damage = 40 ,4
+hitflag = MAF
+guardflag = H
+hitsound = s1,1
+guardsound = s2,1
+pausetime = 0,5
+guard.pausetime = 0, 12
+sparkno = 7002
+guard.sparkno = 7012
+sparkxy = 20,0
+ground.type = High
+ground.hittime = 18
+ground.slidetime = 18
+ground.velocity = -8
+guard.velocity = -7
+air.juggle = 7
+air.velocity = -5,-5
+air.fall = 1
+fall.recover = 0
+
+[State 3000]
+type = Projectile
+trigger1 = AnimElem = 8
+projID = 1155
+projanim = 1185
+projremove = 0
+projpriority = 1
+projhitanim = -1
+projremanim = 1110
+projsprpriority = 5
+projshadow = 0,0,0
+projremovetime = 16
+getpower = 50
+ownpal = 0
+offset = 0,-70
+velocity = 7, 3.2
+attr = A, SP
+animtype = Hard
+damage = 40 ,4
+hitflag = MAF
+guardflag = H
+hitsound = s1,1
+guardsound = s2,1
+pausetime = 0,5
+guard.pausetime = 0, 12
+sparkno = 7002
+guard.sparkno = 7012
+sparkxy = 20,0
+ground.type = High
+ground.hittime = 18
+ground.slidetime = 18
+ground.velocity = -8
+guard.velocity = -7
+air.juggle = 7
+air.velocity = -5,-5
+air.fall = 1
+fall.recover = 0
+
+[State 1000, ステート変更]
+type = ChangeState
+trigger1 = Pos Y >= 0
+value = 1120
+
+;---------------------------------------------------------------------------
+; EX邪影拳弱
+
+[Statedef 1900]
+type     = S
+movetype = A
+physics  = S
+juggle   = 4
+poweradd = 70
+velset   = 0,0
+anim     = 1900
+ctrl     = 0
+sprpriority = 2
+
+[State a];点滅
+type = palfx
+triggerall = var(20) > 0
+triggerall = time <= 5
+trigger1 = prevstateno = [200,499]
+trigger2 = prevstateno = [1000,3000]
+time = 1
+add = 256,256,256
+color = 1
+ignorehitpause = 1
+
+[State a];MAXゲージ
+type = varadd
+triggerall = var(20) > 0
+triggerall = time = 0
+trigger1 = prevstateno = [200,499]
+trigger2 = prevstateno = [1000,3000]
+v = 20
+value = -150
+
+[State 1000, 音を鳴らす]
+type = PlaySnd
+trigger1 = AnimElem = 6
+value = s10,15
+
+[State 1000, 音を鳴らす]
+type = PlaySnd
+trigger1 = AnimElem = 6
+value = s12,9
+
+[State 1000, ]
+type = Velset
+trigger1 = AnimElemtime(6) > 0 && AnimElemtime(12) < 0
+x = 10
+
+[State 1000, ]
+type = Velset
+trigger1 = AnimElem = 14
+x = 0
+
+[State 1000, ]
+type = Posadd
+trigger1 = AnimElem = 6
+x = 10
+
+[State 1000, ]
+type = Posadd
+trigger1 = AnimElem = 15
+x = -15
+
+[State 2110, 残像]
+type = AfterImage
+trigger1 = AnimElem = 6
+time = 18
+length = 6
+timeGap = 3
+frameGap = 3
+palBright = 0, 0, 0
+palContrast = 64, 32, 128
+palAdd = 0, 0, 0
+palMul = 1, 1, 1
+trans = Add
+
+[State 200, ヒット定義]
+type = HitDef
+trigger1 = time = 0
+attr = S, SA
+damage = 30, 3
+animtype = Hard
+guardflag = MA
+hitflag = MAF
+priority = 3, Hit
+pausetime = 9, 10
+sparkno = 7002
+guard.sparkno = 7012
+sparkxy = -20, -75
+hitsound = s1,1
+guardsound = s2,1
+ground.type = High
+ground.slidetime = 20
+ground.hittime  = 21
+ground.velocity = -9
+air.type = High
+air.velocity = -6,-6
+air.hittime = 12
+air.fall = 1
+fall.recover = 0
+ground.cornerpush.veloff = 0
+air.cornerpush.veloff = 0
+envshake.time = 8
+envshake.ampl = 3
+envshake.freq = 100
+
+[State 1000, ステート変更]
+type = ChangeState
+trigger1 = Movecontact
+value = 1910
+
+[State 1000, ステート変更]
+type = ChangeState
+trigger1 = Animtime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+; EX邪影拳強
+
+[Statedef 1950]
+type     = S
+movetype = A
+physics  = S
+juggle   = 4
+poweradd = 70
+velset   = 0,0
+anim     = 1950
+ctrl     = 0
+sprpriority = 2
+
+[State a];点滅
+type = palfx
+triggerall = var(20) > 0
+triggerall = time <= 5
+trigger1 = prevstateno = [200,499]
+trigger2 = prevstateno = [1000,3000]
+time = 1
+add = 256,256,256
+color = 1
+ignorehitpause = 1
+
+[State a];MAXゲージ
+type = varadd
+triggerall = var(20) > 0
+triggerall = time = 0
+trigger1 = prevstateno = [200,499]
+trigger2 = prevstateno = [1000,3000]
+v = 20
+value = -150
+
+[State 1000, 音を鳴らす]
+type = PlaySnd
+trigger1 = AnimElem = 6
+value = s10,15
+
+[State 1000, 音を鳴らす]
+type = PlaySnd
+trigger1 = AnimElem = 6
+value = s12,9
+
+[State 1000, ]
+type = Velset
+trigger1 = AnimElemtime(6) > 0 && AnimElemtime(12) < 0
+x = 18
+
+[State 1000, ]
+type = Velset
+trigger1 = AnimElem = 14
+x = 0
+
+[State 1000, ]
+type = Posadd
+trigger1 = AnimElem = 6
+x = 10
+
+[State 1000, ]
+type = Posadd
+trigger1 = AnimElem = 15
+x = -15
+
+[State 2110, 残像]
+type = AfterImage
+trigger1 = AnimElem = 6
+time = 18
+length = 6
+timeGap = 3
+frameGap = 3
+palBright = 0, 0, 0
+palContrast = 64, 32, 128
+palAdd = 0, 0, 0
+palMul = 1, 1, 1
+trans = Add
+
+[State 200, ヒット定義]
+type = HitDef
+trigger1 = time = 0
+attr = S, SA
+damage = 70, 7
+animtype = Hard
+guardflag = MA
+hitflag = MAF
+priority = 3, Hit
+pausetime = 9, 10
+sparkno = 7002
+guard.sparkno = 7012
+sparkxy = -20, -75
+hitsound = s1,1
+guardsound = s2,1
+ground.type = High
+ground.slidetime = 20
+ground.hittime  = 21
+ground.velocity = -9
+air.type = High
+air.velocity = -6,-6
+air.hittime = 12
+air.fall = 1
+fall.recover = 0
+ground.cornerpush.veloff = 0
+air.cornerpush.veloff = 0
+envshake.time = 8
+envshake.ampl = 3
+envshake.freq = 100
+
+[State 1000, ステート変更]
+type = ChangeState
+trigger1 = Movecontact
+value = 1910
+
+[State 1000, ステート変更]
+type = ChangeState
+trigger1 = Animtime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+; EX邪影拳　追撃
+
+[Statedef 1910]
+type     = S
+movetype = A
+physics  = S
+juggle   = 3
+poweradd = 30
+anim     = 1910
+ctrl     = 0
+sprpriority = 2
+
+[State 1000, 音を鳴らす]
+type = PlaySnd
+trigger1 = AnimElem = 9
+value = s10,17
+
+[State 1000, 音を鳴らす]
+type = PlaySnd
+trigger1 = AnimElem = 1
+trigger1 = AnimElem = 4
+trigger1 = AnimElem = 9
+value = s0,3
+
+[State 1000, ]
+type = Velset
+trigger1 = AnimElem = 5
+trigger2 = AnimElem = 9
+x = 6
+
+[State 2110, 残像]
+type = AfterImage
+trigger1 = AnimElem = 1
+time = 41
+length = 6
+timeGap = 3
+frameGap = 3
+palBright = 0, 0, 0
+palContrast = 64, 32, 128
+palAdd = 0, 0, 0
+palMul = 1, 1, 1
+trans = Add
+
+[State 200, ヒット定義]
+type = HitDef
+trigger1 = AnimElem = 1
+attr = S, SA
+damage = 15, 1
+animtype = Hard
+guardflag = MA
+hitflag = MAF
+priority = 3, Hit
+pausetime = 7, 9
+sparkno = 7002
+guard.sparkno = 7012
+sparkxy = -20, -65
+hitsound = s1,1
+guardsound = s2,1
+ground.type = High
+ground.slidetime = 20
+ground.hittime  = 21
+ground.velocity = -5
+air.type = High
+air.velocity = -4,-4
+air.hittime = 12
+air.fall = 1
+fall.recover = 0
+ground.cornerpush.veloff = 0
+air.cornerpush.veloff = 0
+
+[State 200, ヒット定義]
+type = HitDef
+trigger1 = AnimElem = 5
+attr = S, SA
+damage = 20, 2
+animtype = Hard
+guardflag = MA
+hitflag = MAF
+priority = 3, Hit
+pausetime = 8, 10
+sparkno = 7002
+guard.sparkno = 7012
+sparkxy = -20, -65
+hitsound = s1,1
+guardsound = s2,1
+ground.type = Low
+ground.slidetime = 20
+ground.hittime  = 21
+ground.velocity = -5
+air.type = High
+air.velocity = -4,-4
+air.hittime = 12
+air.fall = 1
+fall.recover = 0
+ground.cornerpush.veloff = 0
+air.cornerpush.veloff = 0
+envshake.time = 5
+envshake.ampl = 3
+envshake.freq = 90
+
+[State 200, ヒット定義]
+type = HitDef
+trigger1 = AnimElem = 10
+attr = S, SA
+damage = 10, 1
+animtype = up
+guardflag = MA
+hitflag = MAF
+priority = 3, Hit
+pausetime = 13, 13
+sparkno = 7002
+guard.sparkno = 7012
+sparkxy = -25, -75
+hitsound = s1,4
+guardsound = s2,1
+ground.type = High
+ground.slidetime = 21
+ground.hittime  = 21
+ground.velocity = -7,-7
+air.velocity = -4,-4
+air.hittime = 12
+fall = 1
+fall.recover = 0
+envshake.time = 10
+envshake.ampl = 4
+envshake.freq = 90
+p2stateno = 1620
+p2facing = 1
+
+[State 1000, ステート変更]
+type = ChangeState
+trigger1 = Animtime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+;EX真空投げ
+
+[Statedef 10000]
+type     = S
+movetype = A
+physics  = S
+juggle   = 0
+velset   = 0,0
+ctrl     = 0
+anim     = 1800
+sprpriority = 4
+
+[State a];点滅
+type = palfx
+triggerall = var(20) > 0
+triggerall = time <= 5
+trigger1 = prevstateno = [200,499]
+trigger2 = prevstateno = [1000,3000]
+time = 1
+add = 256,256,256
+color = 1
+ignorehitpause = 1
+
+[State a];MAXゲージ
+type = varadd
+triggerall = var(20) > 0
+triggerall = time = 0
+trigger1 = prevstateno = [200,499]
+trigger2 = prevstateno = [1000,3000]
+v = 20
+value = -150
+
+[State 170, 無敵]
+type = NotHitBy
+trigger1 = time = 0
+value = SCA,NT,ST,HT
+time = 1
+
+[State 200, 音を鳴らす]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = s10,18
+
+[State 800, ヒット定義（投げ用）]
+type = HitDef
+trigger1 = Time = 0
+attr = S, ST
+hitflag = M-
+numhits = 0
+priority = 1, Miss
+sparkno = s4040
+sparkxy = -20,-60
+p1sprpriority = 1     ;攻撃が当たった時に自分の画像表示優先度を1にします
+p2sprpriority = 0     ;攻撃が当たった時に相手の画像表示優先度を0にします
+p2facing = 1
+p1stateno = 10010
+p2stateno = 10020
+guard.dist = 0
+;fall = 1
+
+[State 800, ステート変更]
+type = ChangeState
+Trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;-----------------------------------------------------------------------------
+;投げ１・投げている（自分）
+[Statedef 10010]
+type    = S
+movetype= A
+physics = N
+anim = 1810
+
+[State 810, 物理的なキャラの幅]
+type = Width
+trigger1 = 1
+edge = 40,0
+
+[State 810, 1]
+type = PlaySnd
+Trigger1 = time = 0
+value = s1,5
+
+[State 810, 1]
+type = PlaySnd
+Trigger1 = AnimElem = 3
+value = s3,2
+
+[State 810, 1]
+type = PlaySnd
+Trigger1 = AnimElem = 3
+value = s10,45
+
+[State 810, 1]
+type = PlaySnd
+Trigger1 = AnimElem = 14
+value = s10,10
+
+[State 810, 3]
+type = TargetBind
+Trigger1 = AnimElemtime(1) >= 0 && AnimElemtime(3) <= 0
+pos = 45, 0
+
+[State 810, 3]
+type = TargetBind
+Trigger1 = AnimElemtime(3) >= 0 && AnimElemtime(4) <= 0
+pos = 40, -30
+
+[State 810, 3]
+type = TargetBind
+Trigger1 = AnimElemtime(4) >= 0 && AnimElemtime(5) <= 0
+pos = -20, -60
+
+[State 810, 3]
+type = TargetBind
+Trigger1 = AnimElemtime(5) >= 0 && AnimElemtime(5) <= 1
+pos = -5, -80
+
+[State 820, 1]
+type = TargetLifeadd
+trigger1 = AnimElemtime(5) = 1
+value = -130
+
+[State 810, 1]
+type = Turn
+Trigger1 = AnimElem = 4
+
+[State 1000, ステート変更]
+type = ChangeState
+trigger1 = Animtime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+;投げ１・投げられている（相手の動作）動作
+[Statedef 10020]
+type    = A
+movetype= H
+physics = N
+velset = 0,0
+
+[State 820, 1]
+type = ChangeAnim2
+Trigger1 = Time = 0
+value = 1820
+
+[State 2100, 移動終了]
+type = VelSet
+trigger1 = AnimElemtime(5) = 2
+x = 5
+y = -7.5
+
+[State 2100, 移動終了]
+type = Veladd
+trigger1 = AnimElemtime(5) >= 3
+y = .35
+
+[State 820, 1]
+type = EnvShake
+trigger1 = Pos Y >= 0
+trigger1 = Vel Y > 0
+time = 10
+
+[State 820, 1]
+type = SelfState
+trigger1 = Pos Y >= 0
+trigger1 = Vel Y > 0
+value = 5100
+

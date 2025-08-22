@@ -1,0 +1,365 @@
+;--------------------------------------------------------
+KOF-2002-KOREA-1 ;-stage por shammahomega1
+;--------------------------------------------------------
+;e-mail:  shammahnissi@hotmail.com
+
+;-Imagenes del juego the king of fighters 2002
+;-Sonidos del juego the king of fighters 2002
+;-Emulador winkawaks 1.56.
+;-Phothopaint-10 de corel draw.
+;-Todas las imágenes y sonidos pertenecen al equipo de snk,
+;-Que hizo el juego: the king of fighters 2002
+;-Salvo mi trabajo de hacerlo para el m.u.g.e.n..
+;-Escenario hecho en el fighter factory,el 7 de ene.del 2008
+;-Por favor no lo edites y lo lances como tuyo.
+;-Disfrútalo en tu mugen.
+;--------------------------------------------------------
+
+[Info]
+name =  "KOF-2002-KOREA-1"
+
+[Camera]
+startx = 0
+starty = 0
+boundleft = -216
+boundright = 216
+boundhigh = -10
+verticalfollow = .10
+boundlow = 0
+floortension = 0
+tension = 50
+
+[PlayerInfo]
+p1startx = -70
+p1starty = 0            
+p1startz = 0           
+p1facing = 1            
+
+p2startx = 70
+p2starty = 0
+p2startz = 0
+p2facing = -1
+
+leftbound  = -1000
+rightbound =  1000
+topbound  =  0    
+botbound  =  0   
+
+[Scaling]
+topz     = 0      
+botz     = 50    
+topscale = 1      
+botscale = 1.2    
+
+[Bound]
+screenleft = 25
+screenright = 25
+
+[StageInfo]
+zoffset   = 210
+autoturn  = 1
+resetBG    = 0     
+
+[Shadow]
+intensity =128
+colour = 0,0,0
+yscale = .2
+ 
+[reflection]
+intensity = 0
+
+[Music]
+
+bgmusic =sound/Deserted Town (Cambodia Stage).mp3
+bgvolume = 200
+
+[BGdef]
+spr = stages/KOF2k2-KOREA-1.sff
+debugbg = 0   
+
+[BG  FONDO  ]
+type  = anim
+actionno =1
+start = 0, 0
+delta = .48, 1
+mask  = 0
+
+
+[BG  RELAMPAGO  ]
+type  = anim
+actionno =2
+start = 0, 0
+delta = 1, 1
+mask  = 1
+ID=1
+
+
+[BG  ESCENARIO FRENTE ]
+type  = normal
+spriteno = 2,0
+start = 0, 0
+delta = 1, 1
+mask  = 1
+
+
+
+[BG  POSTE ELECTRICO  ]
+type  = anim
+actionno =4
+start = 0, 0
+delta = 1, 1
+mask  = 1
+
+
+[BG  ESCENARIO FRENTE 2]
+type  = normal
+spriteno = 6,0
+start = 0, 0
+delta = 1, 1
+Layerno=1
+mask  = 1
+
+
+[BG  POSTE ELECTRICO 2 ]
+type  = anim
+actionno =7
+start = 0, 0
+delta = 1, 1
+Layerno=1
+mask  = 1
+
+
+
+
+[BGCtrlDef shammah]
+CtrlID = 1
+loopTime =950
+
+
+[BGCtrl SHAMMAH]
+type = Anim
+time =0
+value =2
+
+
+[BGCtrl shammah]
+type = posset
+time = 0
+x =40
+y = 0
+
+
+
+[BGCtrl shammah]
+type =Enable
+time = 0,0
+value=0
+
+[BGCtrl shammah]
+type =Enable
+time = 0
+value=0
+
+[BGCtrl shammah]
+type =Enable
+time = 100
+value=1
+
+[BGCtrl shammah]
+type =Enable
+time =108
+value=0
+
+
+[BGCtrl SHAMMAH]
+type = Anim
+time =108
+value =3
+
+
+[BGCtrl shammah]
+type = posset
+time = 108
+x =-100
+y = 0
+
+
+[BGCtrl shammah]
+type =Enable
+time =0
+value=0
+
+
+[BGCtrl shammah]
+type =Enable
+time =308
+value=1
+
+
+[BGCtrl shammah]
+type =Enable
+time =316
+value=0
+
+
+
+[BGCtrl SHAMMAH]
+type = Anim
+time =316
+value =2
+
+
+[BGCtrl shammah]
+type = posset
+time = 316
+x =140
+y = 0
+
+
+[BGCtrl shammah]
+type =Enable
+time =0
+value=0
+
+
+[BGCtrl shammah]
+type =Enable
+time =516
+value=1
+
+
+[BGCtrl shammah]
+type =Enable
+time =524
+value=0
+
+
+
+
+[BGCtrl SHAMMAH]
+type = Anim
+time =524
+value =2
+
+
+[BGCtrl shammah]
+type = posset
+time = 524
+x =-250
+y = 0
+
+
+[BGCtrl shammah]
+type =Enable
+time =0
+value=0
+
+
+[BGCtrl shammah]
+type =Enable
+time =724
+value=1
+
+
+[BGCtrl shammah]
+type =Enable
+time =732
+value=0
+
+
+
+[BGCtrl SHAMMAH]
+type = Anim
+time =732
+value =3
+
+
+[BGCtrl shammah]
+type = posset
+time = 732
+x =250
+y = 0
+
+
+[BGCtrl shammah]
+type =Enable
+time =0
+value=0
+
+
+[BGCtrl shammah]
+type =Enable
+time =932
+value=1
+
+
+[BGCtrl shammah]
+type =Enable
+time =940
+value=0
+
+
+
+
+[Begin action 1]
+0,0,0,0,6
+0,1,0,0,6
+0,0,0,0,6
+0,1,0,0,6
+0,0,0,0,6
+0,1,0,0,6
+0,0,0,0,6
+0,1,0,0,6
+0,0,0,0,12
+
+
+[Begin action 2]
+1,0,0,0,2
+1,1,0,0,2
+1,2,0,0,2
+1,3,0,0,2
+
+
+
+[Begin action 3]
+1,0,0,0,2,H
+1,1,0,0,2,H
+1,2,0,0,2,H
+1,3,0,0,2,H
+
+
+
+
+[Begin action 4]
+3,0,0,0,2
+3,1,0,0,2
+3,2,0,0,2
+3,3,0,0,2
+3,4,0,0,2
+3,5,0,0,2
+3,6,0,0,2
+3,7,0,0,2
+
+
+[Begin action 7]
+7,0,0,0,2
+7,1,0,0,2
+7,2,0,0,2
+7,3,0,0,2
+7,4,0,0,2
+7,5,0,0,2
+7,6,0,0,2
+7,7,0,0,2
+
+
+
+
+
+
+
+
+
+
+
+
+

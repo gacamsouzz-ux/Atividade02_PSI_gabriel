@@ -1,0 +1,31 @@
+;***************************************************************************;
+;******************* Created in Fighter Factory Ultimate *******************;
+;*******************      http://www.virtualltek.com     *******************;
+;***************************************************************************;
+
+[Info]
+name ="K'"
+displayname ="K'"
+versiondate =06,2,2008
+mugenversion =06,14,2003
+author ="K.O.D"
+pal.defaults =4,5,6,1,2,3
+
+[Files]
+sprite =K'.sff
+anim =K'.air
+sound =K'.snd
+cmd =K'.cmd
+cns =K'.cns
+stcommon =common1.cns
+st =K'.cns
+pal1=Alt.act
+st1=K'-N.cns
+st2=K'-S.cns
+st3=K'-H.cns
+st4=K'-2-3.cns
+
+[Arcade]
+;intro.storyboard = 
+ending.storyboard =ending.def
+intro.storyboard=

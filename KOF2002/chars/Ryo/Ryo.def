@@ -1,0 +1,42 @@
+;***************************************************************************;
+;******************* Created in Fighter Factory Ultimate *******************;
+;*******************      http://www.virtualltek.com     *******************;
+;***************************************************************************;
+
+[Info]
+name ="Ryo Sakazaki"
+displayname ="Ryo"
+versiondate =04,14,2001
+mugenversion =1.0
+author ="Mouser"
+pal.defaults =1,7
+
+[Files]
+sprite =Ryo.sff
+anim =Ryo.air
+sound =Ryo.snd
+cmd =Ryo.cmd
+cns =Ryo.cns
+stcommon =common1.cns
+st =Ryo.cns
+pal1=act\kof98_01.act
+pal2=act\kof02_01.act
+pal3=act\kof98_04.act
+pal4=act\kof02_02.act
+pal5=act\kof11_01.act
+pal6=act\kof02_03.act
+pal7=act\kof96_01.act
+pal8=act\kof96_02.act
+pal9=act\kof98_05.act
+pal10=act\kof98_06.act
+pal11=act\kof98_07.act
+pal12=act\kof98_08.act
+st1=Ryo-N.cns
+st2=Ryo-S.cns
+st3=Ryo-H.cns
+st4=Ryo-2-3.cns
+
+[Arcade]
+;intro.storyboard = 
+ending.storyboard =ending.def
+intro.storyboard=

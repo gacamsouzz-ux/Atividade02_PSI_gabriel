@@ -1,0 +1,35 @@
+;***************************************************************************;
+;******************* Created in Fighter Factory Ultimate *******************;
+;*******************      http://www.virtualltek.com     *******************;
+;***************************************************************************;
+
+[Info]
+name ="Iori Yagami"
+displayname ="Iori"
+versiondate =05,07,2010
+mugenversion =06,14,2003
+author ="Zelgadis"
+pal.defaults =1,2,3
+
+[Files]
+sprite =Iori.sff
+anim =Iori.air
+sound =Iori.snd
+cmd =Iori.cmd
+cns =Iori.cns
+stcommon =common1.cns
+st =Iori.cns
+pal1=paletas\Iori-XI-1.act
+pal2=paletas\Iori-XI-2.act
+pal3=paletas\Iori-XI-3.act
+pal4=paletas\Iori-XI-Original.act
+pal5=paletas\Iori-XI-5.act
+st1=Iori-N.cns
+st2=Iori-S.cns
+st3=Iori-H.cns
+st4=Iori-2-3.cns
+
+[Arcade]
+;intro.storyboard = 
+ending.storyboard =ending.def
+intro.storyboard=

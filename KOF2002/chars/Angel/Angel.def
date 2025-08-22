@@ -1,0 +1,36 @@
+;***************************************************************************;
+;******************* Created in Fighter Factory Ultimate *******************;
+;*******************      http://www.virtualltek.com     *******************;
+;***************************************************************************;
+
+[Info]
+name ="Angel"
+displayname ="Angel"
+versiondate =12,04,2010
+mugenversion =06,14,2003
+author ="jin"
+pal.defaults =1,2,3,4,5,6
+
+[Files]
+sprite =Angel.sff
+anim =Angel.air
+sound =Angel.snd
+cmd =Angel.cmd
+cns =Angel.cns
+stcommon =common1.cns
+st =Angel.cns
+pal1=Angel01.act
+pal2=Angel02.act
+pal3=Angel03.act
+pal4=Angel04.act
+pal5=Angel05.act
+pal6=Angel06.act
+st1=Angel-N.cns
+st2=Angel-S.cns
+st3=Angel-H.cns
+st4=Angel-2-3.cns
+
+[Arcade]
+;intro.storyboard = 
+ending.storyboard =ending.def
+intro.storyboard=

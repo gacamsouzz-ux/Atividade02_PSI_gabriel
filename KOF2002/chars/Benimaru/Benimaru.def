@@ -1,0 +1,42 @@
+;***************************************************************************;
+;******************* Created in Fighter Factory Ultimate *******************;
+;*******************      http://www.virtualltek.com     *******************;
+;***************************************************************************;
+
+[Info]
+name ="Benimaru Nikaido"
+displayname ="benimaru"
+versiondate =10,06,17
+mugenversion =06,14,2003
+author ="Sander71113"
+pal.defaults =1,2,3,4,5,6
+
+[Files]
+sprite =Benimaru.sff
+anim =Benimaru.air
+sound =Benimaru.snd
+cmd =Benimaru.cmd
+cns =Benimaru.cns
+stcommon =common1.cns
+st =Benimaru.cns
+pal1=Benimaru01.act
+pal2=Benimaru02.act
+pal3=Benimaru03.act
+pal4=Benimaru04.act
+pal5=Benimaru05.act
+pal6=Benimaru06.act
+pal7=Benimaru07.act
+pal8=Benimaru08.act
+pal9=Benimaru09.act
+pal10=Benimaru10.act
+pal11=Benimaru11.act
+pal12=Benimaru12.act
+st1=Benimaru-N.cns
+st2=Benimaru-S.cns
+st3=Benimaru-H.cns
+st4=Benimaru-2-3.cns
+
+[Arcade]
+;intro.storyboard = 
+ending.storyboard =ending.def
+intro.storyboard=

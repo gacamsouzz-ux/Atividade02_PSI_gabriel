@@ -1,0 +1,33 @@
+;***************************************************************************;
+;******************* Created in Fighter Factory Ultimate *******************;
+;*******************      http://www.virtualltek.com     *******************;
+;***************************************************************************;
+
+[Info]
+name ="Vanessa"
+displayname ="Vanessa"
+versiondate =06,02,2007
+mugenversion =1.0
+author ="ahuron"
+pal.defaults =1
+
+[Files]
+sprite =Vanessa_XI.sff
+anim =Vanessa_XI.air
+sound =Vanessa_XI.snd
+cmd =Vanessa_XI.cmd
+cns =Vanessa_XI.cns
+stcommon =common1.cns
+st =Vanessa_XI.cns
+st2 = Vanessa_XI2.cns
+pal5 = pals\Vanessa_XI3.act
+pal1=pals\Vanessa_XI1.act
+pal2=pals\Vanessa_XI2.act
+pal3=pals\Vanessa_XI4.act
+pal4=pals\Vanessa_XI3.act
+st1=Vanessa_XI2.cns
+
+[Arcade]
+;intro.storyboard = 
+ending.storyboard =ending.def
+intro.storyboard=

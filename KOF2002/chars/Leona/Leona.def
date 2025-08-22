@@ -1,0 +1,42 @@
+;***************************************************************************;
+;******************* Created in Fighter Factory Ultimate *******************;
+;*******************      http://www.virtualltek.com     *******************;
+;***************************************************************************;
+
+[Info]
+name ="Leona Heidern"
+displayname ="Leona"
+versiondate =06,02,2007
+mugenversion =1.0
+author ="NAO&M.&119way"
+pal.defaults =1,4,7,10
+
+[Files]
+sprite =leona.sff
+anim =leona.air
+sound =leona.snd
+cmd =leona.cmd
+cns =leona.cns
+stcommon =common1.cns
+st =leona.cns
+pal1=pals\leona01.act
+pal2=pals\leona02.act
+pal3=pals\leona03.act
+pal4=pals\leona04.act
+pal5=pals\leona05.act
+pal6=pals\leona06.act
+pal7=pals\leona07.act
+pal8=pals\leona08.act
+pal9=pals\leona09.act
+pal10=pals\leona10.act
+pal11=pals\leona11.act
+pal12=pals\leona12.act
+st1=leona-n.cns
+st2=leona-s.cns
+st3=leona-h.cns
+st4=119way.cns
+
+[Arcade]
+;intro.storyboard = 
+ending.storyboard =ending.def
+intro.storyboard=

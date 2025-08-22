@@ -1,0 +1,528 @@
+[Statedef 10500]
+type    = S
+movetype= A
+physics = n
+juggle  = 0
+poweradd= -1000
+ctrl = 0
+velset = 0,0
+anim = 500+ifelse(var(7)<2,0,10000*Var(7))
+[state a]
+type = turn
+triggerall = var(39)=1
+triggerall = p2dist x<-2
+triggerall = prevstateno =52
+trigger1 = time = 0
+[State 6000, Ê±¼äÔÝÍ£]
+type = SuperPause
+trigger1 = AnimElem = 1,=2 ;7
+time = 25
+anim = -1
+movetime = 0
+darken = 0
+
+[State 6000,°×É«µ×É«]
+type = Envcolor
+trigger1 = animelem = 1,=1
+persistent = 0
+ignorehitpause = 1
+value = 255,255,255
+time = 1
+under = 1
+supermove = 1
+
+[State 6000,ºÚÉ«µ×É«]
+type = Envcolor
+trigger1 = animelem = 1,=2
+persistent = 0
+ignorehitpause = 1
+value = 0, 0, 0
+time = 28
+under = 1
+supermove = 1
+darken = 0
+
+[State 6000, ³¬É±µ×Í¼]
+type = Null;Explod
+trigger1 = AnimElem = 1,=2
+anim = F107
+pos = 5,-60
+postype = p1
+sprpriority = -1
+supermove = 1
+bindtime = 1
+ownpal = 1
+removetime =28
+
+[State 6000, ³¬É±Öé]
+type = Explod
+trigger1 = AnimElem = 1,=2
+anim = F108
+pos = 5,-60
+postype = p1
+sprpriority = 8
+supermove = 1
+bindtime = 1
+ownpal = 1
+ontop = 1
+removetime =28
+
+[State 1000, 0]
+type = PlaySnd
+trigger1 = AnimElem = 1,=2
+value = F4,5
+
+[State 220, 1] 
+type = PlaySnd
+trigger1 = Time = 12
+value = F3,4
+
+
+[State 240, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 10505
+
+[Statedef 10505]
+type    = S
+movetype= A
+physics = n
+juggle  = 0
+Ctrl = 0
+velset = 8,0
+anim = 505+ifelse(var(7)<2,0,10000*Var(7))
+
+[State 110, 3]
+type = AfterImage
+trigger1 = Time = 1
+time = 19
+length = 6
+PalBright = 0, 0, 0
+PalContrast = 128,128,128
+PalAdd = 0, 0, 0
+PalMul = 1,1,1
+FrameGap = 4
+Trans = Add1
+
+[State 220, 1] 
+type = PlaySnd
+trigger1 = Time = 2 
+value =f6,10
+[State 220, 1] 
+type = PlaySnd
+trigger1 = Time = 2 
+value =10, 3
+
+[State 220, 2]
+type = HitDef
+trigger1 = AnimElem =1,=0
+attr = S, NA
+animtype  = Back
+damage    = 0,0
+guardflag = M
+priority = 8,Hit
+hitflag = MA
+pausetime = 12,28
+sparkno = 2
+guard.sparkno = 42
+sparkxy = -10,-70
+hitsound   = 1,0
+guardsound = 1,5
+ground.type = High
+ground.slidetime = 18
+ground.hittime  = 18
+ground.velocity = 2,0
+air.velocity = 0,0
+guard.velocity = -18
+ground.cornerpush.veloff = 0
+air.velocity = 2,0
+forcestand =1
+P2StateNo = 5000
+p2getp1state = 1
+yaccel = .6
+snap = 40,0
+kill = 0
+p2facing = 1
+
+[State 700, 1]
+type = targetbind
+trigger1 = MoveHit
+pos = 30,0
+
+[State 240, 3]
+type = ChangeState
+trigger1 = MoveHit && HitShakeOver
+;trigger1 = AnimTime = 0
+value = 10501
+ctrl = 0
+
+[State 240, 3]
+type = ChangeState
+trigger1 = MoveHit && HitShakeOver
+;trigger1 = AnimTime = 0
+value = 10501
+ctrl = 0
+
+[State 240, 3]
+type = ChangeState
+trigger1 = time = 20;AnimTime = 0
+value = 10506
+
+
+[Statedef 10506]
+type = S
+physics = S
+anim = 101+ifelse(var(7)<2,0,10000*Var(7))
+
+[State 101, 1]
+type = ChangeAnim
+trigger1 = Time = 0 && AnimExist(506+ifelse(var(7)<2,0,10000*Var(7))) 
+value = 506+ifelse(var(7)<2,0,10000*Var(7))
+
+
+[State 101, 1]
+type = VelSet
+trigger1 = Time = 0
+x = 0
+
+[State 101, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+
+[Statedef 10501]
+type    = S
+movetype= A
+physics = N
+juggle  = 0
+Ctrl = 0
+velset = 0,0
+anim = 501+IfElse(var(7)<2,0,var(7)*10000)
+
+[State 220, 1] 
+type = PlaySnd
+trigger1 = Time = 2
+value = F3,4
+
+[State 220, 1] 
+type = PosAdd
+trigger1 = BackEdgeBodyDist > 0
+trigger1 = AnimElem = 22,<0
+ignorehitpause = 1
+x =-6;fvar(29)/30
+
+[State 820, screenbound]
+type = ScreenBound
+Trigger1 = 1
+value = 0
+movecamera = 0,0
+
+[State 700, 1]
+type = TargetBind
+trigger1 = AnimElem = 17,<0
+ignorehitpause = 1
+pos = 30,0
+
+
+[State 6000,spark]
+type = Explod
+trigger1 = MoveHit = 1 && NumExplod(10501)=0
+ignorehitpause = 1
+anim = F2
+ID = 10501
+pos = 40,-70
+postype = p1
+sprpriority = -1
+supermove = 1
+bindtime = -1
+ownpal = 1
+ontop = 1
+
+[State 220, 2]
+type = HitDef
+trigger1 = time = 0
+attr = S, NA
+animtype  = Hard
+damage    = 40
+guardflag = M
+hitflag = MA
+pausetime = 10,12
+sparkno = -1;2
+sparkxy = -10,-70
+hitsound   = 1,1
+guardsound = 1,5
+ground.type = high
+ground.slidetime = 18
+ground.hittime  = 18
+ground.velocity = 0,0
+air.velocity = 0,0
+forcestand =1
+yaccel = .5
+snap = 40,0
+kill = 0
+
+[State 220, 2]
+type = HitDef
+trigger1 = AnimElem =7
+attr = S, NA
+animtype  = Hard
+damage    = 40
+guardflag = M
+hitflag = MA
+pausetime = 10,12
+sparkno = -1;2
+sparkxy = -10,-70
+hitsound   = 0,0
+guardsound = 1,5
+ground.type = low
+ground.slidetime = 18
+ground.hittime  = 18
+ground.velocity = 0,0
+air.velocity = 0,0
+forcestand =1
+yaccel = .5
+snap = 40,0
+kill = 0
+
+[State 700, 1]
+type = TargetDrop
+trigger1 = AnimElem = 17
+
+[State 220, 2]
+type = HitDef
+trigger1 = AnimElem = 17
+attr = S, NA
+animtype  = Hard
+damage    = 20
+guardflag = M
+hitflag = MA
+pausetime = 10,12
+sparkno = -1;2
+sparkxy = -10,-70
+hitsound   = 1,0
+guardsound = 1,5
+ground.type = High
+ground.slidetime = 18
+ground.hittime  = 18
+ground.velocity = -28,-14
+air.velocity = -28,-14
+fall = 1
+;air.hittime = 180
+fall.recover = 0
+yaccel = .5
+snap = 40,0
+kill = 0
+
+[State 240, 3]
+type = ChangeState
+trigger1 = enemy(0),StateNo = 5076|| enemy(1),StateNo = 5076
+trigger2 = Time = 180
+value = 10502
+Ctrl = 0
+
+[Statedef 10502]
+type    = S
+movetype= A
+physics = S
+juggle  = 0
+Ctrl = 0
+velset = 0,0
+Anim = 502+IfElse(var(7)<2,0,var(7)*10000)
+
+[State 220, 1] 
+type = PlaySnd
+trigger1 = Time = 2
+value = F3,4
+
+[State 220, 2]
+type = HitDef
+trigger1 = time = 0
+attr = S, NA
+guardflag = M
+hitflag = MAFD
+animtype = Diagup
+getpower = 0
+givepower = 15,15
+damage = 50
+pausetime = 34,36
+sparkno = 2
+guard.sparkno=42
+sparkxy = -10,floor(P2Dist Y)-60
+hitsound =f1,0
+guardsound =f1,6
+ground.type = low
+ground.slidetime = 18
+ground.hittime = 18
+ground.velocity = -28,-14
+ground.cornerpush.veloff = 0
+guard.cornerpush.veloff = -8
+air.cornerpush.veloff = 0
+guard.velocity = -5.3
+air.velocity = -28,-14
+fall = 1
+fall.recovery = 0
+snap = 40,-30
+yaccel = .6
+id=70000
+
+[State 240, 3]
+type = ChangeState
+;triggerall = anim !=0+ifelse(var(7)<2,0,Var(7)*10000)
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+
+[Statedef 10520]
+type    = s
+physics = N
+movetype= I
+anim =0+IfElse(root,var(7)<2,0,root,Var(7)*10000)
+juggle = 0
+ctrl = 0
+
+[State 6000, 1]
+type = BindToParent
+trigger1 = 1
+pos = 380,0
+
+[State 6100, 2]
+type = ChangeState
+trigger1 = enemy(0),Pos y <-20 ||enemy(1),Pos y <-20
+value = 10521
+
+[Statedef 10521]
+type    = a
+physics = a
+anim = 41+ifelse(root,var(7)<2,0,10000*root,Var(7))
+ctrl = 0
+
+[State 52, 1]
+type = VelSet
+trigger1 = Time = 0
+y = -10
+x = 6
+
+[State 52, 4]
+type = ChangeState
+trigger1 = Time = 10
+value = 10522
+
+[Statedef 10522]
+type    = A
+movetype= A
+physics = N
+ctrl = 0
+Anim = 503+IfElse(root,var(7)<2,0,root,Var(7)*10000)
+
+[State 52, 1]
+type = VelMul
+trigger1 = MoveHit 
+trigger1 = Time > 0
+x = .95
+
+[State 220, 2]
+type = HitDef
+trigger1 = AnimElem = 4 ||animelem =8
+attr = a, hA
+animtype  = Hard
+damage    = 20,0
+guardflag = M
+priority = 8,Hit
+hitflag = MAFD
+pausetime = 10,20
+sparkno = 5
+guard.sparkno = 42
+sparkxy = -10,-70
+hitsound   = 1,1
+guardsound = 1,5
+ground.type = High
+ground.slidetime = 18
+ground.hittime  = 18
+ground.velocity = -12
+air.velocity = -12,-7
+ground.cornerpush.veloff = 0
+air.velocity = -12,-7
+forcestand =1
+yaccel = .5
+kill = 0
+p2facing = 1
+
+
+[State 220, 2]
+type = HitDef
+trigger1 = AnimElem = 4
+attr = a, hA
+animtype  = Hard
+damage    = 20,0
+guardflag = M
+priority = 8,Hit
+hitflag = MAFD
+pausetime = 10,20
+sparkno = 1
+guard.sparkno = 42
+sparkxy = -10,-70
+hitsound   = 0,8
+guardsound = 1,5
+ground.type = High
+ground.slidetime = 18
+ground.hittime  = 18
+ground.velocity = -12
+air.velocity = -12,-7
+ground.cornerpush.veloff = 0
+air.velocity = -12,-7
+forcestand =1
+yaccel = .5
+kill = 0
+p2facing = 1
+[State 52, 1]
+type = PosFreeze
+trigger1 = MoveHit
+trigger1 = AnimElem =15,<0
+ignorehitpause = 1
+
+[State 220, 2]
+type = HitDef
+trigger1 = AnimElem = 15
+attr = a, hA
+animtype = Up
+getpower = 0,0
+givepower = 15,15
+damage = 40,5
+guardflag = MA
+hitflag = MAFd
+pausetime = 10,12
+persistent = 0
+sparkno = 6
+guard.sparkno = 42
+sparkxy =  -20,-60
+hitsound = 1,2
+guardsound = 1,6
+ground.type = Trip
+ground.slidetime = 18
+ground.hittime = 18
+ground.velocity = -12
+ground.cornerpush.veloff = 0
+guard.cornerpush.veloff = 0
+air.cornerpush.veloff = 0
+guard.velocity = -12
+air.velocity = -12,7
+air.fall = 1
+fall.recovery = 0
+yaccel = .5
+fall.envshake.time = 12
+fall.envshake.freq = 180
+fall.envshake.ampl = 4
+p2facing = 1
+
+[State 52, 1]
+type = VelAdd
+trigger1 = 1
+y = .3
+
+[State 52, 4]
+type = ChangeState
+trigger1 = Pos Y >= 0 && Vel Y > 0
+value = 10523

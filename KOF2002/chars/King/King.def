@@ -1,0 +1,27 @@
+[Info]
+Name         = "King"
+DisplayName  = "King"
+Author       = "Fixxxer"      
+Pal.Defaults = 1,7,2,8 
+
+[Files]
+Cmd      = King.cmd
+Cns      = King1.cns          
+St       = King1.cns          
+St1	 = king2.cns
+St2	 = King3.cns
+St3	 = King4.cns
+Stcommon = SVPcommon.cns   
+Sprite   = King.sff          
+Anim     = King.air          
+Sound    = King.snd       
+
+Pal1 = act/King01.act            ;‚`
+Pal2 = act/King02.act            ;‚a
+Pal4 = act/King03.act            ;‚w
+Pal5 = act/King04.act            ;‚x
+
+Pal7 = act/King05.act            ;‚r‰Ÿ‚µ‚È‚ª‚ç‚`
+Pal8 = act/King06.act            ;‚r‰Ÿ‚µ‚È‚ª‚ç‚a
+Pal10= act/King07.act            ;‚r‰Ÿ‚µ‚È‚ª‚ç‚w
+Pal11= act/King08.act            ;‚r‰Ÿ‚µ‚È‚ª‚ç‚x

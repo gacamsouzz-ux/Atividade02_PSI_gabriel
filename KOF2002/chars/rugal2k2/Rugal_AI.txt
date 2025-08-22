@@ -1,0 +1,3254 @@
+[Statedef -3]
+
+[State -3, AI判定]
+Type =VarSet
+Triggerall = !var(59)
+Triggerall = RoundState = [1,2]
+Trigger1  = Command = "AI0"  || Command = "AI1"  || Command = "AI2"
+Trigger2  = Command = "AI3"  || Command = "AI4"  || Command = "AI5"
+Trigger3  = Command = "AI6"  || Command = "AI7"  || Command = "AI8"
+Trigger4  = Command = "AI9"  || Command = "AI10" || Command = "AI11"
+Trigger5  = Command = "AI12" || Command = "AI13" || Command = "AI14"
+Trigger6  = Command = "AI15" || Command = "AI16" || Command = "AI17"
+Trigger7  = Command = "AI18" || Command = "AI19" || Command = "AI20"
+Trigger8  = Command = "AI21" || Command = "AI22" || Command = "AI23"
+Trigger9  = Command = "AI24" || Command = "AI25" || Command = "AI26"
+Trigger10 = Command = "AI27" || Command = "AI28" || Command = "AI29"
+Trigger11 = Command = "AI30" || Command = "AI31" || Command = "AI32"
+Trigger12 = Command = "AI33" || Command = "AI34" || Command = "AI35"
+Trigger13 = Command = "AI36" || Command = "AI37" || Command = "AI38"
+Trigger14 = Command = "AI39" || Command = "AI40" || Command = "AI41"
+Trigger15 = Command = "AI42" || Command = "AI43" || Command = "AI44"
+Trigger16 = Command = "AI45" || Command = "AI46" || Command = "AI47"
+Trigger17 = Command = "AI48" || Command = "AI49" || Command = "AI50"
+Trigger18 = NumHelper(20000)
+Trigger18 = Helper(20000),var(59)
+;Trigger19 = 0;1で常時起動
+var(59) = 1
+ignorehitpause = 1
+;(0…無効、1-10…技使用頻度、強さ変更、11…自重無し)
+
+[State -3,デバッグ用]
+Type =VarSet
+Trigger1 = RoundState = 2
+fvar(39) = 0
+
+;==============================================================
+;==============================================================
+;==============================================================
+
+
+[State -3, ガード不能技]
+Type =VarSet
+Trigger1 = Enemy(0),AuthorName = "fxm508" && Enemy(0),Name = "RUGAL"
+Trigger1 = Enemy(0),NumProjID(1002) > 0 || Enemy(0),NumProjID(3002) > 0 || Enemy(0),NumProjID(3005) > 0 || Enemy(0),var(11) = 2
+Trigger2 = Enemy(0),AuthorName = "fxm508" && Enemy(0),Name = "RUGAL"
+Trigger2 = Enemy(0),NumProjID(3006) > 0 || Enemy(0),NumProjID(3009) > 0 || Enemy(0),NumProjID(3010) > 0
+Trigger3 = NumEnemy >= 2
+Trigger3 = Enemy(1),AuthorName = "fxm508" && Enemy(1),Name = "RUGAL"
+Trigger3 = Enemy(1),NumProjID(1002) > 0 || Enemy(1),NumProjID(3002) > 0 || Enemy(1),NumProjID(3005) > 0 || Enemy(1),var(11) = 2
+Trigger4 = NumEnemy >= 2
+Trigger4 = Enemy(1),AuthorName = "fxm508" && Enemy(1),Name = "RUGAL"
+Trigger4 = Enemy(1),NumProjID(3006) > 0 || Enemy(1),NumProjID(3009) > 0 || Enemy(1),NumProjID(3010) > 0
+fvar(5) = 1
+
+
+[State -3]
+Type =VarSet
+Triggerall = fvar(5)
+Triggerall = Enemy(0),Ctrl && Enemy(0),NumProj = 0
+Trigger1 = NumEnemy = 1
+Trigger2 = NumEnemy >= 2
+Trigger2 = Enemy(1),Ctrl && Enemy(1),NumProj = 0
+fvar(5) = 0
+
+
+[State -3, 特殊攻撃フラグ（ジャンプ回避用）]
+Type =VarSet
+Trigger1 = Enemy(0),AuthorName ="Sander71113" && Enemy(0),Name = "Goro Daimon"
+Trigger1 = Enemy(0),StateNo = [1000,1010];地雷震
+Trigger2 = NumEnemy >= 2
+Trigger2 = Enemy(1),AuthorName ="Sander71113" && Enemy(1),Name = "Goro Daimon"
+Trigger2 = Enemy(1),StateNo = [1000,1010];地雷震
+Trigger3 = Enemy(0),AuthorName ="Deuce" && Enemy(0),Name = "Jedah"
+Trigger3 = Enemy(0),StateNo = 3000;プロヴァー＝ディ＝セルヴォ
+Trigger3 = Enemy(0),StateNo = 3100;フィナーレ=ロッソ
+Trigger4 = NumEnemy >= 2
+Trigger4 = Enemy(1),AuthorName ="Deuce" && Enemy(1),Name = "Jedah"
+Trigger4 = Enemy(1),StateNo = 3000;プロヴァー＝ディ＝セルヴォ
+Trigger4 = Enemy(1),StateNo = 3100;フィナーレ=ロッソ
+Trigger5 = Enemy(0),AuthorName ="muteki" && Enemy(0),Name = "potemkin"
+Trigger5 = Enemy(0),StateNo = 1300;スライドヘッド
+Trigger6 = NumEnemy >= 2
+Trigger6 = Enemy(1),AuthorName ="muteki" && Enemy(1),Name = "potemkin"
+Trigger6 = Enemy(1),StateNo = 1300;スライドヘッド
+Trigger7 = Enemy(0),AuthorName ="Sander71113" && Enemy(0),Name = "Sasquatch"
+Trigger7 = Enemy(0),StateNo = 4060;ビッグアイスバーン
+fvar(6) = 1
+
+[State -3, 特殊攻撃フラグ（瞬獄殺系）]
+Type =VarSet
+Trigger1 = EnemyNear(var(2)),AuthorName ="woman" && P2Name = "wind"
+Trigger1 = P2StateNo = [7650,7651];ラストジャッジメント
+Trigger2 = EnemyNear(var(2)),AuthorName ="Warusaki3"
+Trigger2 = P2Name = "cvsryu" || P2Name = "cvssakura" || P2Name = "cvsgouki"
+Trigger2 = P2StateNo = 3300;瞬獄殺
+Trigger3 = EnemyNear(var(2)),AuthorName ="Warusaki3"
+Trigger3 = P2Name = "cvsrugal" || P2Name = "cvsg_rugal"
+Trigger3 = P2StateNo = 3200;ラストジャッジメント
+fvar(6) = 2
+
+
+[State -3, 特殊攻撃フラグ（ガード用）]
+Type =VarSet
+Trigger1 = Enemy(0),AuthorName ="GONZO-" && Enemy(0),Name = "ZERO"
+Trigger1 = Enemy(0),StateNo = [3020,3051];白羅滅精
+Trigger2 = NumEnemy >= 2
+Trigger2 = Enemy(1),AuthorName ="GONZO-" && Enemy(1),Name = "ZERO"
+Trigger2 = Enemy(1),StateNo = [3020,3051];白羅滅精
+Trigger3 = Enemy(0),AuthorName ="GONZO-" && Enemy(0),Name = "IGNIZ"
+Trigger3 = Enemy(0),StateNo = [2100,2101];白羅滅精
+Trigger4 = NumEnemy >= 2
+Trigger4 = Enemy(1),AuthorName ="GONZO-" && Enemy(1),Name = "IGNIZ"
+Trigger4 = Enemy(1),StateNo = [2100,2101];白羅滅精
+Trigger5 = Enemy(0),AuthorName ="MGMURROW" && Enemy(0),Name = "Hulk"
+Trigger5 = Enemy(0),StateNo = 1302;ガンマウェイブ
+Trigger6 = NumEnemy >= 2
+Trigger6 = Enemy(1),AuthorName ="MGMURROW" && Enemy(1),Name = "Hulk"
+Trigger6 = Enemy(1),StateNo = 1302;ガンマウェイブ
+Trigger7 = Enemy(0),AuthorName = "fxm508" && Enemy(0),Name = "RUGAL"
+Trigger7 = Enemy(0),StateNo = [2800,2810];白羅滅精
+Trigger8 = NumEnemy >= 2
+Trigger8 = Enemy(1),AuthorName = "fxm508" && Enemy(1),Name = "RUGAL"
+Trigger8 = Enemy(1),StateNo = [2800,2810];白羅滅精
+fvar(6) = 3
+
+
+[State -3]
+Type =VarSet
+Triggerall = fvar(6)
+Triggerall = Enemy(0),Ctrl
+Trigger1 = NumEnemy = 1
+Trigger2 = NumEnemy >= 2
+Trigger2 = Enemy(1),Ctrl
+fvar(6) = 0
+
+
+
+;==============================================================
+;==============================================================
+;【特殊行動】
+;==============================================================
+;==============================================================
+
+[State -3, MAX発動（投げ透かし）]
+Type = ChangeState
+Value = 950
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = !var(52)
+Triggerall = Power >= 2000
+Triggerall = P2Life > 300
+Triggerall = InGuardDist || Facing = EnemyNear(var(2)),Facing || (P2BodyDist X = [0,60])
+Triggerall = P2BodyDist X - EnemyNear(var(2)),Vel X * 28 <= 60
+Triggerall = EnemyNear(var(2)),AnimTime < -28
+Triggerall = P2StateType != A
+Triggerall = P2MoveType = A
+Triggerall = Ctrl || StateNo = 1 || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = Random < var(59)*100 || fvar(39)
+Triggerall = EnemyNear(var(2)),HitDefAttr = SC,AT
+Triggerall = EnemyNear(var(2)),Time >= 30 || (!Time && var(59) > 8) || var(59) = 11 || fvar(39)
+Trigger1 = EnemyNear(var(2)),Time >= 50 || var(59) = 11 || fvar(39)
+Trigger2 = PrevStateNo = [5000,5270]
+Trigger3 = PrevStateNo = [120,159]
+
+
+[State -3, 垂直ジャンプ（対特殊技）]
+Type = ChangeState
+Value = 41
+Triggerall = var(59) || fvar(39)
+Triggerall = fvar(6) = 1
+Triggerall = StateType != A
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = P2BodyDist X = [0,30]
+Triggerall = EnemyNear(var(2)),AnimTime < -15
+Triggerall = Random < var(59)*100 || fvar(39)
+Triggerall = P2MoveType != H && P2StateType != L
+Triggerall = EnemyNear(var(2)),Time >= 30 || (!Time && var(59) > 8) || var(59) = 11 || fvar(39)
+Trigger1 = EnemyNear(var(2)),Time >= 50 || var(59) = 11 || fvar(39)
+Trigger2 = PrevStateNo = [5000,5270]
+Trigger3 = PrevStateNo = [120,159]
+
+
+[State -3, 前方ジャンプ（対特殊技）]
+Type = ChangeState
+Value = 42
+Triggerall = var(59) || fvar(39)
+Triggerall = fvar(6) = 1
+Triggerall = StateType != A
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = P2BodyDist X > 30
+Triggerall = EnemyNear(var(2)),AnimTime < -15
+Triggerall = Random < var(59)*100 || fvar(39)
+Triggerall = P2MoveType != H && P2StateType != L
+Triggerall = EnemyNear(var(2)),Time >= 30 || (!Time && var(59) > 8) || var(59) = 11 || fvar(39)
+Trigger1 = EnemyNear(var(2)),Time >= 50 || var(59) = 11 || fvar(39)
+Trigger2 = PrevStateNo = [5000,5270]
+Trigger3 = PrevStateNo = [120,159]
+
+
+[State -3, ジェノサイドカッターA（地上受身直後）]
+Type = ChangeState
+Value = 1300
+Triggerall = var(59) || fvar(39)
+Triggerall = fvar(6) != 3
+Triggerall = StateType != A
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = InGuardDist || Facing = EnemyNear(var(2)),Facing
+Triggerall = P2MoveType = A || P2StateType = A || (P2BodyDist X = [0,80])
+Triggerall = Random < var(59)*100 || fvar(39)
+Triggerall = StateNo = 5201 && AnimTime = 0
+Triggerall = var(35) <= 5 || P2StateType = A
+Trigger1 = (P2StateType != A && (P2StateNo != [35,44]))
+Trigger1 = P2BodyDist X = [0,120]
+Trigger2 = P2StateType = A
+Trigger2 = P2BodyDist X - EnemyNear(var(2)),Vel X * 8 = [0,80]
+
+
+[State -3, ジェノサイドカッターB（地上受身直後）]
+Type = ChangeState
+Value = 1350
+Triggerall = var(59) || fvar(39)
+Triggerall = fvar(6) != 3
+Triggerall = StateType != A
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = InGuardDist || Facing = EnemyNear(var(2)),Facing
+Triggerall = P2MoveType = A || (P2BodyDist X = [0,80])
+Triggerall = Random < var(59)*100 || fvar(39)
+Triggerall = StateNo = 5201 && AnimTime = 0
+Triggerall = var(35) > 5
+Trigger1 = (P2StateType != A && (P2StateNo != [35,44]))
+Trigger1 = P2BodyDist X - EnemyNear(var(2)),Vel X * 8 = [0,80]
+
+
+;==============================================================
+;==============================================================
+;【対地上反撃技】
+;==============================================================
+;==============================================================
+
+;【対打撃、投げ】
+
+
+[State -3, 白羅滅精]
+Type = ChangeState
+Value = 2800
+Triggerall = var(59)
+Triggerall = var(58)
+Triggerall = PalNo > 6
+Triggerall = fvar(6) != [2,3]
+Triggerall = StateType != A
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = P2MoveType = A
+Triggerall = P2StateType != A
+Triggerall = Ctrl || StateNo = 1 || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = EnemyNear(var(2)),AnimTime <= -30
+Triggerall = Random < var(59)*100 || fvar(39)
+Triggerall = EnemyNear(var(2)),Time >= 30 || (!Time && var(59) > 8) || var(59) = 11 || fvar(39)
+Trigger1 = EnemyNear(var(2)),Time >= 50 || var(59) = 11 || fvar(39)
+Trigger2 = PrevStateNo = [5000,5270]
+Trigger3 = PrevStateNo = [120,159]
+
+
+[State -3, MAXギガンテックプレッシャー]
+Type = ChangeState
+Value = 2100
+Triggerall = var(59)
+Triggerall = var(58) > 1
+Triggerall = fvar(6) != [2,3]
+Triggerall = StateType != A
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = InGuardDist || Facing = EnemyNear(var(2)),Facing || (P2BodyDist X - EnemyNear(var(2)),Vel X * 7 <= 32)
+Triggerall = P2MoveType = A
+Triggerall = P2StateType != A
+Triggerall = !((EnemyNear(var(2)),NumProj > 0 || var(33)) && (InGuardDist || var(34)))
+Triggerall = P2StateNo < 2000
+Triggerall = P2BodyDist X - EnemyNear(var(2)),Vel X * 7 = [-5,32]
+Triggerall = Ctrl || StateNo = 1 || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = EnemyNear(var(2)),AnimTime <= -7
+Triggerall = Random < var(59)*100 || fvar(39)
+Triggerall = EnemyNear(var(2)),Time >= 30 || (!Time && var(59) > 8) || var(59) = 11 || fvar(39)
+Trigger1 = EnemyNear(var(2)),Time >= 50 || var(59) = 11 || fvar(39)
+Trigger2 = PrevStateNo = [5000,5270]
+Trigger3 = PrevStateNo = [120,159]
+
+
+[State -3, ギガンテックプレッシャー]
+Type = ChangeState
+Value = 2000
+Triggerall = var(59)
+Triggerall = var(58) = 1
+Triggerall = fvar(6) != [2,3]
+Triggerall = StateType != A
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = InGuardDist || Facing = EnemyNear(var(2)),Facing || (P2BodyDist X - EnemyNear(var(2)),Vel X * 7 <= 32)
+Triggerall = P2MoveType = A
+Triggerall = P2StateType != A
+Triggerall = !((EnemyNear(var(2)),NumProj > 0 || var(33)) && (InGuardDist || var(34)))
+Triggerall = P2StateNo < 2000
+Triggerall = P2BodyDist X - EnemyNear(var(2)),Vel X * 7 = [-5,32]
+Triggerall = Ctrl || StateNo = 1 || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = EnemyNear(var(2)),AnimTime <= -7
+Triggerall = Random < var(59)*100 || fvar(39)
+Triggerall = EnemyNear(var(2)),Time >= 30 || (!Time && var(59) > 8) || var(59) = 11 || fvar(39)
+Trigger1 = EnemyNear(var(2)),Time >= 50 || var(59) = 11 || fvar(39)
+Trigger2 = PrevStateNo = [5000,5270]
+Trigger3 = PrevStateNo = [120,159]
+
+
+[State -3, MAXデストラクションオメガ]
+Type = ChangeState
+Value = 2550
+Triggerall = var(59)
+Triggerall = var(58) > 1
+Triggerall = fvar(6) != [2,3]
+Triggerall = StateType != A
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = InGuardDist || Facing = EnemyNear(var(2)),Facing || (P2BodyDist X - EnemyNear(var(2)),Vel X * 7 <= 116)
+Triggerall = P2MoveType = A
+Triggerall = P2StateType != A
+Triggerall = !((EnemyNear(var(2)),NumProj > 0 || var(33)) && (InGuardDist || var(34)))
+Triggerall = P2StateNo < 1000
+Triggerall = P2BodyDist X - EnemyNear(var(2)),Vel X * 7 = [-5,116]
+Triggerall = Ctrl || StateNo = 1 || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = EnemyNear(var(2)),AnimTime <= -7
+Triggerall = Random < var(59)*100 || fvar(39)
+Triggerall = EnemyNear(var(2)),Time >= 30 || (!Time && var(59) > 8) || var(59) = 11 || fvar(39)
+Trigger1 = EnemyNear(var(2)),Time >= 50 || var(59) = 11 || fvar(39)
+Trigger2 = PrevStateNo = [5000,5270]
+Trigger3 = PrevStateNo = [120,159]
+
+
+[State -3, デストラクションオメガ]
+Type = ChangeState
+Value = 2500
+Triggerall = var(59)
+Triggerall = var(58) = 1
+Triggerall = fvar(6) != [2,3]
+Triggerall = StateType != A
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = InGuardDist || Facing = EnemyNear(var(2)),Facing || (P2BodyDist X - EnemyNear(var(2)),Vel X * 7 <= 116)
+Triggerall = P2MoveType = A
+Triggerall = P2StateType != A
+Triggerall = !((EnemyNear(var(2)),NumProj > 0 || var(33)) && (InGuardDist || var(34)))
+Triggerall = P2StateNo < 1000
+Triggerall = P2BodyDist X - EnemyNear(var(2)),Vel X * 7 = [-5,116]
+Triggerall = Ctrl || StateNo = 1 || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = EnemyNear(var(2)),AnimTime <= -7
+Triggerall = Random < var(59)*100 || fvar(39)
+Triggerall = EnemyNear(var(2)),Time >= 30 || (!Time && var(59) > 8) || var(59) = 11 || fvar(39)
+Trigger1 = EnemyNear(var(2)),Time >= 50 || var(59) = 11 || fvar(39)
+Trigger2 = PrevStateNo = [5000,5270]
+Trigger3 = PrevStateNo = [120,159]
+
+
+[State -3, ジェノサイドカッターB]
+Type = ChangeState
+Value = 1350
+Triggerall = var(59)
+Triggerall = fvar(6) != 3
+Triggerall = StateType != A
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = InGuardDist || Facing = EnemyNear(var(2)),Facing || (P2BodyDist X - EnemyNear(var(2)),Vel X * 8 <= 80)
+Triggerall = P2MoveType = A
+Triggerall = P2StateType != A
+Triggerall = !((EnemyNear(var(2)),NumProj > 0 || var(33)) && (InGuardDist || var(34)))
+Triggerall = P2BodyDist X - EnemyNear(var(2)),Vel X * 8 = [-5,80]
+Triggerall = Ctrl || StateNo = 1 || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = EnemyNear(var(2)),AnimTime <= -8
+Triggerall = Random < var(59)*100 || fvar(39)
+Triggerall = EnemyNear(var(2)),Time >= 30 || (!Time && var(59) > 8) || var(59) = 11 || fvar(39)
+Trigger1 = EnemyNear(var(2)),Time >= 50 || var(59) = 11 || fvar(39)
+Trigger2 = PrevStateNo = [5000,5270]
+Trigger3 = PrevStateNo = [120,159]
+
+
+[State -3, カイザーフェニックス]
+Type = ChangeState
+Value = 3000
+Triggerall = var(59)
+Triggerall = fvar(6) != [1,3]
+Triggerall = var(58) = 3
+Triggerall = StateType != A
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = !(EnemyNear(var(2)),HitDefAttr = SCA,AT)
+Triggerall = P2MoveType = A
+Triggerall = NumProj = 0
+Triggerall = ((EnemyNear(var(2)),NumProj > 0) && (InGuardDist || var(34)))|| P2BodyDist X > 200
+Triggerall = P2BodyDist X - EnemyNear(var(2)),Vel X * (69+EnemyNear(var(2)),AnimTime) >= 65
+Triggerall = Ctrl || StateNo = 1 || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = Random < var(59)*100 || fvar(39)
+Triggerall = EnemyNear(var(2)),Time >= 30 || (!Time && var(59) > 8) || var(59) = 11 || fvar(39)
+Trigger1 = EnemyNear(var(2)),Time >= 50 || var(59) = 11 || fvar(39)
+Trigger2 = PrevStateNo = [5000,5270]
+Trigger3 = PrevStateNo = [120,159]
+
+
+[State -3, カイザーウェイブ]
+Type = ChangeState
+Value = 1000
+Triggerall = var(59)
+Triggerall = !fvar(6) && !fvar(5)
+Triggerall = StateType != A
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = !InGuardDist
+Triggerall = P2MoveType = A
+Triggerall = !((EnemyNear(var(2)),NumProj > 0 || var(33)) && (InGuardDist || var(34)))
+Triggerall = P2StateType != A
+Triggerall = NumProj = 0
+Triggerall = P2BodyDist X > 200
+Triggerall = P2BodyDist X - EnemyNear(var(2)),Vel X * 10 >= 65
+Triggerall = Ctrl || StateNo = 1 || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = EnemyNear(var(2)),AnimTime <= -fvar(1)
+Triggerall = Random < var(59)*100 || fvar(39)
+Triggerall = EnemyNear(var(2)),Time >= 30 || (!Time && var(59) > 8) || var(59) = 11 || fvar(39)
+Trigger1 = EnemyNear(var(2)),Time >= 50 || var(59) = 11 || fvar(39)
+Trigger2 = PrevStateNo = [5000,5270]
+Trigger3 = PrevStateNo = [120,159]
+
+
+[State -3, 後方ジャンプ]
+Type = ChangeState
+Value = 43
+Triggerall = var(59)
+Triggerall = !fvar(6)
+Triggerall = StateType != A
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = P2MoveType = I
+Triggerall = !InGuardDist
+Triggerall = !(EnemyNear(var(2)),NumProj > 0)
+Triggerall = P2StateType != A
+Triggerall = P2BodyDist X - EnemyNear(var(2)),Vel X * 5 >= 100
+Triggerall = EnemyNear(var(2)),Vel X > 2
+Triggerall = P2StateNo != [0,200)
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = EnemyNear(var(2)),Time >= 30 || (!Time && var(59) > 8) || var(59) = 11
+Triggerall = Random < var(59)*100
+Trigger1 = EnemyNear(var(2)),Vel X > 4
+Trigger1 = P2BodyDist X - EnemyNear(var(2)),Vel X*5 - (EnemyNear(var(2)),Vel X-3.6)*20 <= 20
+Trigger2 = EnemyNear(var(2)),Vel X <= 4
+Trigger2 = P2BodyDist X - EnemyNear(var(2)),Vel X*5 - (EnemyNear(var(2)),Vel X-2.4)*20 <= 20
+
+
+;==============================================================
+;【対飛び道具】
+
+[State -3, 白羅滅精]
+Type = ChangeState
+Value = 2800
+Triggerall = var(59)
+Triggerall = var(58)
+Triggerall = !fvar(6)
+Triggerall = StateType != A
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = !InGuardDist
+Triggerall = PalNo > 6
+Triggerall = Ctrl || StateNo = 1 || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = Random < var(59)*100 || fvar(39)
+Triggerall = NumProj = 0
+Triggerall = !fvar(5)
+Triggerall = EnemyNear(var(2)),AnimTime <= -30
+Trigger1 = (EnemyNear(var(2)),NumProj > 0)
+
+
+[State -3, ダークバリヤーA(対飛び道具）]
+Type = ChangeState
+Value = 1500
+Triggerall = var(59) || fvar(39)
+Triggerall = !fvar(6)
+Triggerall = StateType != A
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = P2BodyDist X >= 150
+Triggerall = Ctrl || StateNo = 1 || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = Random < var(59)*100 || fvar(39)
+Triggerall = NumProj = 0
+Trigger1 = EnemyNear(var(2)),NumProj > 0 || var(33)
+Trigger1 = var(38) = [150,200]
+Trigger1 = (var(38)-100)/(fvar(7)+0.01) = [12,25]
+
+
+[State -3, カイザーウェイブ(対飛び道具、Lv10以上）]
+Type = ChangeState
+Value = 1000
+Triggerall = (var(59) >= 10 || fvar(39)) && var(35) > 5
+Triggerall = !fvar(6)
+Triggerall = StateType != A
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = !InGuardDist
+Triggerall = P2BodyDist X >= 200
+Triggerall = Ctrl || StateNo = 1 || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = Random < var(59)*100 || fvar(39)
+Triggerall = NumProj = 0
+Triggerall = P2StateNo < 2000
+Trigger1 = EnemyNear(var(2)),NumProj > 0 || var(33)
+Trigger1 = var(38) = [150,200]
+Trigger1 = (var(38)-100)/(fvar(7)+0.01) = (25,50]
+
+
+;==============================================================
+;==============================================================
+;【対空（反撃含）】
+;==============================================================
+;==============================================================
+
+
+[State -3, ジェノサイドカッターB（反撃用）]
+Type = ChangeState
+Value = 1350
+Triggerall = var(59) || fvar(39)
+Triggerall = !fvar(6)
+Triggerall = StateType != A
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = InGuardDist || Facing = EnemyNear(var(2)),Facing || (P2BodyDist X = [0,100])
+Triggerall = P2MoveType = A
+Triggerall = P2StateType = A
+Triggerall = !((EnemyNear(var(2)),NumProj > 0 || var(33)) && (InGuardDist || var(34)))
+Triggerall = (P2BodyDist Y + EnemyNear(var(2)),Vel Y * 8 + 0.5 * EnemyNear(var(2)),Const(movement.yaccel)*8*7 = [-50,0)) || (P2BodyDist Y = [-150,0))
+Triggerall = Ctrl || StateNo = 1 || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = Random < var(59)*100 || fvar(39)
+Triggerall = EnemyNear(var(2)),Time >= 30 || (!Time && var(59) > 8) || var(59) = 11 || fvar(39)
+Triggerall = EnemyNear(var(2)),Time >= 50 || var(59) = 11 || fvar(39) || (PrevStateNo = [5000,5270]) || (PrevStateNo = [120,159])
+Trigger1 = P2BodyDist X - EnemyNear(var(2)),Vel X * 8 = [0,80]
+Trigger2 = P2BodyDist Y > -Const(size.height)
+Trigger2 = EnemyNear(var(2)),Vel Y = [-2,2]
+Trigger2 = P2BodyDist X - EnemyNear(var(2)),Vel X * 8 <= 80
+Trigger3 = P2BodyDist Y = [-0,-100]
+
+
+[State -3, ジェノサイドカッターA]
+Type = ChangeState
+Value = 1300
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = !((EnemyNear(var(2)),NumProj > 0 || var(33)) && (InGuardDist || var(34)))
+Triggerall = P2BodyDist X - EnemyNear(var(2)),Vel X * 8 = [0,80]
+Triggerall = EnemyNear(var(2)),Vel Y != 0
+Triggerall = P2BodyDist Y + EnemyNear(var(2)),Vel Y * 8 + 0.5 * EnemyNear(var(2)),Const(movement.yaccel)*8*7 < -20
+Triggerall = P2StateType = A && (!var(9) || var(44)) && (P2StateNo != [5070,5071]) 
+Triggerall = P2MoveType = I
+Triggerall = !((P2StateNo = [1000,1500)) && P2MoveType = H)
+Triggerall = var(59) >= 8 || Random < var(59)*100 || fvar(39)
+Triggerall = Ctrl || StateNo = 1 || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = var(37) >= 10 || (!var(37) && var(59) > 8) || var(59) = 11 || fvar(39)
+Trigger1 = var(37) >= 10 || var(59) = 11 || fvar(39)
+Trigger2 = PrevStateNo = [5000,5270]
+Trigger3 = PrevStateNo = [120,159]
+
+
+[State -3, ジェノサイドカッターA]
+Type = ChangeState
+Value = 1300
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = !((EnemyNear(var(2)),NumProj > 0 || var(33)) && (InGuardDist || var(34)))
+Triggerall = P2BodyDist X - EnemyNear(var(2)),Vel X * 8 = [0,80]
+Triggerall = EnemyNear(var(2)),Vel Y = 0
+Triggerall = P2BodyDist Y = [-150,-20]
+Triggerall = P2StateType = A && (!var(9) || var(44)) && (P2StateNo != [5070,5071]) 
+Triggerall = P2MoveType = I
+Triggerall = !((P2StateNo = [1000,1500)) && P2MoveType = H)
+Triggerall = var(59) >= 8 || Random < var(59)*100 || fvar(39)
+Triggerall = Ctrl || StateNo = 1 || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = var(37) >= 10 || (!var(37) && var(59) > 8) || var(59) = 11 || fvar(39)
+Trigger1 = var(37) >= 10 || var(59) = 11 || fvar(39)
+Trigger2 = PrevStateNo = [5000,5270]
+Trigger3 = PrevStateNo = [120,159]
+
+
+[State -3, ゴッドプレス]
+Type = ChangeState
+Value = 1200
+Triggerall = var(59); || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = !((EnemyNear(var(2)),NumProj > 0 || var(33)) && (InGuardDist || var(34)))
+Triggerall = P2BodyDist X - EnemyNear(var(2)),Vel X * 11 = [0,32]
+Triggerall = P2BodyDist Y + EnemyNear(var(2)),Vel Y * 11 + 0.5 * EnemyNear(var(2)),Const(movement.yaccel)*11*10 = [-50,0)
+Triggerall = P2StateType = A && (!var(9) || var(44)) && (P2StateNo != [5070,5071]) 
+Triggerall = P2MoveType = I
+Triggerall = !((P2StateNo = [1000,1500)) && P2MoveType = H)
+Triggerall = var(59) >= 8 || Random < var(59)*100 || fvar(39)
+Triggerall = Ctrl || StateNo = 1 || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = var(37) >= 10 || (!var(37) && var(59) > 8) || var(59) = 11 || fvar(39)
+Trigger1 = var(37) >= 10 || var(59) = 11 || fvar(39)
+Trigger2 = PrevStateNo = [5000,5270]
+Trigger3 = PrevStateNo = [120,159]
+
+
+[State -3, カイザーウェイブ]
+Type = ChangeState
+Value = 1000
+Triggerall = var(59); || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = !((EnemyNear(var(2)),NumProj > 0 || var(33)) && (InGuardDist || var(34)))
+Triggerall = P2BodyDist X - EnemyNear(var(2)),Vel X * 10 > 65
+Triggerall = P2BodyDist Y + EnemyNear(var(2)),Vel Y * fvar(1) + 0.5 * EnemyNear(var(2)),Const(movement.yaccel)*fvar(1)*(fvar(1)-1) = [-50,0)
+Triggerall = P2BodyDist X > 150
+Triggerall = NumProj = 0
+Triggerall = !InGuardDist
+Triggerall = P2StateType = A
+Triggerall = P2MoveType != H
+Triggerall = !var(9) || var(44)
+Triggerall = Ctrl || StateNo = 1 || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = var(37) >= 10 || (!var(37) && var(59) > 8) || var(59) = 11 || fvar(39)
+Trigger1 = var(37) >= 10 || var(59) = 11 || fvar(39)
+Trigger2 = PrevStateNo = [5000,5270]
+Trigger3 = PrevStateNo = [120,159]
+
+
+;==============================================================
+;==============================================================
+;【回避（特殊）】
+;==============================================================
+;==============================================================
+
+[State -3, 避け]
+Type = ChangeState
+Value = 930
+Triggerall = var(59)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = Palno > 6
+Triggerall = StateType != A
+Triggerall = Ctrl || StateNo = 1 || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = Random < var(59)*100
+Trigger1 = fvar(6) = 3
+Trigger2 = fvar(5) = 1
+Trigger2 = InGuardDist || var(34)
+
+
+[State -3, 緊急回避]
+Type = ChangeState
+Value = 900
+Triggerall = var(59)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = fvar(6) != 3
+Triggerall = StateType != A
+Triggerall = Ctrl || StateNo = 1 || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = InGuardDist || var(34)
+Triggerall = Random < var(59)*100
+Trigger1 = fvar(6) = 3
+Trigger2 = fvar(5) = 1
+Trigger2 = InGuardDist || var(34)
+
+;==============================================================
+;==============================================================
+;【回避（飛び道具以外）】
+;==============================================================
+;==============================================================
+
+[State -3, 避け]
+Type = ChangeState
+Value = 930
+Triggerall = var(59)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = fvar(6) != 3
+Triggerall = Palno > 6
+Triggerall = StateType != A
+Triggerall = Ctrl || StateNo = 1 || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = !(EnemyNear(var(2)),HitDefAttr = SCA,AT)
+Triggerall = Random < var(59)*100 || fvar(39)
+Triggerall = !(EnemyNear(var(2)),NumProj > 0 && (InGuardDist || var(34)))
+Triggerall = InGuardDist || var(34)
+Trigger1 = P2MoveType = A
+Trigger1 = EnemyNear(var(2)),AnimTime = [-40,-37]
+
+
+[State -3, 緊急回避]
+Type = ChangeState
+Value = 900
+Triggerall = var(59)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = fvar(6) != 3
+Triggerall = StateType != A
+Triggerall = Ctrl || StateNo = 1 || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = !(EnemyNear(var(2)),HitDefAttr = SCA,AT)
+Triggerall = InGuardDist || var(34)
+Triggerall = Random < var(59)*100
+Triggerall = !(EnemyNear(var(2)),NumProj > 0 && (InGuardDist || var(34)))
+Trigger1 = P2MoveType = A
+Trigger1 = !(P2StateType = A || (P2StateNo = [35,44]))
+Trigger1 = P2StateNo < 1000
+Trigger1 = EnemyNear(var(2)),AnimTime = [-40,-35]
+Trigger2 = P2MoveType = A
+Trigger2 = !(P2StateType = A || (P2StateNo = [35,44]))
+Trigger2 = P2StateNo >= 1000
+Trigger2 = EnemyNear(var(2)),HitDefAttr = SC,SA,HA
+Trigger2 = EnemyNear(var(2)),AnimTime = [-40,-35]
+
+;==============================================================
+;==============================================================
+;【回避（対飛び道具）】
+;==============================================================
+;==============================================================
+
+[State -3, 避け]
+Type = ChangeState
+Value = 930
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = fvar(6) != 3
+Triggerall = Palno > 6
+Triggerall = StateType != A
+Triggerall = Ctrl || StateNo = 1 || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = !(EnemyNear(var(2)),HitDefAttr = SCA,AT)
+Triggerall = Random < var(59)*100 || fvar(39)
+Triggerall = EnemyNear(var(2)),NumProj > 0
+Trigger1 = InGuardDist || var(34)
+Trigger1 = var(38) = 100
+Trigger1 = Random%2 = 1
+
+
+[State -3, 緊急回避]
+Type = ChangeState
+Value = 900
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = fvar(6) != 3
+Triggerall = StateType != A
+Triggerall = Ctrl || StateNo = 1 || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = !(EnemyNear(var(2)),HitDefAttr = SCA,AT)
+Triggerall = Random < var(59)*100 || fvar(39)
+Triggerall = EnemyNear(var(2)),NumProj > 0
+Trigger1 = InGuardDist || var(34)
+Trigger1 = var(38) = 100
+Trigger1 = Random%2 = 1
+
+;==============================================================
+;==============================================================
+;【ガード】
+;==============================================================
+;==============================================================
+
+[State -3, ガード]
+Type = ChangeState
+Value = 120
+Triggerall = var(59)
+Triggerall = !fvar(5)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = Ctrl || StateNo = 1 || (StateNo = [21,22]) || (StateNo = [100,101])
+Triggerall = StateNo != [120,154]
+Triggerall = Random < var(59)*100
+Triggerall = StateType != A
+Triggerall = !(EnemyNear(var(2)),HitDefAttr = SCA,AT)
+Trigger1 = EnemyNear(var(2)),NumProj = 0
+Trigger1 = InGuardDist || var(34)
+Trigger2 = EnemyNear(var(2)),NumProj > 0
+Trigger2 = InGuardDist || var(34)
+Trigger2 = var(38) <= 100
+Trigger3 = fvar(6) = 3
+
+
+;==============================================================
+;==============================================================
+;【ガードキャンセル】
+;==============================================================
+;==============================================================
+
+
+[State -3, GC緊急回避・後]
+Type = ChangeState
+Value = 910
+Triggerall = var(59) || fvar(39)
+Triggerall = !fvar(6)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = (StateNo = 150 || StateNo = 152) && Power >= 1000
+Triggerall = P2Dist X < 0
+Triggerall = P2MoveType = A
+Triggerall = Random < var(59)*100 || fvar(39)
+Trigger1 = StateNo = 150 || StateNo = 152
+
+
+[State -3, GC吹っ飛ばし]
+Type = ChangeState
+Value = 240
+Triggerall = var(59) || fvar(39)
+Triggerall = !fvar(6)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = (StateNo = 150 || StateNo = 152) && Power >= 1000
+Triggerall = P2BodyDist X = [0,40]
+Triggerall = P2StateType != C
+Triggerall = P2MoveType = A
+Triggerall = Random < var(59)*IfElse(Power >= 2000,100,10) || fvar(39)
+Trigger1 = EnemyNear(var(2)),Vel Y <= 0 || 12-GetHitVar(hitshaketime) <= 0
+Trigger2 = EnemyNear(var(2)),Vel Y > 0
+Trigger2 = 12-GetHitVar(hitshaketime) > 0
+Trigger2 = P2BodyDist Y + EnemyNear(var(2)),Vel Y*(13-GetHitVar(hitshaketime)) + 0.5*EnemyNear(var(2)),Const(movement.yaccel)*(13-GetHitVar(hitshaketime))*(12-GetHitVar(hitshaketime)) < -10
+
+
+;==============================================================
+;==============================================================
+;【連続技】
+;==============================================================
+;==============================================================
+
+;【連続技（スーパーアーマー、ブロッキング時等】
+
+[State -3, クイックMAX発動]
+Type = ChangeState
+Value = 951
+Triggerall = var(59) || fvar(39)
+Triggerall = !fvar(6)
+Triggerall = StateType != A
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = Power >= 2000
+Triggerall = !(P2MoveType = H && ((P2StateNo = [5000,5200)) || (P2StateNo = [1050,1053]) || (P2StateNo = [1320,1331]) || (P2StateNo = [1420,1421])))
+Triggerall = !((EnemyNear(var(2)),NumProj > 0 || var(33)) && (InGuardDist || var(34)))
+Triggerall = MoveHit = [1,3]
+Triggerall = !var(52)
+Triggerall = Random < var(59) || fvar(39)
+Trigger1 = StateNo = [200,430]
+
+
+[State -3, ビースデストラクションA(どこキャン）]
+Type = ChangeState
+Value = 1400
+Triggerall = var(59); || fvar(39)
+Triggerall = !fvar(6)
+Triggerall = StateType != A
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = !(P2MoveType = H && ((P2StateNo = [5000,5200)) || (P2StateNo = [1050,1053]) || (P2StateNo = [1320,1331]) || (P2StateNo = [1420,1421])))
+Triggerall = P2StateType = S
+Triggerall = !((EnemyNear(var(2)),NumProj > 0 || var(33)) && (InGuardDist || var(34)))
+Triggerall = MoveHit > 3
+Triggerall = var(52)
+Triggerall = StateNo != [1300,1400)
+Triggerall = Random < var(59)*100 || fvar(39)
+Trigger1 = var(51) && var(35) <= 5
+
+
+[State -3, ダークバリヤーA(どこキャン）]
+Type = ChangeState
+Value = 1500
+Triggerall = var(59); || fvar(39)
+Triggerall = !fvar(6)
+Triggerall = StateType != A
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = !(P2MoveType = H && ((P2StateNo = [5000,5200)) || (P2StateNo = [1050,1053]) || (P2StateNo = [1320,1331]) || (P2StateNo = [1420,1421])))
+Triggerall = P2StateType != A
+Triggerall = !((EnemyNear(var(2)),NumProj > 0 || var(33)) && (InGuardDist || var(34)))
+Triggerall = MoveHit > 3
+Triggerall = var(52)
+Triggerall = StateNo != [1500,1600)
+Triggerall = Random < var(59)*100 || fvar(39)
+Trigger1 = var(51) && var(35) <= 5
+
+
+[State -3, ジェノサイドカッターB]
+Type = ChangeState
+Value = 1350
+Triggerall = var(59); || fvar(39)
+Triggerall = !fvar(6)
+Triggerall = StateType != A
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = !(P2MoveType = H && ((P2StateNo = [5000,5200)) || (P2StateNo = [1050,1053]) || (P2StateNo = [1320,1331]) || (P2StateNo = [1420,1421])))
+Triggerall = !((EnemyNear(var(2)),NumProj > 0 || var(33)) && (InGuardDist || var(34)))
+Triggerall = MoveHit = [1,3]
+Triggerall = Random < var(59)*100 || fvar(39)
+Trigger1 = StateNo = 205
+Trigger2 = StateNo = 215
+Trigger3 = StateNo = 225
+Trigger4 = StateNo = 235 && AnimElem = 10, < 0
+Trigger5 = StateNo = 240
+Trigger6 = StateNo = 250 && AnimElem = 12, < 0
+Trigger7 = StateNo = 400
+Trigger8 = StateNo = 410
+Trigger9 = StateNo = 430
+
+
+[State -3, クイック緊急回避・前]
+Type = ChangeState
+Value = 905
+Triggerall = var(59); || fvar(39)
+Triggerall = !fvar(6)
+Triggerall = StateType != A
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = Power >= 1000
+Triggerall = !(P2MoveType = H && ((P2StateNo = [5000,5200)) || (P2StateNo = [1050,1053]) || (P2StateNo = [1320,1331]) || (P2StateNo = [1420,1421])))
+Triggerall = !(EnemyNear(var(2)),HitdefAttr = SCA,AT)
+Triggerall = !((EnemyNear(var(2)),NumProj > 0 || var(33)) && (InGuardDist || var(34)))
+Triggerall = MoveHit = [1,3]
+Triggerall = Random < var(59)*100 || fvar(39)
+Triggerall = var(35) < 5
+Trigger1 = StateNo = 200
+Trigger2 = StateNo = 210
+Trigger3 = StateNo = 220
+Trigger4 = StateNo = 230
+Trigger5 = StateNo = 250 && AnimElem = 12, > 0
+
+
+[State -3, クイック緊急回避・後]
+Type = ChangeState
+Value = 915
+Triggerall = var(59); || fvar(39)
+Triggerall = !fvar(6)
+Triggerall = StateType != A
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = Power >= 1000
+Triggerall = !(P2MoveType = H && ((P2StateNo = [5000,5200)) || (P2StateNo = [1050,1053]) || (P2StateNo = [1320,1331]) || (P2StateNo = [1420,1421])))
+Triggerall = !(EnemyNear(var(2)),HitdefAttr = SCA,AT)
+Triggerall = !((EnemyNear(var(2)),NumProj > 0 || var(33)) && (InGuardDist || var(34)))
+Triggerall = MoveHit = [1,3]
+Triggerall = Random < var(59)*100 || fvar(39)
+Triggerall = var(35) >= 5
+Trigger1 = StateNo = 200
+Trigger2 = StateNo = 210
+Trigger3 = StateNo = 220
+Trigger4 = StateNo = 230
+Trigger5 = StateNo = 250 && AnimElem = 12, > 0
+
+
+;==============================================================
+;【連続技(ヒット時）】
+
+[State -3, 待機]
+Type = ChangeState
+Value = 1
+ctrl = 0
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = P2StateType = A
+Triggerall = P2MoveType = H
+Triggerall = !(InGuardDist || var(34))
+Triggerall = P2Dist X = [-12,100]
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101])
+Triggerall = var(59) >= 8 || Random < var(59)*100 || fvar(39)
+Triggerall = StateNo != 1
+Trigger1 = P2StateNo = 1421
+Trigger2 = P2StateNo = 1326
+
+
+[State -3, クイックMAX発動(AI Lv8以上）]
+Type = ChangeState
+Value = 951
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = P2StateType != A
+Triggerall = !var(52) && Power >= 2000
+Triggerall = MoveContact = [1,3]
+Triggerall = var(59) > 7 || fvar(39)
+Triggerall = MoveHit = [1,3]
+Triggerall = P2StateNo = [5000,5020)
+Trigger1 = Power >= 3000
+Trigger1 = !(EnemyNear(var(2)),BackEdgeBodyDist < 5 && (StateNo = 250 || StateNo = 235) && (P2BodyDist X = [0,23)))
+Trigger1 = StateNo = 250 && AnimElem = 12, < 0
+Trigger1 = P2BodyDist X = [0,60)
+Trigger2 = Power >= 3000
+Trigger2 = StateNo = 250 && AnimElem = 12, < 0
+Trigger2 = (P2BodyDist X = [0,23)) && EnemyNear(var(2)),BackEdgeBodyDist < 10
+Trigger2 = P2Life < ((500*fvar(38)+250*fvar(37))/(50+EnemyNear(var(2)),Const(data.defence)))
+Trigger3 = StateNo = 250 && AnimElem = 12, >= 0
+Trigger3 = P2BodyDist X < 50 || (P2StateType = C && P2BodyDist X < 30)
+
+
+[State -3, ダッシュ]
+Type = ChangeState
+Value = 100
+ctrl = 0
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = !(P2StateType = A || (P2StateNo = [35,44]))
+Triggerall = (PrevStateNo = 951 && StateNo = 0) || StateNo = 951
+Triggerall = var(59) >= 8 || Random < var(59)*100 || fvar(39)
+Trigger1 = P2BodyDist X >= 15
+
+
+[State -3, 近B（画面端）]
+Type = ChangeState
+Value = 235
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = !(P2StateType = A || (P2StateNo = [35,44]))
+Triggerall = P2BodyDist X = [0,23)
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = var(59) >= 10 || Random < var(59)*30 || fvar(39)
+Triggerall = EnemyNear(var(2)),BackEdgeBodyDist < 10
+Trigger1 = P2StateNo = [5000,5020)
+Trigger1 = ProjHitTime(1100) = [0,37]
+
+
+[State -3, 近Y]
+Type = ChangeState
+Value = 215
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = !(P2StateType = A || (P2StateNo = [35,44])) && P2StateType != L
+Triggerall = P2BodyDist X = [0,23)
+Triggerall = P2MoveType = H
+Triggerall = P2StateNo = [5000,5020)
+Triggerall = var(59) >= 8 || Random < var(59)*100 || fvar(39)
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Trigger1 = var(36) > 5
+
+
+[State -3, しゃがみA]
+Type = ChangeState
+Value = 420
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = !(P2StateType = A || (P2StateNo = [35,44])) && P2StateType != L
+Triggerall = P2BodyDist X = [0,10]
+Triggerall = P2StateType = S
+Triggerall = P2MoveType = H
+Triggerall = P2StateNo = [5000,5020)
+Triggerall = var(59) >= 8 || Random < var(59)*100 || fvar(39)
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Trigger1 = var(36) > 3
+
+
+[State -3, しゃがみX]
+Type = ChangeState
+Value = 400
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = !(P2StateType = A || (P2StateNo = [35,44])) && P2StateType != L
+Triggerall = P2BodyDist X = [0,23)
+Triggerall = P2MoveType = H
+Triggerall = P2StateNo = [5000,5020)
+Triggerall = var(59) >= 8 || Random < var(59)*100 || fvar(39)
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Trigger1 = var(36) > 2
+
+
+[State -3, しゃがみX]
+Type = ChangeState
+Value = 400
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = !(P2StateType = A || (P2StateNo = [35,44]))
+Triggerall = MoveHit
+Triggerall = P2BodyDist X = [0,35]
+Triggerall = var(59) >= 8 || Random < var(59)*100 || fvar(39)
+Trigger1 = StateNo = 420 && AnimElem = 3, > 0
+
+
+[State -3, しゃがみA]
+Type = ChangeState
+Value = 420
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = !(P2StateType = A || (P2StateNo = [35,44]))
+Triggerall = MoveHit
+Triggerall = P2BodyDist X = [35,65]
+Triggerall = var(59) >= 8 || Random < var(59)*100 || fvar(39)
+Trigger1 = StateNo = 420 && AnimElem = 3, > 0
+
+
+[State -3, ダブルトマホーク]
+Type = ChangeState
+Value = 250
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = !(P2StateType = A || (P2StateNo = [35,44]))
+Triggerall = MoveHit = [1,3]
+Triggerall = P2StateNo = [5000,5020)
+Triggerall = var(59) >= 8 || Random < var(59)*100 || fvar(39)
+Trigger1 = StateNo = 205
+Trigger2 = StateNo = 215 && AnimElem = 6, > 0
+Trigger3 = StateNo = 225
+Trigger4 = StateNo = 235 && AnimElem = 10, < 0
+Trigger5 = StateNo = 400
+Trigger6 = StateNo = 410
+Trigger7 = P2BodyDist X > 10
+Trigger7 = !var(52) && Power >= 3000
+Trigger7 = StateNo = 215 && AnimElem = 6, < 0
+
+
+[State -3, 烈風拳X（画面端）]
+Type = ChangeState
+Value = 1100
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = !(P2StateType = A || (P2StateNo = [35,44]))
+Triggerall = NumProj = 0
+Triggerall = var(59) >= 8 || Random < var(59)*100 || fvar(39)
+Triggerall = EnemyNear(var(2)),BackEdgeBodyDist < 10
+Triggerall = StateNo = 250 && AnimElem = 12, < 0 
+Triggerall = !(P2Life < ((300*fvar(38)+340*fvar(37))/(50+EnemyNear(var(2)),Const(data.defence))) && Power >= 1000 && P2StateType != C)
+Trigger1 = MoveHit = [1,3]
+Trigger1 = P2StateNo = [5000,5020)
+Trigger1 = P2BodyDist X = [0,23)
+
+
+[State -3, ビースデストラクションA(MAX時)]
+Type = ChangeState
+Value = 1400
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = P2StateType = S
+Triggerall = StateNo != [1400,1500)
+Triggerall = var(52)
+Triggerall = var(59) >= 8 || Random < var(59)*100 || fvar(39)
+Trigger1 = MoveHit
+Trigger1 = StateNo = 250 && var(51)
+Trigger2 = MoveHit = [1,3]
+Trigger2 = P2StateNo = [5000,5020)
+Trigger2 = StateNo = 250 && AnimElem = 12, < 0
+Trigger2 = P2BodyDist X >= 70 && EnemyNear(var(2)),BackEdgeBodyDist > 10
+Trigger3 = StateNo = 951 || PrevStateNo = 951
+Trigger3 = P2MoveType = H
+
+
+[State -3, MAXギガンテックプレッシャー(MAX時)]
+Type = ChangeState
+Value = 2100
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = P2StateType = C
+Triggerall = StateNo != [1400,1500)
+Triggerall = var(52)
+Triggerall = var(58) > 1
+Triggerall = var(59) >= 8 || Random < var(59)*100 || fvar(39)
+Trigger1 = MoveHit
+Trigger1 = StateNo = 250 && var(51)
+Trigger2 = MoveHit = [1,3]
+Trigger2 = P2StateNo = [5000,5020)
+Trigger2 = StateNo = 250 && AnimElem = 12, < 0
+Trigger2 = P2BodyDist X >= 70 && EnemyNear(var(2)),BackEdgeBodyDist > 10
+
+
+[State -3, ギガンテックプレッシャー(MAX時)]
+Type = ChangeState
+Value = 2000
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = P2StateType = C
+Triggerall = StateNo != [1400,1500)
+Triggerall = var(52)
+Triggerall = var(58) = 1
+Triggerall = var(59) >= 8 || Random < var(59)*100 || fvar(39)
+Trigger1 = MoveHit
+Trigger1 = StateNo = 250 && var(51)
+Trigger2 = MoveHit = [1,3]
+Trigger2 = P2StateNo = [5000,5020)
+Trigger2 = StateNo = 250 && AnimElem = 12, < 0
+Trigger2 = P2BodyDist X >= 70 && EnemyNear(var(2)),BackEdgeBodyDist > 10
+
+
+[State -3, ビースデストラクションA(通常時)]
+Type = ChangeState
+Value = 1400
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = P2StateType = S
+Triggerall = var(59) >= 8 || Random < var(59)*100 || fvar(39)
+Trigger1 = !var(52)
+Trigger1 = MoveHit = [1,3]
+Trigger1 = P2StateNo = [5000,5020)
+Trigger1 = StateNo = 250 && AnimElem = 12, < 0
+
+
+[State -3, ゴッドプレスY(通常時)]
+Type = ChangeState
+Value = 1250
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = P2StateType = C
+Triggerall = var(59) >= 8 || Random < var(59)*100 || fvar(39)
+Triggerall = P2BodyDist X = [0,50]
+Trigger1 = var(35) < 7
+Trigger1 = !var(52)
+Trigger1 = MoveHit = [1,3]
+Trigger1 = P2StateNo = [5000,5020)
+Trigger1 = StateNo = 250 && AnimElem = 12, < 0
+
+
+[State -3, ジェノサイドカッターB(通常時)]
+Type = ChangeState
+Value = 1350
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = P2StateType = C
+Triggerall = var(59) >= 8 || Random < var(59)*100 || fvar(39)
+Trigger1 = var(35) < 7
+Trigger1 = !var(52)
+Trigger1 = MoveHit = [1,3]
+Trigger1 = P2StateNo = [5000,5020)
+Trigger1 = StateNo = 250 && AnimElem = 12, < 0
+
+
+[State -3, ビースデストラクションA(追撃)]
+Type = ChangeState
+Value = 1400
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = P2StateType = S
+Triggerall = StateNo != [1400,1500)
+Triggerall = var(59) >= 8 || Random < var(59)*100 || fvar(39)
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Trigger1 = P2Dist X = [0,IfElse((EnemyNear(var(2)),BackEdgeBodyDist > 10),110,160)]
+Trigger1 = ProjHitTime(1100) = [0,(12-EnemyNear(var(2)),GetHitVar(hitshaketime))+20]
+Trigger2 = P2Dist X = [0,IfElse((EnemyNear(var(2)),BackEdgeBodyDist > 10),110,160)]
+Trigger2 = ProjHitTime(1150) = [0,(12-EnemyNear(var(2)),GetHitVar(hitshaketime))+20]
+
+
+[State -3, ジェノサイドカッターB]
+Type = ChangeState
+Value = 1350
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = !(P2StateType = A || (P2StateNo = [35,44]))
+Triggerall = var(59) >= 8 || Random < var(59)*100 || fvar(39)
+Triggerall = MoveHit = [1,3]
+Triggerall = P2BodyDist X = [0,80]
+Triggerall = !var(52)
+Triggerall = (P2StateNo != [5000,5020)) && P2StateNo != 5070
+Trigger1 = StateNo = 205
+Trigger2 = StateNo = 215
+Trigger3 = StateNo = 225
+Trigger4 = StateNo = 235
+Trigger5 = StateNo = 250 && AnimElem = 12, < 0
+Trigger6 = StateNo = 400
+Trigger7 = StateNo = 410
+Trigger8 = StateNo = 430
+
+
+[State -3, カイザーフェニックス]
+Type = ChangeState
+Value = 3000
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = var(52)
+Triggerall = var(58) = 3
+Triggerall = var(59) >= 8 || Random < var(59)*100 || fvar(39)
+Triggerall = MoveHit = [1,3]
+Triggerall = NumProj = 0
+Triggerall = Facing != EnemyNear(var(2)),Facing
+Triggerall = FrontEdgeBodyDist > 170
+Triggerall = P2StateNo = [5000,5050]
+Trigger1 = StateNo = 240
+
+
+;==============================================================
+;【連続技(特殊やられ追撃）】
+
+[State -3, ジェノサイドカッターA]
+Type = ChangeState
+Value = 1300
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = P2Dist X = [32,127]
+Triggerall = var(59) >= 8 || Random < 400+var(59)*60 || fvar(39)
+Triggerall = Ctrl || StateNo = 1 || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Trigger1 = P2StateNo = 1421
+Trigger1 = P2MoveType = H
+Trigger1 = EnemyNear(var(2)),Vel Y < 0
+
+
+[State -3, MAXデストラクションオメガ]
+Type = ChangeState
+Value = 2600
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = var(58) > 1 && P2Life >= (130*fvar(37)*fvar(10) / (50+EnemyNear(var(2)),Const(data.defence)))
+Triggerall = ((P2Dist X = [0,75]) && var(35) <= 7) || (P2Dist X = (75,140])
+Triggerall = var(59) >= 8 || Random < 400+var(59)*60 || fvar(39)
+Triggerall = Ctrl || StateNo = 1 || (StateNo = [21,22]) || (StateNo = [100,101])
+Trigger1 = P2StateNo = 1421
+Trigger1 = P2MoveType = H
+Trigger1 = fvar(15) = [-51,-1]
+Trigger2 = P2StateNo = 1326
+Trigger2 = P2MoveType = H
+Trigger2 = fvar(15) = [-51,-1]
+Trigger3 = P2StateNo = 1053
+Trigger3 = fvar(15) = [-62,-1]
+Trigger3 = P2MoveType = H
+
+
+[State -3, MAXギガンテックプレッシャー]
+Type = ChangeState
+Value = 2100
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = var(58) > 1 && P2Life >= (130*fvar(37)*fvar(10)/(50+EnemyNear(var(2)),Const(data.defence)))
+Triggerall = (P2Dist X = [-12,0)) || ((P2Dist X = [0,75]) && var(35) > 7)
+Triggerall = var(59) >= 8 || Random < 400+var(59)*60 || fvar(39)
+Triggerall = Ctrl || StateNo = 1 || (StateNo = [21,22]) || (StateNo = [100,101])
+Trigger1 = P2StateNo = 1421
+Trigger1 = P2MoveType = H
+Trigger1 = fvar(15) = [-51,-1]
+Trigger2 = P2StateNo = 1326
+Trigger2 = P2MoveType = H
+Trigger2 = fvar(15) = [-51,-1]
+Trigger3 = P2StateNo = 1053
+Trigger3 = fvar(15) = [-62,-1]
+Trigger3 = P2MoveType = H
+
+
+[State -3, デストラクションオメガ]
+Type = ChangeState
+Value = 2500
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = var(58) >= 1 && (P2Life >= (130*fvar(37)*fvar(10)/(50+EnemyNear(var(2)),Const(data.defence))) || var(52))
+Triggerall = ((P2Dist X = [0,75]) && var(35) <= 7) || (P2Dist X = (75,140])
+Triggerall = var(59) >= 8 || Random < 400+var(59)*60 || fvar(39)
+Triggerall = Ctrl || StateNo = 1 || (StateNo = [21,22]) || (StateNo = [100,101])
+Trigger1 = P2StateNo = 1421
+Trigger1 = P2MoveType = H
+Trigger1 = fvar(15) = [-51,-1]
+Trigger2 = P2StateNo = 1326
+Trigger2 = P2MoveType = H
+Trigger2 = fvar(15) = [-51,-1]
+Trigger3 = P2StateNo = 1053
+Trigger3 = fvar(15) = [-62,-1]
+Trigger3 = P2MoveType = H
+
+
+[State -3, ギガンテックプレッシャー]
+Type = ChangeState
+Value = 2000
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = var(58) >= 1 && (P2Life >= (130*fvar(37)*fvar(10)/(50+EnemyNear(var(2)),Const(data.defence))) || var(52))
+Triggerall = (P2Dist X = [-12,0)) || ((P2Dist X = [0,75]) && var(35) > 7)
+Triggerall = var(35) > 5
+Triggerall = var(59) >= 8 || Random < 400+var(59)*60 || fvar(39)
+Triggerall = Ctrl || StateNo = 1 || (StateNo = [21,22]) || (StateNo = [100,101])
+Trigger1 = P2StateNo = 1421
+Trigger1 = P2MoveType = H
+Trigger1 = fvar(15) = [-51,-1]
+Trigger2 = P2StateNo = 1326
+Trigger2 = P2MoveType = H
+Trigger2 = fvar(15) = [-51,-1]
+Trigger3 = P2StateNo = 1053
+Trigger3 = fvar(15) = [-62,-1]
+Trigger3 = P2MoveType = H
+
+
+[State -3, ゴッドプレスY]
+Type = ChangeState
+Value = 1250
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = P2Dist X = [-12,75]
+Triggerall = var(59) >= 8 || Random < 400+var(59)*60 || fvar(39)
+Triggerall = !var(58) || (P2Life < (130*fvar(37)*fvar(10)/(50+EnemyNear(var(2)),Const(data.defence))) && !var(52))
+Triggerall = Ctrl || StateNo = 1 || (StateNo = [21,22]) || (StateNo = [100,101])
+Trigger1 = P2StateNo = 1421
+Trigger1 = P2MoveType = H
+Trigger1 = fvar(15) = [-51,10]
+Trigger2 = P2StateNo = 1326
+Trigger2 = P2MoveType = H
+Trigger2 = fvar(15) = [-51,10]
+Trigger3 = P2StateNo = 1053
+Trigger3 = fvar(15) = [-62,10]
+Trigger3 = P2MoveType = H
+
+
+[State -3, ジェノサイドカッターB]
+Type = ChangeState
+Value = 1350
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = P2Dist X = (75,110]
+Triggerall = var(59) >= 8 || Random < 400+var(59)*60 || fvar(39)
+Triggerall = !var(58) || (P2Life < (130*fvar(37)*fvar(10)/(50+EnemyNear(var(2)),Const(data.defence))) && !var(52))
+Triggerall = Ctrl || StateNo = 1 || (StateNo = [21,22]) || (StateNo = [100,101])
+Trigger1 = P2StateNo = 1421
+Trigger1 = P2MoveType = H
+Trigger1 = fvar(15) = [-30,-17]
+Trigger2 = P2StateNo = 1326
+Trigger2 = P2MoveType = H
+Trigger2 = fvar(15) = [-30,-17]
+Trigger3 = P2StateNo = 1053
+Trigger3 = fvar(15) = [-30,-1]
+Trigger3 = P2MoveType = H
+
+
+[State -3, カイザーウェイブ]
+Type = ChangeState
+Value = 1000
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = P2Dist X > IfElse(var(58),140,110)
+Triggerall = NumProj = 0
+Triggerall = Ctrl || StateNo = 1 || (StateNo = [21,22]) || (StateNo = [100,101])
+Triggerall = var(59) >= 8 || Random < 400+var(59)*60 || fvar(39)
+Triggerall = P2MoveType = H
+Trigger1 = P2StateNo = 1421
+Trigger1 = fvar(15) = [-100,-1]
+Trigger2 = P2StateNo = 1326
+Trigger2 = fvar(15) = [-100,-1]
+Trigger3 = P2StateNo = 1053
+Trigger3 = fvar(15) = [-100,-5]
+Trigger4 = ProjHitTime(1100) = [0,37]
+Trigger4 = fvar(2) > 119
+Trigger5 = ProjHitTime(1150) = [0,37]
+Trigger5 = fvar(2) > 119
+
+
+;==============================================================
+;【連続技（ガードキャンセル攻撃追撃】
+
+[State -3, カイザーウェイブ]
+Type = ChangeState
+Value = 1000
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = P2BodyDist X >= 30 && FrontEdgeBodyDist >= 100 && P2BodyDist Y > -50
+Triggerall = MoveHit = [1,3]
+Triggerall = NumProj = 0
+Triggerall = var(44) = [1,29]
+Triggerall = var(59) >= 8 || Random < var(59)*100 || fvar(39)
+Trigger1 = StateNo = 240 && var(7)
+
+
+[State -3, ジェノサイドカッターA]
+Type = ChangeState
+Value = 1300
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = !(P2BodyDist X >= 30 && FrontEdgeBodyDist >= 100 && P2BodyDist Y > -50)
+Triggerall = MoveHit = [1,3]
+Triggerall = NumProj = 0
+Triggerall = var(44) = [1,29]
+Triggerall = var(59) >= 8 || Random < var(59)*100 || fvar(39)
+Trigger1 = StateNo = 240 && var(7)
+
+
+;==============================================================
+;【連続技(ガード時）】
+
+[State -3, 近B（画面端）]
+Type = ChangeState
+Value = 235
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = !(P2StateType = A || (P2StateNo = [35,44]))
+Triggerall = P2BodyDist X = [0,23)
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = var(59) >= 10 || Random < var(59)*30 || fvar(39)
+Triggerall = EnemyNear(var(2)),BackEdgeBodyDist < 10
+Trigger1 = ProjGuardedTime(1500) = [0,23)
+Trigger1 = P2StateNo = [150,154)
+
+
+[State -3, ダークバリヤーA(画面端）]
+Type = ChangeState
+Value = 1500
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = !(P2StateType = A || (P2StateNo = [35,44]))
+Triggerall = MoveGuarded = [1,3]
+Triggerall = NumProj = 0
+Triggerall = StateNo != [1500,1600)
+Triggerall = P2StateNo = [150,154)
+Triggerall = P2BodyDist X = [0,23)
+Triggerall = var(59) >= 8 || Random < var(59)*100 || fvar(39)
+Triggerall = EnemyNear(var(2)),BackEdgeBodyDist < 10
+Trigger1 = StateNo = 215
+Trigger2 = StateNo = 235 && AnimElem = 10, < 0
+Trigger3 = StateNo = 250 && AnimElem = 12, < 0 
+Trigger4 = var(51) && StateNo = [1300,1500)
+
+
+[State -3, しゃがみX]
+Type = ChangeState
+Value = 400
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = !(P2StateType = A || (P2StateNo = [35,44]))
+Triggerall = MoveGuarded
+Triggerall = P2BodyDist X = [0,35]
+Triggerall = var(59) >= 8 || Random < var(59)*100 || fvar(39)
+Trigger1 = StateNo = 420 && AnimElem = 3, > 0
+
+
+[State -3, しゃがみA]
+Type = ChangeState
+Value = 420
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = !(P2StateType = A || (P2StateNo = [35,44]))
+Triggerall = MoveGuarded
+Triggerall = P2BodyDist X = [35,50]
+Triggerall = var(59) >= 8 || Random < var(59)*100 || fvar(39)
+Trigger1 = StateNo = 420 && AnimElem = 3, > 0
+
+
+[State -3, 近B(画面端）]
+Type = ChangeState
+Value = 235
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = !(P2StateType = A || (P2StateNo = [35,44])) && P2StateType != L
+Triggerall = P2BodyDist X = [0,23)
+Triggerall = P2MoveType = H
+Triggerall = P2StateNo = [120,154]
+Triggerall = P2StateType != A
+Triggerall = var(59) >= 8 || Random < var(59)*100 || fvar(39)
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = EnemyNear(var(2)),BackEdgeBodyDist < 10
+Trigger1 = var(36) > 3;5
+
+
+[State -3, しゃがみA]
+Type = ChangeState
+Value = 420
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = !(P2StateType = A || (P2StateNo = [35,44])) && P2StateType != L
+Triggerall = P2BodyDist X = [0,10]
+Triggerall = P2MoveType = H
+Triggerall = P2StateNo = [120,154]
+Triggerall = P2StateType = S
+Triggerall = var(59) >= 8 || Random < var(59)*100 || fvar(39)
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Trigger1 = var(36) > 3
+
+
+[State -3, ダブルトマホーク]
+Type = ChangeState
+Value = 250
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = !(P2StateType = A || (P2StateNo = [35,44])) && P2StateType != L
+Triggerall = P2BodyDist X = [0,23)
+Triggerall = P2MoveType = H
+Triggerall = P2StateNo = [120,154]
+Triggerall = var(59) >= 8 || Random < var(59)*100 || fvar(39)
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Trigger1 = var(36) > 6
+
+
+[State -3, しゃがみX]
+Type = ChangeState
+Value = 400
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = !(P2StateType = A || (P2StateNo = [35,44])) && P2StateType != L
+Triggerall = P2BodyDist X = [0,23)
+Triggerall = P2MoveType = H
+Triggerall = P2StateNo = [120,154)
+Triggerall = var(59) >= 8 || Random < var(59)*100 || fvar(39)
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Trigger1 = var(36) > 2
+
+
+[State -3, ダブルトマホーク]
+Type = ChangeState
+Value = 250
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = !(P2StateType = A || (P2StateNo = [35,44]))
+Triggerall = MoveGuarded = 1
+Triggerall = (P2StateNo = [5000,5020)) || (P2StateNo = [120,154])
+Triggerall = var(59) >= 8 || Random < var(59)*100 || fvar(39)
+Trigger1 = StateNo = 205 && P2BodyDist X = [0,40)
+Trigger2 = StateNo = 215 && AnimElem = 5, < 0
+Trigger3 = StateNo = 215 && AnimElem = 5, > 0 && (P2BodyDist X = [0,30))
+Trigger4 = StateNo = 225 && P2BodyDist X = [0,40)
+Trigger5 = StateNo = 235 && AnimElem = 10, < 0
+Trigger6 = StateNo = 240 && var(7) && P2BodyDist X = [0,30)
+Trigger7 = StateNo = 400 && P2BodyDist X = [0,40)
+Trigger8 = StateNo = 410 && P2BodyDist X = [0,30)
+Trigger9 = StateNo = 430 && P2BodyDist X = [0,30)
+
+
+[State -3, ビースデストラクションA(MAX時)]
+Type = ChangeState
+Value = 1400
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = P2StateType = S
+Triggerall = StateNo != [1400,1500)
+Triggerall = var(52)
+Triggerall = var(59) >= 8 || Random < var(59)*100 || fvar(39)
+Trigger1 = MoveGuarded = [1,3]
+Trigger1 = var(51)
+Trigger1 = !((P2BodyDist X = [0,23)) && EnemyNear(var(2)),BackEdgeBodyDist < 10) 
+
+
+[State -3, ダークバリヤーA(どこキャン）]
+Type = ChangeState
+Value = 1500
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = !(P2StateType = A || (P2StateNo = [35,44]))
+Triggerall = MoveGuarded = 1
+Triggerall = NumProj = 0
+Triggerall = var(52)
+Triggerall = StateNo != [1500,1600)
+Triggerall = P2StateNo = [150,154)
+Triggerall = var(59) >= 8 || Random < var(59)*100 || fvar(39)
+Triggerall = EnemyNear(var(2)),BackEdgeBodyDist >= 10
+Trigger1 = var(51) && StateNo = [1300,1500)
+Trigger1 = Random%3 = 1
+
+
+[State -3, 烈風拳]
+Type = ChangeState
+Value = 1100
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = !(P2StateType = A || (P2StateNo = [35,44]))
+Triggerall = P2BodyDist X > 100
+Triggerall = MoveGuarded = 1
+Triggerall = NumProj = 0
+Triggerall = P2StateNo = [150,154)
+Triggerall = var(59) >= 8 || Random < var(59)*100 || fvar(39)
+Trigger1 = StateNo = 205
+Trigger2 = StateNo = 215
+Trigger3 = StateNo = 225
+Trigger4 = StateNo = 235 && AnimElem = 10, < 0
+Trigger5 = StateNo = 240
+Trigger6 = StateNo = 250 && AnimElem = 12, < 0
+Trigger7 = StateNo = 400
+Trigger8 = StateNo = 410
+Trigger9 = StateNo = 430
+
+
+[State -3, ダークバリヤーA]
+Type = ChangeState
+Value = 1500
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = P2StateType = C
+Triggerall = MoveGuarded = 1
+Triggerall = P2StateNo = [150,154)
+Triggerall = var(59) >= 8 || Random < var(59)*100 || fvar(39)
+Trigger1 = StateNo = 250 && AnimElem = 12, < 0
+
+
+[State -3, ビースデストラクションA]
+Type = ChangeState
+Value = 1400
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = P2StateType = S
+Triggerall = P2BodyDist X = [0,100]
+Triggerall = MoveGuarded = 1
+Triggerall = P2StateNo = [150,154)
+Triggerall = var(59) >= 8 || Random < var(59)*100 || fvar(39)
+Triggerall = (var(35) = [1,4])
+Trigger1 = StateNo = 215
+Trigger2 = StateNo = 235 && AnimElem = 10, < 0
+Trigger3 = StateNo = 240
+Trigger4 = StateNo = 250 && AnimElem = 12, < 0
+Trigger5 = StateNo = 410
+Trigger6 = StateNo = 430
+
+
+[State -3, ビースデストラクションB]
+Type = ChangeState
+Value = 1450
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = P2StateType = S
+Triggerall = P2BodyDist X = [0,100]
+Triggerall = MoveGuarded = 1
+Triggerall = P2StateNo = [150,154)
+Triggerall = var(59) < 8 
+Triggerall = Random < var(59)*100 || fvar(39)
+Triggerall = var(35) = 5 && var(59) != 11
+Trigger1 = StateNo = 215
+Trigger2 = StateNo = 235 && AnimElem = 10, < 0
+Trigger3 = StateNo = 240
+Trigger4 = StateNo = 250 && AnimElem = 12, < 0
+Trigger5 = StateNo = 410
+Trigger6 = StateNo = 430
+
+
+[State -3, ジェノサイドカッターA(ガード後）]
+Type = ChangeState
+Value = 1300
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = !(P2StateType = A || (P2StateNo = [35,44]))
+Triggerall = P2BodyDist X = [0,30]
+Triggerall = var(59) >= 8 || Random < var(59)*100 || fvar(39)
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = !(var(52) && (P2BodyDist X = [0,23)) && EnemyNear(var(2)),BackEdgeBodyDist < 10)
+Trigger1 = PrevStateNo = [1400,1500)
+Trigger1 = Time = 1
+Trigger1 = var(35) = [1,3]
+
+
+[State -3, ジェノサイドカッターB（ガード後）]
+Type = ChangeState
+Value = 1350
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = !(P2StateType = A || (P2StateNo = [35,44]))
+Triggerall = P2BodyDist X = [0,30]
+Triggerall = var(59) >= 8 || Random < var(59)*100 || fvar(39)
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = !(var(52) && (P2BodyDist X = [0,23)) && EnemyNear(var(2)),BackEdgeBodyDist < 10)
+Trigger1 = PrevStateNo = [1400,1500)
+Trigger1 = Time = 1
+Trigger1 = var(35) = [4,6]
+
+
+[State -3, カイザーウェイブ]
+Type = ChangeState
+Value = 1000
+Triggerall = var(59) || fvar(39)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = !(P2StateType = A || (P2StateNo = [35,44]))
+Triggerall = P2BodyDist X > 200
+Triggerall = var(59) >= 8 || Random < var(59)*100 || fvar(39)
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = var(35) = 10
+Triggerall = Time = 1
+Trigger1 = ProjGuardedTime(1100) = [0,30]
+Trigger2 = ProjGuardedTime(1150) = [0,30]
+
+;==============================================================
+;==============================================================
+;【起き攻め】
+;==============================================================
+;==============================================================
+
+[State -3, MAX発動]
+Type = ChangeState
+Value = 950
+Triggerall = var(59) || fvar(39)
+Triggerall = !fvar(6)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = !var(52)
+Triggerall = Power >= 2000
+Triggerall = var(53)
+Triggerall = Ctrl || StateNo = 1 || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = Random < var(59)*100 || fvar(39)
+Triggerall = P2BodyDist X >= 200
+Trigger1 = P2StateNo = [5050,5110]
+
+
+[State -3, カイザーフェニックス]
+Type = ChangeState
+Value = 3000
+Triggerall = var(59) || fvar(39)
+Triggerall = !fvar(6)
+Triggerall = var(58) = 3
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = P2StateType = L
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = Random < var(59)*100 || fvar(39)
+Triggerall = P2BodyDist X >= 200
+Triggerall = NumProj = 0
+Trigger1 = P2StateNo = 5110
+Trigger2 = P2StateNo = 5120 && Time < 5
+
+
+[State -3, バックステップ(カイザーフェニックス準備用）]
+Type = ChangeState
+Value = 105
+Triggerall = var(59) || fvar(39)
+Triggerall = !fvar(6)
+Triggerall = var(58) = 3
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = P2StateType = L
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = Random < var(59)*100
+Triggerall = P2BodyDist X = [150,200)
+Triggerall = P2StateNo = [5100,5110]
+Trigger1 = Pos X = [-50,50]
+
+
+[State -3, パワー溜め]
+Type = ChangeState
+Value = 980
+Triggerall = var(59)
+Triggerall = !fvar(6)
+Triggerall = !var(52)
+Triggerall = PalNo > 6
+Triggerall = Power < var(57)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = P2StateType = L
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = Random < var(59)*Ceil(100*(1-Power/var(57)))
+Trigger1 = P2BodyDist X > 150
+
+
+[State -3, ダッシュ（裏周り時）]
+Type = ChangeState
+Value = 100
+Ctrl = 0
+Triggerall = var(59) || fvar(39)
+Triggerall = !fvar(6)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = P2StateType = L
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = Facing = EnemyNear(var(2)),Facing
+Triggerall = P2BodyDist X > 15
+Triggerall = Anim = 5 && AnimTime = 0
+Triggerall = Random < var(59)*100 || fvar(39)
+Trigger1 = P2StateNo = [5100,5110]
+Trigger2 = P2StateNo = 5120
+Trigger2 = EnemyNear(var(2)),AnimTime < -5
+
+
+[State -3, 垂直ジャンプ]
+Type = ChangeState
+Value = 41
+Triggerall = var(59) || fvar(39)
+Triggerall = !fvar(6)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = P2StateType = L
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = Random < var(59)*100 || fvar(39)
+Triggerall = P2BodyDist X = [0,30]
+Triggerall = P2StateNo = 5120
+Trigger1 = EnemyNear(var(2)),AnimTime = -15
+Trigger1 = Random%10 = 1
+
+[State -3, 前ジャンプ]
+Type = ChangeState
+Value = 42
+Triggerall = var(59) || fvar(39)
+Triggerall = !fvar(6)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = P2StateType = L
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = Random < var(59)*100 || fvar(39)
+Triggerall = P2BodyDist X = [0,100]
+Triggerall = P2StateNo = 5120
+Trigger1 = EnemyNear(var(2)),AnimTime = -15
+Trigger1 = Random%10 = 1
+
+
+[State -3, 後ジャンプ]
+Type = ChangeState
+Value = 43
+Triggerall = var(59) || fvar(39)
+Triggerall = !fvar(6)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = P2StateType = L
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = Random < var(59)*100 || fvar(39)
+Triggerall = P2BodyDist X = [0,100]
+Triggerall = P2StateNo = 5120
+Triggerall = abs(Pos X) < 120
+Trigger1 = EnemyNear(var(2)),AnimTime = -6
+Trigger1 = Random%10 = 1
+
+
+[State -3, 裏周り用ダッシュ]
+Type = ChangeState
+Value = 100
+Ctrl = 0
+Triggerall = var(59) || fvar(39)
+Triggerall = !fvar(6)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = P2StateType = L
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = Anim != [5,6]
+Triggerall = StateNo != 52
+Triggerall = P2BodyDist X = [30,100]
+Triggerall = Facing != EnemyNear(var(2)),Facing
+Triggerall = EnemyNear(var(2)),Power < 1000
+Triggerall = Random%2 = 1
+Triggerall = Random < var(59)*100 || fvar(39)
+Trigger1 = P2StateNo = [5100,5110]
+
+
+[State -3, 裏周り小ジャンプ]
+Type = ChangeState
+Value = 42
+Triggerall = var(59) || fvar(39)
+Triggerall = !fvar(6)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = P2StateType = L
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = Anim != [5,6]
+Triggerall = StateNo != 52
+Triggerall = P2BodyDist X = [0,30)
+Triggerall = Facing != EnemyNear(var(2)),Facing
+Triggerall = EnemyNear(var(2)),Power < 1000 || BackEdgeBodyDist <= 10
+Triggerall = Random < var(59)*100 || fvar(39)
+Trigger1 = P2StateNo = [5100,5110]
+
+
+[State -3, 前進]
+Type = ChangeState
+Value = 21
+Ctrl = 0
+Triggerall = var(59)
+Triggerall = !fvar(6)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = P2StateType = L
+Triggerall = Ctrl || (StateNo = 930 && AnimTime = 0)
+Triggerall = P2StateNo = [5050,5110]
+Triggerall = Random < var(59)*100
+Trigger1 = P2BodyDist X = [20,50)
+Trigger2 = P2BodyDist X > 50
+Trigger2 = Random%5 = 1
+
+
+[State -3, バックステップ]
+Type = ChangeState
+Value = 105
+Triggerall = var(59) || fvar(39)
+Triggerall = !fvar(6)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = P2StateType = L
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = BackEdgeBodyDist > 80
+Triggerall = P2BodyDist X = [0,80)
+Triggerall = Facing != EnemyNear(var(2)),Facing
+Triggerall = Random%2 = 1
+Triggerall = Random < var(59)*100 || fvar(39)
+Trigger1 = P2StateNo = 5100
+Trigger1 = EnemyNear(var(2)),Time = 1
+Trigger2 = P2StateNo = 5110
+Trigger2 = EnemyNear(var(2)),Time = 1
+Trigger2 = Anim != [5,6]
+Trigger2 = StateNo != 52
+
+
+[State -3, 連続バックステップ]
+Type = ChangeState
+Value = 105
+Triggerall = var(59) || fvar(39)
+Triggerall = !fvar(6)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = P2StateType = L
+Triggerall = Ctrl
+Triggerall = BackEdgeBodyDist > 50
+Triggerall = Facing != EnemyNear(var(2)),Facing
+Triggerall = Random < var(59)*100 || fvar(39)
+Trigger1 = P2StateNo != 5120
+Trigger1 = PrevStateNo = 106
+Trigger1 = P2BodyDist X = [0,150)
+
+
+[State -3, ダッシュ]
+Type = ChangeState
+Value = 100
+Ctrl = 0
+Triggerall = var(59) || fvar(39)
+Triggerall = !fvar(6)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = P2StateType = L
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = Facing != EnemyNear(var(2)),Facing
+Triggerall = P2BodyDist X > 15
+Triggerall = Random < var(59)*100 || fvar(39)
+Trigger1 = P2StateNo = [5100,5120]
+Trigger1 = EnemyNear(var(2)),Time = 1
+Trigger1 = (P2BodyDist X = [0,50)) || Random%10 = 1
+Trigger2 = P2StateNo = 5120
+Trigger2 = EnemyNear(var(2)),AnimTime < -5
+Trigger2 = P2BodyDist X = [0,50)
+
+
+[State -3, しゃがみA（裏周り時）]
+Type = ChangeState
+Value = 420
+Triggerall = var(59) || fvar(39)
+Triggerall = !fvar(6)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = P2StateType = L
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = Facing = EnemyNear(var(2)),Facing
+Triggerall = P2BodyDist X = [0,20)
+Triggerall = Random < var(59)*100 || fvar(39)
+Trigger1 = P2StateNo = 5120
+Trigger1 = EnemyNear(var(2)),AnimTime = -1
+
+
+[State -3, しゃがみA]
+Type = ChangeState
+Value = 420
+Triggerall = var(59) || fvar(39)
+Triggerall = !fvar(6)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = P2StateType = L
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = P2BodyDist X = [0,20)
+Triggerall = Random < var(59)*100 || fvar(39)
+Trigger1 = P2StateNo = 5120
+Trigger1 = EnemyNear(var(2)),AnimTime = -1
+
+
+[State -3, カイザーウェイブ]
+Type = ChangeState
+Value = 1000
+Triggerall = var(59) || fvar(39)
+Triggerall = !fvar(6)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = P2StateType = L
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = P2BodyDist X > 150
+Triggerall = Random < var(59)*100 || fvar(39)
+Triggerall = NumProj = 0
+Trigger1 = P2StateNo = (5000,5110]
+Trigger1 = EnemyNear(var(2)),Time = 1
+Trigger1 = Random%5 = 1
+
+
+[State -3, 烈風拳X]
+Type = ChangeState
+Value = 1100
+Triggerall = var(59) || fvar(39)
+Triggerall = !fvar(6)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = P2StateType = L
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = Random < var(59)*100 || fvar(39)
+Triggerall = P2Dist X = [150,200]
+Triggerall = NumProj = 0
+Triggerall = EnemyNear(var(2)),Vel X = 0
+Trigger1 = P2StateNo = 5120
+Trigger1 = EnemyNear(var(2)),AnimTime = -Ceil(14+(P2Dist X - 60)/4)
+Trigger2 = Ceil(14+(P2Dist X - 60)/4) > -var(17)
+Trigger2 = P2StateNo = 5120
+Trigger2 = EnemyNear(var(2)),Time = 1
+
+
+[State -3, 烈風拳Y]
+Type = ChangeState
+Value = 1150
+Triggerall = var(59) || fvar(39)
+Triggerall = !fvar(6)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = P2StateType = L
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = Random < var(59)*100 || fvar(39)
+Triggerall = P2Dist X > 200
+Triggerall = NumProj = 0
+Triggerall = EnemyNear(var(2)),Vel X = 0
+Trigger1 = P2StateNo = 5120
+Trigger1 = EnemyNear(var(2)),AnimTime = -Ceil(14+(P2Dist X - 60)/7)
+Trigger2 = Ceil(14+(P2Dist X - 60)/7) > -var(17)
+Trigger2 = P2StateNo = 5120
+Trigger2 = EnemyNear(var(2)),Time = 1
+
+
+[State -3, しゃがみB]
+Type = ChangeState
+Value = 430
+Triggerall = (var(59) && !fvar(34)) || fvar(39)
+Triggerall = !fvar(6)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = P2StateType = L
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = Random < var(59)*100 || fvar(39)
+Triggerall = var(35) = [1,3]
+Triggerall = P2BodyDist X = [20,92]
+Trigger1 = P2StateNo = 5120
+Trigger1 = EnemyNear(var(2)),AnimTime = -11
+
+
+;==============================================================
+;==============================================================
+;【移動】
+;==============================================================
+;==============================================================
+
+
+[State -3, ダッシュ]
+Type = ChangeState
+Value = 100
+Ctrl = 0
+Triggerall = var(59)
+Triggerall = !fvar(6)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = P2MoveType = I
+Triggerall = P2StateType != L
+Triggerall = P2StateNo = [0,200)
+Triggerall = P2BodyDist X > 100
+Triggerall = EnemyNear(var(2)),Vel X <= 0
+Triggerall = !(EnemyNear(var(2)),NumProj > 0)
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = !InGuardDist
+Trigger1 = Random%300 = 1
+Trigger2 = NumProjID(1100) = 1
+Trigger2 = P2BodyDist X > 200
+Trigger3 = var(52)
+
+
+[State -3, ダッシュ]
+Type = ChangeState
+Value = 100
+Ctrl = 0
+Triggerall = var(59)
+Triggerall = !fvar(6)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = P2MoveType = H
+Triggerall = P2StateType != L
+Triggerall = P2StateType = A
+Triggerall = !EnemyNear(var(2)),Ctrl
+Triggerall = !(var(44) || P2StateNo = 1053 || P2StateNo = 1326 || P2StateNo = 1431)
+Triggerall = P2BodyDist X > 20
+Triggerall = EnemyNear(var(2)),Vel X <= 0
+Triggerall = !(EnemyNear(var(2)),NumProj > 0)
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = !InGuardDist
+Trigger1 = Random < var(59)*100
+
+
+[State -3, 前進]
+Type = ChangeState
+Value = 21
+Ctrl = 0
+Triggerall = var(59)
+Triggerall = !fvar(6)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = !(EnemyNear(var(2)),NumProj > 0)
+Triggerall = !InGuardDist
+Triggerall = P2MoveType != A || P2BodyDist X > 120
+Triggerall = !(var(44) || P2StateNo = 1053 || P2StateNo = 1326 || P2StateNo = 1431)
+Triggerall = Ctrl || (StateNo = 930 && AnimTime = 0)
+Trigger1 = Random%10 = 1
+Trigger2 = PrevStateNo = [1100,1200)
+
+
+[State -3, 後退]
+Type = ChangeState
+Value = 22
+Ctrl = 0
+Triggerall = var(59)
+Triggerall = !fvar(6)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = !(EnemyNear(var(2)),NumProj > 0)
+Triggerall = !InGuardDist
+Triggerall = P2MoveType != A || P2BodyDist X > 200
+Triggerall = !(var(44) || P2StateNo = 1053 || P2StateNo = 1326 || P2StateNo = 1431)
+Triggerall = Ctrl || (StateNo = 930 && AnimTime = 0)
+Trigger1 = Random%20 = 1
+Trigger1 = PrevStateNo != [1100,1200)
+
+
+[State -3, 前ジャンプ]
+Type = ChangeState
+Value = 42
+Triggerall = var(59)
+Triggerall = !fvar(6)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = P2MoveType = I
+Triggerall = P2StateType != L
+Triggerall = !(EnemyNear(var(2)),NumProj > 0)
+Triggerall = !(var(44) || P2StateNo = 1053 || P2StateNo = 1326 || P2StateNo = 1431)
+Triggerall = !InGuardDist
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = BackEdgeBodyDist > 20
+Triggerall = P2BodyDist X = [120,200]
+Trigger1 = Random%300 = 1
+
+
+;==============================================================
+;==============================================================
+;【立ち回り（タッグ専用）敵、パートナーともに前方にいる時】
+;==============================================================
+;==============================================================
+
+;【相手が一人】
+
+[State -3, MAX発動]
+Type = ChangeState
+Value = 950
+Triggerall = NumEnemy = 1 && NumPartner = 1
+Triggerall = Partner,Life > 0
+Triggerall = var(59)
+Triggerall = !var(52)
+Triggerall = Power >= 2000 && var(53)
+Triggerall = fvar(6) != 3
+Triggerall = StateType != A
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = !InGuardDist
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = Random < var(59)*100
+Triggerall = P2BodyDist X > 130
+Trigger1 = Facing = 1
+Trigger1 = Pos X < Partner,Pos X && Partner,Pos X < Enemy,Pos X
+Trigger2 = Facing = -1
+Trigger2 = Pos X > Partner,Pos X && Partner,Pos X > Enemy,Pos X
+
+
+[State -3, カイザーフェニックス]
+Type = ChangeState
+Value = 3000
+Triggerall = NumEnemy = 1 && NumPartner = 1
+Triggerall = Partner,Life > 0
+Triggerall = var(59)
+Triggerall = var(58) = 3
+Triggerall = fvar(6) != 3
+Triggerall = StateType != A
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = !(EnemyNear(var(2)),HitDefAttr = SCA,AT)
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = Random < var(59)*100
+Triggerall = P2BodyDist X > 100
+Trigger1 = Facing = 1
+Trigger1 = Pos X < Partner,Pos X && Partner,Pos X < Enemy,Pos X
+Trigger2 = Facing = -1
+Trigger2 = Pos X > Partner,Pos X && Partner,Pos X > Enemy,Pos X
+
+
+
+[State -3, バックステップ]
+Type = ChangeState
+Value = 105
+Triggerall = NumEnemy = 1 && NumPartner = 1
+Triggerall = Partner,Life > 0
+Triggerall = var(59)
+Triggerall = fvar(6) != 3
+Triggerall = StateType != A
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = !InGuardDist
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = Random < var(59)*100
+Triggerall = P2BodyDist X < 100 || (var(53) && Power >= 2000 && P2BodyDist X < 130)
+Triggerall = BackEdgeBodyDist > 50
+Trigger1 = Facing = 1
+Trigger1 = Pos X < Partner,Pos X && Partner,Pos X < Enemy,Pos X
+Trigger2 = Facing = -1
+Trigger2 = Pos X > Partner,Pos X && Partner,Pos X > Enemy,Pos X
+
+
+[State -3, 烈風拳X]
+Type = ChangeState
+Value = 1100
+Triggerall = NumEnemy = 1 && NumPartner = 1
+Triggerall = Partner,Life > 0
+Triggerall = var(59)
+Triggerall = fvar(6) != 3
+Triggerall = StateType != A
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = !InGuardDist
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = Random < var(59)*50
+Triggerall = var(35) = [1,2]
+Triggerall = P2StateType != A
+Triggerall = NumProj = 0
+Trigger1 = Facing = 1
+Trigger1 = Pos X < Partner,Pos X && Partner,Pos X < Enemy,Pos X
+Trigger2 = Facing = -1
+Trigger2 = Pos X > Partner,Pos X && Partner,Pos X > Enemy,Pos X
+
+
+[State -3, 烈風拳Y]
+Type = ChangeState
+Value = 1150
+Triggerall = NumEnemy = 1 && NumPartner = 1
+Triggerall = Partner,Life > 0
+Triggerall = var(59)
+Triggerall = fvar(6) != 3
+Triggerall = StateType != A
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = !InGuardDist
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = Random < var(59)*50
+Triggerall = var(35) = [3,5]
+Triggerall = P2StateType != A
+Triggerall = NumProj = 0
+Trigger1 = Facing = 1
+Trigger1 = Pos X < Partner,Pos X && Partner,Pos X < Enemy,Pos X
+Trigger2 = Facing = -1
+Trigger2 = Pos X > Partner,Pos X && Partner,Pos X > Enemy,Pos X
+
+
+[State -3, カイザーウェイブ]
+Type = ChangeState
+Value = 1000
+Triggerall = NumEnemy = 1 && NumPartner = 1
+Triggerall = Partner,Life > 0
+Triggerall = var(59)
+Triggerall = fvar(6) != 3
+Triggerall = StateType != A
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = !InGuardDist
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = Random < var(59)*50
+Triggerall = var(35) > 5
+Triggerall = P2BodyDist X > 50
+Triggerall = P2StateType != A || P2BodyDist Y < -100
+Triggerall = NumProj = 0
+Trigger1 = Facing = 1
+Trigger1 = Pos X < Partner,Pos X && Partner,Pos X < Enemy,Pos X
+Trigger2 = Facing = -1
+Trigger2 = Pos X > Partner,Pos X && Partner,Pos X > Enemy,Pos X
+
+
+;【相手が2人（1人戦闘不能）】
+
+
+[State -3, MAX発動]
+Type = ChangeState
+Value = 950
+Triggerall = NumEnemy >= 2 && NumPartner = 1
+Triggerall = Enemy(0),Life = 0 || Enemy(1),Life = 0
+Triggerall = Partner,Life > 0
+Triggerall = var(59)
+Triggerall = !var(52)
+Triggerall = Power >= 2000 && var(53)
+Triggerall = fvar(6) != 3
+Triggerall = StateType != A
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = !InGuardDist
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = Random < var(59)*100
+Triggerall = P2BodyDist X > 130
+Trigger1 = Facing = 1
+Trigger1 = Pos X < Partner,Pos X && Partner,Pos X < Enemy,Pos X
+Trigger2 = Facing = -1
+Trigger2 = Pos X > Partner,Pos X && Partner,Pos X > Enemy,Pos X
+
+
+[State -3, カイザーフェニックス]
+Type = ChangeState
+Value = 3000
+Triggerall = NumEnemy >= 2 && NumPartner = 1
+Triggerall = Enemy(0),Life = 0 || Enemy(1),Life = 0
+Triggerall = Partner,Life > 0
+Triggerall = var(59)
+Triggerall = var(58) = 3
+Triggerall = fvar(6) != 3
+Triggerall = StateType != A
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = !(EnemyNear(var(2)),HitDefAttr = SCA,AT)
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = Random < var(59)*100
+Triggerall = P2BodyDist X > 100
+Triggerall = NumProj = 0
+Trigger1 = Facing = 1
+Trigger1 = Pos X < Partner,Pos X && Partner,Pos X < Enemy,Pos X
+Trigger2 = Facing = -1
+Trigger2 = Pos X > Partner,Pos X && Partner,Pos X > Enemy,Pos X
+
+
+[State -3, バックステップ]
+Type = ChangeState
+Value = 105
+Triggerall = NumEnemy >= 2 && NumPartner = 1
+Triggerall = Enemy(0),Life = 0 || Enemy(1),Life = 0
+Triggerall = Partner,Life > 0
+Triggerall = var(59)
+Triggerall = fvar(6) != 3
+Triggerall = StateType != A
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = !InGuardDist
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = Random < var(59)*100
+Triggerall = P2BodyDist X < 100 || (var(53) && Power >= 2000 && P2BodyDist X < 130)
+Triggerall = BackEdgeBodyDist > 50
+Trigger1 = Facing = 1
+Trigger1 = Pos X < Partner,Pos X && Partner,Pos X < Enemy,Pos X
+Trigger2 = Facing = -1
+Trigger2 = Pos X > Partner,Pos X && Partner,Pos X > Enemy,Pos X
+
+
+[State -3, 烈風拳X]
+Type = ChangeState
+Value = 1100
+Triggerall = NumEnemy >= 2 && NumPartner = 1
+Triggerall = Enemy(0),Life = 0 || Enemy(1),Life = 0
+Triggerall = Partner,Life > 0
+Triggerall = var(59)
+Triggerall = fvar(6) != 3
+Triggerall = StateType != A
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = !InGuardDist
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = Random < var(59)*50
+Triggerall = var(35) = [1,2]
+Triggerall = P2StateType != A
+Triggerall = NumProj = 0
+Trigger1 = Facing = 1
+Trigger1 = Pos X < Partner,Pos X && Partner,Pos X < Enemy,Pos X
+Trigger2 = Facing = -1
+Trigger2 = Pos X > Partner,Pos X && Partner,Pos X > Enemy,Pos X
+
+
+[State -3, 烈風拳Y]
+Type = ChangeState
+Value = 1150
+Triggerall = NumEnemy >= 2 && NumPartner = 1
+Triggerall = Enemy(0),Life = 0 || Enemy(1),Life = 0
+Triggerall = Partner,Life > 0
+Triggerall = var(59)
+Triggerall = fvar(6) != 3
+Triggerall = StateType != A
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = !InGuardDist
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = Random < var(59)*50
+Triggerall = var(35) = [3,5]
+Triggerall = P2StateType != A
+Triggerall = NumProj = 0
+Trigger1 = Facing = 1
+Trigger1 = Pos X < Partner,Pos X && Partner,Pos X < Enemy,Pos X
+Trigger2 = Facing = -1
+Trigger2 = Pos X > Partner,Pos X && Partner,Pos X > Enemy,Pos X
+
+
+[State -3, カイザーウェイブ]
+Type = ChangeState
+Value = 1000
+Triggerall = NumEnemy >= 2 && NumPartner = 1
+Triggerall = Enemy(0),Life = 0 || Enemy(1),Life = 0
+Triggerall = Partner,Life > 0
+Triggerall = var(59)
+Triggerall = fvar(6) != 3
+Triggerall = StateType != A
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = !InGuardDist
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = Random < var(59)*50
+Triggerall = var(35) > 5
+Triggerall = P2BodyDist X > 50
+Triggerall = P2StateType != A || P2BodyDist Y < -100
+Triggerall = NumProj = 0
+Trigger1 = Facing = 1
+Trigger1 = Pos X < Partner,Pos X && Partner,Pos X < Enemy,Pos X
+Trigger2 = Facing = -1
+Trigger2 = Pos X > Partner,Pos X && Partner,Pos X > Enemy,Pos X
+
+
+;【相手が2人（両者生存）】
+
+
+[State -3, MAX発動]
+Type = ChangeState
+Value = 950
+Triggerall = NumEnemy >= 2 && NumPartner = 1
+Triggerall = !(Enemy(0),Life = 0 || Enemy(1),Life = 0)
+Triggerall = Partner,Life > 0
+Triggerall = var(59)
+Triggerall = !var(52)
+Triggerall = Power >= 2000 && var(53)
+Triggerall = fvar(6) != 3
+Triggerall = StateType != A
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = !InGuardDist
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = Random < var(59)*100
+Triggerall = P2BodyDist X > 130
+Trigger1 = Facing = 1
+Trigger1 = Pos X < Partner,Pos X
+Trigger1 = Partner,Pos X < Enemy(0),Pos X
+Trigger1 = Partner,Pos X < Enemy(1),Pos X
+Trigger2 = Facing = -1
+Trigger2 = Pos X > Partner,Pos X
+Trigger2 = Partner,Pos X > Enemy(0),Pos X
+Trigger2 = Partner,Pos X > Enemy(1),Pos X
+
+
+[State -3, カイザーフェニックス]
+Type = ChangeState
+Value = 3000
+Triggerall = NumEnemy >= 2 && NumPartner = 1
+Triggerall = !(Enemy(0),Life = 0 || Enemy(1),Life = 0)
+Triggerall = Partner,Life > 0
+Triggerall = var(59)
+Triggerall = var(58) = 3
+Triggerall = fvar(6) != 3
+Triggerall = StateType != A
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = !(EnemyNear(var(2)),HitDefAttr = SCA,AT)
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = Random < var(59)*100
+Triggerall = P2BodyDist X > 100
+Triggerall = NumProj = 0
+Trigger1 = Facing = 1
+Trigger1 = Pos X < Partner,Pos X
+Trigger1 = Partner,Pos X < Enemy(0),Pos X
+Trigger1 = Partner,Pos X < Enemy(1),Pos X
+Trigger2 = Facing = -1
+Trigger2 = Pos X > Partner,Pos X
+Trigger2 = Partner,Pos X > Enemy(0),Pos X
+Trigger2 = Partner,Pos X > Enemy(1),Pos X
+
+
+[State -3, バックステップ]
+Type = ChangeState
+Value = 105
+Triggerall = NumEnemy >= 2 && NumPartner = 1
+Triggerall = !(Enemy(0),Life = 0 || Enemy(1),Life = 0)
+Triggerall = Partner,Life > 0
+Triggerall = var(59)
+Triggerall = fvar(6) != 3
+Triggerall = StateType != A
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = !InGuardDist
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = Random < var(59)*100
+Triggerall = P2BodyDist X < 100 || (var(53) && Power >= 2000 && P2BodyDist X < 130)
+Triggerall = BackEdgeBodyDist > 50
+Trigger1 = Facing = 1
+Trigger1 = Pos X < Partner,Pos X
+Trigger1 = Partner,Pos X < Enemy(0),Pos X
+Trigger1 = Partner,Pos X < Enemy(1),Pos X
+Trigger2 = Facing = -1
+Trigger2 = Pos X > Partner,Pos X
+Trigger2 = Partner,Pos X > Enemy(0),Pos X
+Trigger2 = Partner,Pos X > Enemy(1),Pos X
+
+
+[State -3, 烈風拳X]
+Type = ChangeState
+Value = 1100
+Triggerall = NumEnemy >= 2 && NumPartner = 1
+Triggerall = !(Enemy(0),Life = 0 || Enemy(1),Life = 0)
+Triggerall = Partner,Life > 0
+Triggerall = var(59)
+Triggerall = fvar(6) != 3
+Triggerall = StateType != A
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = !InGuardDist
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = Random < var(59)*50
+Triggerall = var(35) = [1,2]
+Triggerall = P2StateType != A
+Triggerall = NumProj = 0
+Trigger1 = Facing = 1
+Trigger1 = Pos X < Partner,Pos X
+Trigger1 = Partner,Pos X < Enemy(0),Pos X
+Trigger1 = Partner,Pos X < Enemy(1),Pos X
+Trigger2 = Facing = -1
+Trigger2 = Pos X > Partner,Pos X
+Trigger2 = Partner,Pos X > Enemy(0),Pos X
+Trigger2 = Partner,Pos X > Enemy(1),Pos X
+
+
+[State -3, 烈風拳Y]
+Type = ChangeState
+Value = 1150
+Triggerall = NumEnemy >= 2 && NumPartner = 1
+Triggerall = !(Enemy(0),Life = 0 || Enemy(1),Life = 0)
+Triggerall = Partner,Life > 0
+Triggerall = var(59)
+Triggerall = fvar(6) != 3
+Triggerall = StateType != A
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = !InGuardDist
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = Random < var(59)*50
+Triggerall = var(35) = [3,5]
+Triggerall = P2StateType != A
+Triggerall = NumProj = 0
+Trigger1 = Facing = 1
+Trigger1 = Pos X < Partner,Pos X
+Trigger1 = Partner,Pos X < Enemy(0),Pos X
+Trigger1 = Partner,Pos X < Enemy(1),Pos X
+Trigger2 = Facing = -1
+Trigger2 = Pos X > Partner,Pos X
+Trigger2 = Partner,Pos X > Enemy(0),Pos X
+Trigger2 = Partner,Pos X > Enemy(1),Pos X
+
+
+[State -3, カイザーウェイブ]
+Type = ChangeState
+Value = 1000
+Triggerall = NumEnemy >= 2 && NumPartner = 1
+Triggerall = !(Enemy(0),Life = 0 || Enemy(1),Life = 0)
+Triggerall = Partner,Life > 0
+Triggerall = var(59)
+Triggerall = fvar(6) != 3
+Triggerall = StateType != A
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = !InGuardDist
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = Random < var(59)*50
+Triggerall = var(35) > 5
+Triggerall = P2BodyDist X > 50
+Triggerall = P2StateType != A || P2BodyDist Y < -100
+Triggerall = NumProj = 0
+Trigger1 = Facing = 1
+Trigger1 = Pos X < Partner,Pos X
+Trigger1 = Partner,Pos X < Enemy(0),Pos X
+Trigger1 = Partner,Pos X < Enemy(1),Pos X
+Trigger2 = Facing = -1
+Trigger2 = Pos X > Partner,Pos X
+Trigger2 = Partner,Pos X > Enemy(0),Pos X
+Trigger2 = Partner,Pos X > Enemy(1),Pos X
+
+
+;【相手が2人（挟み撃ち時）】
+
+[State -3, 白羅滅生]
+Type = ChangeState
+Value = 2800
+Triggerall = NumEnemy >= 2
+Triggerall = !(Enemy(0),Life = 0 || Enemy(1),Life = 0)
+Triggerall = var(59)
+Triggerall = PalNo > 6
+Triggerall = var(58)
+Triggerall = fvar(6) != 3
+Triggerall = StateType != A
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = Random < var(59)*10
+Trigger1 = Enemy(0),Pos X > Pos X && Pos X > Enemy(1),Pos X 
+Trigger2 = Enemy(1),Pos X > Pos X && Pos X > Enemy(0),Pos X
+
+
+;==============================================================
+;==============================================================
+;【その他立ち回り】
+;==============================================================
+;==============================================================
+
+
+[State -3, カイザーフェニックス]
+Type = ChangeState
+Value = 3000
+Triggerall = var(59)
+Triggerall = !fvar(6)
+Triggerall = var(58) = 3
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = !(P2StateType = A || (P2StateNo = [35,44]))
+Triggerall = P2StateType != L
+Triggerall = P2MoveType = I
+Triggerall = !((EnemyNear(var(2)),NumProj > 0 || var(33)) && (InGuardDist || var(34)))
+Triggerall = !(InGuardDist || var(34))
+Triggerall = NumProj = 0
+Triggerall = P2BodyDist X > 220
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Trigger1 = EnemyNear(var(2)),Vel X <= 0
+Trigger1 = Random < var(59)*50
+
+
+[State -3, パワー溜め]
+Type = ChangeState
+Value = 980
+Triggerall = var(59)
+Triggerall = !fvar(6)
+Triggerall = !var(52)
+Triggerall = PalNo > 6
+Triggerall = Power < var(57)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = P2StateType != L
+Triggerall = P2MoveType = I
+Triggerall = P2StateNo = [0,200)
+Triggerall = EnemyNear(var(2)),Vel X <= 0
+Triggerall = !((EnemyNear(var(2)),NumProj > 0 || var(33)) && (InGuardDist || var(34)))
+Triggerall = !(InGuardDist || var(34))
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = Random < var(59)*Ceil(100*(1-Power/var(57)))
+Trigger1 = P2BodyDist X > 200
+
+
+[State -3, MAX発動]
+Type = ChangeState
+Value = 950
+Triggerall = var(59)
+Triggerall = !fvar(6)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = !var(52) && Power >= 2000
+Triggerall = StateType != A
+Triggerall = P2BodyDist X > 200
+Triggerall = P2MoveType = I
+Triggerall = P2StateNo = [0,200)
+Triggerall = EnemyNear(var(2)),Vel X <= 0
+Triggerall = !((EnemyNear(var(2)),NumProj > 0 || var(33)) && (InGuardDist || var(34)))
+Triggerall = !(InGuardDist || var(34))
+Triggerall = P2Life > 300
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = NumPartner = 0
+Triggerall = Random < var(59)*IfElse(Power >= 3000,100,10)*Power/var(57)
+Trigger1 = (100*Life/LifeMax) < 40
+
+
+[State -3, しゃがみA（隙付き）]
+Type = ChangeState
+Value = 420
+Triggerall = var(59)
+Triggerall = fvar(6) != [2,3]
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = !(P2StateType = A || (P2StateNo = [35,44]))
+Triggerall = P2StateType != L
+Triggerall = P2MoveType = A
+Triggerall = !((EnemyNear(var(2)),NumProj > 0 || var(33)) && (InGuardDist || var(34)))
+Triggerall = (EnemyNear(var(2)),Time > 20 || (EnemyNear(var(2)),AnimTime = [-10,-5]))
+Triggerall = !(EnemyNear(var(2)),HitDefAttr = SCA,AT)
+Triggerall = P2BodyDist X = [-5,25]
+Triggerall = P2StateNo < 2000
+Triggerall = Ctrl || (StateNo = [21,22])
+Triggerall = EnemyNear(var(2)),PrevStateNo != 5120
+Trigger1 = Random < var(59)*30
+Trigger2 = PrevStateNo = [900,915]
+
+
+[State -3, Y投げ]
+Type = ChangeState
+Value = 800
+Triggerall = var(59)
+Triggerall = fvar(6) != [2,3]
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = !(P2StateType = A || (P2StateNo = [35,44]))
+Triggerall = P2StateType != L
+Triggerall = P2MoveType = I || (P2MoveType = A && P2StateNo < 1000)
+Triggerall = !(EnemyNear(var(2)),HitDefAttr = SCA,AT)
+Triggerall = P2BodyDist X = [-5,18]
+Triggerall = StateNo != [100,101]
+Triggerall = P2StateNo < 2000
+Triggerall = Ctrl || (StateNo = [21,22])
+Triggerall = (Facing = 1 && Pos X > 0) || (Facing = -1 && Pos X <= 0) 
+Triggerall = !((EnemyNear(var(2)),PrevStateNo = [5100,5210]) && EnemyNear(var(2)),Time <= 12)
+Triggerall = EnemyNear(var(2)),PrevStateNo != 5120
+Trigger1 = Random < var(59)*30 || var(59) >= 10
+Trigger1 = P2StateNo < 1000
+Trigger2 = PrevStateNo = 5201
+Trigger3 = PrevStateNo = [900,915]
+
+
+[State -3, B投げ]
+Type = ChangeState
+Value = 850
+Triggerall = var(59)
+Triggerall = fvar(6) != [2,3]
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = !(P2StateType = A || (P2StateNo = [35,44]))
+Triggerall = P2StateType != L
+Triggerall = P2MoveType = I || (P2MoveType = A && P2StateNo < 1000)
+Triggerall = !(EnemyNear(var(2)),HitDefAttr = SCA,AT)
+Triggerall = P2BodyDist X = [-5,18]
+Triggerall = StateNo != [100,101]
+Triggerall = P2StateNo < 2000
+Triggerall = Ctrl || (StateNo = [21,22])
+Triggerall = (Facing = 1 && Pos X <= 0) || (Facing = -1 && Pos X > 0)
+Triggerall = !((EnemyNear(var(2)),PrevStateNo = [5100,5210]) && EnemyNear(var(2)),Time <= 12)
+Triggerall = EnemyNear(var(2)),PrevStateNo != 5120
+Trigger1 = Random < var(59)*30 || var(59) >= 10
+Trigger1 = P2StateNo < 1000
+Trigger2 = PrevStateNo = 5201
+Trigger3 = PrevStateNo = [900,915]
+
+
+[State -3, カイザーウェイブ]
+Type = ChangeState
+Value = 1000
+Triggerall = var(59)
+Triggerall = !fvar(6)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = !(P2StateType = A || (P2StateNo = [35,44]))
+Triggerall = P2StateType != L
+Triggerall = P2MoveType = I
+Triggerall = !((EnemyNear(var(2)),NumProj > 0 || var(33)) && (InGuardDist || var(34)))
+Triggerall = !(InGuardDist || var(34))
+Triggerall = NumProj = 0
+Triggerall = P2BodyDist X > 180
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Trigger1 = EnemyNear(var(2)),Vel X <= 0 || P2StateNo < 600
+Trigger1 = Random < var(59)*30
+Trigger1 = Random%3 = 1
+
+
+[State -3, バニシングラッシュ]
+Type = ChangeState
+Value = 1800
+Triggerall = var(59)
+Triggerall = PalNo > 6
+Triggerall = !fvar(6)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = !(P2StateType = A || (P2StateNo = [35,44]))
+Triggerall = P2StateType != L
+Triggerall = P2MoveType = I
+Triggerall = !(InGuardDist || var(34))
+Triggerall = !(EnemyNear(var(2)),NumProj > 0 || var(33))
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = Random < var(59)*30
+Triggerall = P2BodyDist X = [30,250]
+Trigger1 = Random%2 = 1
+Trigger1 = P2MoveType = I
+Trigger1 = EnemyNear(var(2)),Vel X <= 0 || P2StateNo < 600
+Trigger1 = var(35) <= 4
+
+
+[State -3, ビースデストラクションA]
+Type = ChangeState
+Value = 1400
+Triggerall = var(59)
+Triggerall = !fvar(6)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = P2StateType = S
+Triggerall = P2StateType != L
+Triggerall = P2MoveType = I
+Triggerall = !((EnemyNear(var(2)),NumProj > 0 || var(33)) && (InGuardDist || var(34)))
+Triggerall = !(InGuardDist || var(34))
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = Random < var(59)*30
+Triggerall = P2BodyDist X = [30,150]
+Trigger1 = Random%10 = 1
+Trigger1 = P2MoveType = I
+Trigger1 = EnemyNear(var(2)),Vel X <= 0 || P2StateNo < 600
+Trigger1 = var(35) <= 8 || var(59) = 11
+
+
+[State -3, ビースデストラクションB]
+Type = ChangeState
+Value = 1450
+Triggerall = var(59)
+Triggerall = !fvar(6)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = P2StateType = S
+Triggerall = P2StateType != L
+Triggerall = P2MoveType = I
+Triggerall = !((EnemyNear(var(2)),NumProj > 0 || var(33)) && (InGuardDist || var(34)))
+Triggerall = !(InGuardDist || var(34))
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = var(59) < 8
+Triggerall = Random < var(59)*30
+Triggerall = P2BodyDist X = [30,150]
+Trigger1 = Random%10 = 1
+Trigger1 = P2MoveType = I
+Trigger1 = EnemyNear(var(2)),Vel X <= 0 || P2StateNo < 600
+Trigger1 = var(35) > 8 && var(59) != 11
+
+
+[State -3, ジェノサイドカッターA]
+Type = ChangeState
+Value = 1300
+Triggerall = var(59)
+Triggerall = !fvar(6)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = P2StateType != L
+Triggerall = !(P2StateType = A || (P2StateNo = [35,44]))
+Triggerall = !((EnemyNear(var(2)),NumProj > 0 || var(33)) && (InGuardDist || var(34)))
+Triggerall = !(InGuardDist || var(34))
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = Random < var(59)*30
+Triggerall = P2BodyDist X = [0,120]
+Trigger1 = Random%10 = 1
+Trigger1 = P2MoveType = I
+Trigger1 = EnemyNear(var(2)),Vel X <= 0 || P2StateNo < 600
+Trigger1 = var(35) <= 5
+
+
+[State -3, ジェノサイドカッターB]
+Type = ChangeState
+Value = 1350
+Triggerall = var(59)
+Triggerall = !fvar(6)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = P2StateType != L
+Triggerall = !(P2StateType = A || (P2StateNo = [35,44]))
+Triggerall = !((EnemyNear(var(2)),NumProj > 0 || var(33)) && (InGuardDist || var(34)))
+Triggerall = !(InGuardDist || var(34))
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = Random < var(59)*30
+Triggerall = P2BodyDist X = [0,120]
+Trigger1 = Random%10 = 1
+Trigger1 = P2MoveType = I
+Trigger1 = EnemyNear(var(2)),Vel X <= 0 || P2StateNo < 600
+Trigger1 = var(35) > 5
+
+
+[State -3, 烈風拳X]
+Type = ChangeState
+Value = 1100
+Triggerall = var(59)
+Triggerall = !fvar(6)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = !(P2StateType = A || (P2StateNo = [35,44]))
+Triggerall = P2StateType != L
+Triggerall = !(InGuardDist || var(34))
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = NumProj = 0
+Triggerall = !((EnemyNear(var(2)),NumProj > 0 || var(33)) && (InGuardDist || var(34)))
+Triggerall = Random < var(59)*30
+Triggerall = P2BodyDist X > 150
+Triggerall = var(35) <= 5
+Trigger1 = Random%2 = 1
+Trigger1 = P2MoveType = I
+Trigger1 = EnemyNear(var(2)),Vel X <= 0 || P2StateNo < 600
+Trigger2 = P2MoveType = A
+Trigger2 = EnemyNear(var(2)),Time > 20
+Trigger2 = P2BodyDist X - EnemyNear(var(2)),Vel X*11 > 100
+
+
+[State -3, 烈風拳Y]
+Type = ChangeState
+Value = 1150
+Triggerall = var(59)
+Triggerall = !fvar(6)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = !(P2StateType = A || (P2StateNo = [35,44]))
+Triggerall = P2StateType != L
+Triggerall = !(InGuardDist || var(34))
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101]) || (StateNo = 930 && AnimTime = 0)
+Triggerall = NumProj = 0
+Triggerall = !((EnemyNear(var(2)),NumProj > 0 || var(33)) && (InGuardDist || var(34)))
+Triggerall = Random < var(59)*30
+Triggerall = P2BodyDist X > 200
+Triggerall = var(35) > 5
+Trigger1 = Random%2 = 1
+Trigger1 = P2MoveType = I
+Trigger1 = EnemyNear(var(2)),Vel X <= 0 || P2StateNo < 600
+Trigger2 = P2MoveType = A
+Trigger2 = EnemyNear(var(2)),Time > 20
+Trigger2 = P2BodyDist X - EnemyNear(var(2)),Vel X*11 > 100
+
+
+[State -3, しゃがみA]
+Type = ChangeState
+Value = 420
+Triggerall = var(59)
+Triggerall = !fvar(6)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = P2StateType = S
+Triggerall = P2StateType != L
+Triggerall = !((EnemyNear(var(2)),NumProj > 0 || var(33)) && (InGuardDist || var(34)))
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101])
+Triggerall = !(InGuardDist || var(34))
+Triggerall = P2BodyDist X = [0,25]
+Triggerall = Random < var(59)*100
+Trigger1 = P2MoveType = I
+Trigger1 = EnemyNear(var(2)),Vel X <= 0 || P2StateNo < 600
+
+
+[State -3, しゃがみX]
+Type = ChangeState
+Value = 400
+Triggerall = var(59)
+Triggerall = !fvar(6)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = P2StateType != A
+Triggerall = P2StateType != L
+Triggerall = !((EnemyNear(var(2)),NumProj > 0 || var(33)) && (InGuardDist || var(34)))
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101])
+Triggerall = !(InGuardDist || var(34))
+Triggerall = P2BodyDist X = [0,35]
+Triggerall = Random < var(59)*100
+Trigger1 = P2MoveType = I
+Trigger1 = EnemyNear(var(2)),Vel X <= 0 || P2StateNo < 600
+
+
+[State -3, しゃがみB]
+Type = ChangeState
+Value = 430
+Triggerall = var(59) && !fvar(34)
+Triggerall = !fvar(6)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = P2StateType = S && (P2StateNo != [35,44])
+Triggerall = P2StateType != L
+Triggerall = !((EnemyNear(var(2)),NumProj > 0 || var(33)) && (InGuardDist || var(34)))
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101])
+Triggerall = !(InGuardDist || var(34))
+Triggerall = P2BodyDist X = [0,92]
+Triggerall = Random < var(59)*20
+Trigger1 = P2MoveType = I
+Trigger1 = EnemyNear(var(2)),Vel X <= 0
+
+
+[State -3, 近Y]
+Type = ChangeState
+Value = 215
+Triggerall = var(59)
+Triggerall = !fvar(6)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = !(P2StateType = A || (P2StateNo = [35,44]))
+Triggerall = P2StateType != L
+Triggerall = !((EnemyNear(var(2)),NumProj > 0 || var(33)) && (InGuardDist || var(34)))
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101])
+Triggerall = !(InGuardDist || var(34))
+Triggerall = P2BodyDist X = [0,23)
+Triggerall = Random < var(59)*20
+Triggerall = var(35) <= 5
+Trigger1 = P2MoveType = I
+Trigger1 = EnemyNear(var(2)),Vel X <= 0
+
+
+[State -3, 近B]
+Type = ChangeState
+Value = 235
+Triggerall = var(59)
+Triggerall = !fvar(6)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = !(P2StateType = A || (P2StateNo = [35,44]))
+Triggerall = P2StateType != L
+Triggerall = !((EnemyNear(var(2)),NumProj > 0 || var(33)) && (InGuardDist || var(34)))
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101])
+Triggerall = !(InGuardDist || var(34))
+Triggerall = P2BodyDist X = [0,23)
+Triggerall = Random < var(59)*20
+Triggerall = var(35) > 5
+Trigger1 = P2MoveType = I
+Trigger1 = EnemyNear(var(2)),Vel X <= 0
+
+
+[State -3, ダブルトマホーク]
+Type = ChangeState
+Value = 250
+Triggerall = var(59) && !fvar(34)
+Triggerall = !fvar(6)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = !(P2StateType = A || (P2StateNo = [35,44]))
+Triggerall = P2StateType != L
+Triggerall = !((EnemyNear(var(2)),NumProj > 0 || var(33)) && (InGuardDist || var(34)))
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101])
+Triggerall = !(InGuardDist || var(34))
+Triggerall = P2BodyDist X = [0,84]
+Triggerall = Random < var(59)*20
+Trigger1 = P2MoveType = I
+Trigger1 = EnemyNear(var(2)),Vel X <= 0
+
+
+[State -3, 遠B]
+Type = ChangeState
+Value = 230
+Triggerall = var(59) && !fvar(34)
+Triggerall = !fvar(6)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = P2StateType != A
+Triggerall = P2StateType != L
+Triggerall = !((EnemyNear(var(2)),NumProj > 0 || var(33)) && (InGuardDist || var(34)))
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101])
+Triggerall = !(InGuardDist || var(34))
+Triggerall = P2BodyDist X = [23,92]
+Triggerall = Random < var(59)*20
+Trigger1 = P2MoveType = I
+Trigger1 = EnemyNear(var(2)),Vel X <= 0
+
+
+[State -3, 遠A]
+Type = ChangeState
+Value = 220
+Triggerall = var(59) && !fvar(34)
+Triggerall = !fvar(6)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = P2StateType = S
+Triggerall = P2StateType != L
+Triggerall = !((EnemyNear(var(2)),NumProj > 0 || var(33)) && (InGuardDist || var(34)))
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101])
+Triggerall = !(InGuardDist || var(34))
+Triggerall = P2BodyDist X = [23,72]
+Triggerall = Random < var(59)*20
+Trigger1 = P2MoveType = I
+Trigger1 = EnemyNear(var(2)),Vel X <= 0 || P2StateNo < 600
+
+
+[State -3, 遠X]
+Type = ChangeState
+Value = 200
+Triggerall = var(59) && !fvar(34)
+Triggerall = !fvar(6)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType != A
+Triggerall = !(P2StateType = A || (P2StateNo = [35,44]))
+Triggerall = P2StateType != L
+Triggerall = !((EnemyNear(var(2)),NumProj > 0 || var(33)) && (InGuardDist || var(34)))
+Triggerall = Ctrl || (StateNo = [21,22]) || (StateNo = [100,101])
+Triggerall = !(InGuardDist || var(34))
+Triggerall = P2BodyDist X = [23,84]
+Triggerall = Random < var(59)*20
+Trigger1 = P2MoveType = I
+Trigger1 = EnemyNear(var(2)),Vel X <= 0 || P2StateNo < 600
+
+
+[State -3, ジャンプ吹っ飛ばし]
+type = ChangeState
+value = 640
+Triggerall = var(59)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType = A
+Triggerall = !var(9) || var(44)
+Triggerall = P2StateType != L
+Triggerall = (P2BodyDist X - (Vel X + EnemyNear(var(2)),Vel X) * 13 =  [-7,52]) || (P2BodyDist X = [0,52])
+Triggerall = BackEdgeBodyDist + Vel X * 30 > 0
+Triggerall = EnemyNear(var(2)),BackEdgeBodyDist > 10
+Triggerall = Pos Y + Vel Y*13 + 0.5*Const(movement.yaccel)*13*12 < 0
+Triggerall = Ctrl
+Triggerall = Random < var(59)*100
+Trigger1 = P2StateType = A
+Trigger1 = (EnemyNear(var(2)),Pos Y + EnemyNear(var(2)),Vel Y*13 + 0.5*EnemyNear(var(2)),Const(movement.yaccel)*13*12) - (Pos Y + Vel Y*13 + 0.5*Const(movement.yaccel)*13*12) = [-60,21]
+Trigger2 = P2StateType != A
+Trigger2 = P2MoveType = A
+Trigger2 = Pos Y + Vel Y*13 + 0.5*Const(movement.yaccel)*13*12 > -60
+
+
+[State -3, ジャンプY]
+type = ChangeState
+value = 615
+Triggerall = var(59)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType = A
+Triggerall = !var(9) || var(44)
+Triggerall = Vel X != 0 || var(4)
+Triggerall = P2StateType = A || Vel Y > 0 || Vel X < 0 || (P2StateNo = 5120 && EnemyNear(var(2)),AnimTime >= -6)
+Triggerall = (P2BodyDist X - (Vel X + EnemyNear(var(2)),Vel X) * 9 =  [-3,66]) || (P2BodyDist X = [0,66])
+Triggerall = Pos Y + Vel Y*9 + 0.5*Const(movement.yaccel)*9*8 < 0
+Triggerall = Ctrl
+Triggerall = Random < var(59)*100
+Trigger1 = P2StateType = A
+Trigger1 = (EnemyNear(var(2)),Pos Y + EnemyNear(var(2)),Vel Y*9 + 0.5*EnemyNear(var(2)),Const(movement.yaccel)*9*8) - (Pos Y + Vel Y*9 + 0.5*Const(movement.yaccel)*9*8) = [-92,-3]
+
+
+[State -3, ジャンプB]
+type = ChangeState
+value = 635
+Triggerall = var(59)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType = A
+Triggerall = !var(9) || var(44)
+Triggerall = Vel X != 0 || var(4)
+Triggerall = P2StateType != L || (P2StateNo = 5120 && EnemyNear(var(2)),AnimTime >= -4)
+Triggerall = (P2BodyDist X - (Vel X + EnemyNear(var(2)),Vel X) * 7 =  [-43,82]) || (P2BodyDist X = [0,82])
+Triggerall = Pos Y + Vel Y*7 + 0.5*Const(movement.yaccel)*7*6 < 0
+Triggerall = Ctrl
+Triggerall = Random < var(59)*100
+Trigger1 = P2StateType = A
+Trigger1 = (EnemyNear(var(2)),Pos Y + EnemyNear(var(2)),Vel Y*7 + 0.5*EnemyNear(var(2)),Const(movement.yaccel)*7*6) - (Pos Y + Vel Y*7 + 0.5*Const(movement.yaccel)*7*6) = [-68,5]
+Trigger2 = P2StateType != A
+Trigger2 = Pos Y + Vel Y*7 + 0.5*Const(movement.yaccel)*7*6 > -30
+Trigger3 = P2StateType != A
+Trigger3 = Vel X < 0
+
+
+[State -3, 垂直ジャンプB]
+type = ChangeState
+value = 630
+Triggerall = var(59)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType = A
+Triggerall = !var(9) || var(44)
+Triggerall = Vel X = 0 && !var(4)
+Triggerall = P2StateType = A || Vel Y > 0 || (P2StateNo = 5120 && EnemyNear(var(2)),AnimTime >= -7)
+Triggerall = (P2BodyDist X - (Vel X + EnemyNear(var(2)),Vel X) * 10 =  [-19,74]) || (P2BodyDist X = [0,74])
+Triggerall = Pos Y + Vel Y*10 + 0.5*Const(movement.yaccel)*10*9 < 0
+Triggerall = Ctrl
+Triggerall = Random < var(59)*100
+Trigger1 = P2StateType = A
+Trigger1 = (EnemyNear(var(2)),Pos Y + EnemyNear(var(2)),Vel Y*10 + 0.5*EnemyNear(var(2)),Const(movement.yaccel)*10*9) - (Pos Y + Vel Y*10 + 0.5*Const(movement.yaccel)*10*9) = [-141,-35]
+Trigger2 = P2StateType != A
+Trigger2 = Pos Y + Vel Y*7 + 0.5*Const(movement.yaccel)*7*6 > -50
+
+
+[State -3, 垂直ジャンプY]
+type = ChangeState
+value = 610
+Triggerall = var(59)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType = A
+Triggerall = !var(9) || var(44)
+Triggerall = Vel X = 0 && !var(4)
+Triggerall = P2StateType = A || Vel Y > 0 || (P2StateNo = 5120 && EnemyNear(var(2)),AnimTime >= -6)
+Triggerall = (P2BodyDist X - (Vel X + EnemyNear(var(2)),Vel X) * 9 =  [5,82]) || (P2BodyDist X = [0,82])
+Triggerall = Pos Y + Vel Y*9 + 0.5*Const(movement.yaccel)*9*8 < 0
+Triggerall = Ctrl
+Triggerall = Random < var(59)*100
+Trigger1 = P2StateType = A
+Trigger1 = (EnemyNear(var(2)),Pos Y + EnemyNear(var(2)),Vel Y*9 + 0.5*EnemyNear(var(2)),Const(movement.yaccel)*9*8) - (Pos Y + Vel Y*9 + 0.5*Const(movement.yaccel)*9*8) = [-92,-11]
+Trigger2 = P2StateType != A
+Trigger2 = Pos Y + Vel Y*7 + 0.5*Const(movement.yaccel)*7*6 > -50
+
+
+[State -3, 垂直ジャンプA]
+type = ChangeState
+value = 620
+Triggerall = var(59)
+Triggerall = RoundState = 2 && Life > 0
+Triggerall = StateType = A
+Triggerall = !var(9) || var(44)
+Triggerall = Vel X = 0 && !var(4)
+Triggerall = P2StateType = A || Vel Y > 0 || (P2StateNo = 5120 && EnemyNear(var(2)),AnimTime >= -3)
+Triggerall = (P2BodyDist X - (Vel X + EnemyNear(var(2)),Vel X) * 6 =  [-7,70]) || (P2BodyDist X = [0,70])
+Triggerall = Pos Y + Vel Y*6 + 0.5*Const(movement.yaccel)*6*5 < 0
+Triggerall = Ctrl
+Triggerall = Random < var(59)*100
+Trigger1 = P2StateType = A
+Trigger1 = (EnemyNear(var(2)),Pos Y + EnemyNear(var(2)),Vel Y*6 + 0.5*EnemyNear(var(2)),Const(movement.yaccel)*6*5) - (Pos Y + Vel Y*6 + 0.5*Const(movement.yaccel)*6*5) = [-44,29]

@@ -1,0 +1,33 @@
+;***************************************************************************;
+;******************* Created in Fighter Factory Ultimate *******************;
+;*******************      http://www.virtualltek.com     *******************;
+;***************************************************************************;
+
+[Info]
+name ="Billy Kane"
+displayname ="Billy"
+versiondate =07,27,2002
+mugenversion =07,31,2000
+author ="Conversion Wolrd - J.Lee"
+pal.defaults =1
+
+[Files]
+sprite =billy.sff
+anim =billy.air
+sound =billy.snd
+cmd =billy.cmd
+cns =billy.cns
+stcommon =common1.cns
+st =billy.cns
+pal1=blue.act
+pal2=black.act
+pal3=red.act
+pal4=golden.act
+pal5=moriya.act
+st1=billy-1.cns
+st2=billy-2.cns
+
+[Arcade]
+;intro.storyboard = 
+ending.storyboard =ending.def
+intro.storyboard=

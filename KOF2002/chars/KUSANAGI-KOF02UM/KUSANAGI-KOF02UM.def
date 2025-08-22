@@ -1,0 +1,35 @@
+[Info]
+Name         ="KUSANAGI"
+DisplayName  ="KUSANAGI"
+Author       ="ikaruga"
+VersionDate  =08,04,2014
+MugenVersion =1.0
+Pal.Defaults =4
+localcoord   = 320
+
+[Files]
+Cmd      =KUSANAGI.cmd
+Cns      =Constants.cns
+St       =KUSANAGI.cns
+StCommon =common_ikrg.cns
+Sprite   =KUSANAGI.sff
+Anim     =KUSANAGI.air
+Sound    =KUSANAGI.snd
+pal1=act/act02.act
+pal2=act/act04.act
+pal3=act/act06.act
+pal4=act/act01.act
+pal5=act/act03.act
+pal6=act/act05.act
+st1=KUSANAGI-N.cns
+st2=KUSANAGI-S.cns
+st3=KUSANAGI-H.cns
+st4=KUSANAGI-2-3.cns
+st5=Helper.cns
+st6=Config.cns
+
+;---カラーパレット---
+
+[Arcade]
+intro.storyboard=
+ending.storyboard=

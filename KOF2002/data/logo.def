@@ -1,0 +1,25 @@
+
+[SceneDef]
+spr = logo.sff
+
+[Scene 0]
+bgm = logo.mp3
+bgm.loop = 0        ;0 for no loops, 1 for loop
+fadein.time = 20   
+fadeout.time = 20  
+clearcolor = 0,0,0 
+layerall.pos = 0,0 
+
+layer0.offset = 0,0
+layer0.anim =  0
+layer0.starttime = 0
+
+end.time = 2000
+
+;------------------------------------
+[Begin Action 0]
+1,1,0,0,15
+1,2,0,0,15
+
+
+

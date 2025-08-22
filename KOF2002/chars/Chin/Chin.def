@@ -1,0 +1,36 @@
+;***************************************************************************;
+;******************* Created in Fighter Factory Ultimate *******************;
+;*******************      http://www.virtualltek.com     *******************;
+;***************************************************************************;
+
+[Info]
+name ="Chin Gentsai"
+displayname ="Chin"
+versiondate =06,02,2007
+mugenversion =1.0
+author ="Zelgadis"
+pal.defaults =1,2,3,4,5,6
+
+[Files]
+sprite =Chin-KOFM.sff
+anim =Chin-KOFM.air
+sound =Chin-KOFM.snd
+cmd =Chin-KOFM.cmd
+cns =Chin-KOFM.cns
+stcommon =common1.cns
+st =Chin-KOFM.cns
+pal1=Paletas\Chin-KOFM-1.act
+pal2=Paletas\Chin-KOFM-2.act
+pal3=Paletas\Chin-KOFM-3.act
+pal4=Paletas\Chin-KOFM-Original.act
+pal5=Paletas\Chin-KOFM-5.act
+pal6=paletas\Chin-KOFM-6.act
+st1=Chin-KOFM-N.cns
+st2=Chin-KOFM-S.cns
+st3=Chin-KOFM-H.cns
+st4=Chin-KOFM-2-3.cns
+
+[Arcade]
+;intro.storyboard = 
+ending.storyboard =ending.def
+intro.storyboard=

@@ -1,0 +1,504 @@
+;-----------------------------------------------------------------------------
+[Statedef -2];忢帪娔帇僗僥乕僩(憡庤偵峴摦傪惂屼偝傟偰傕娭學柍偔忢偵幚峴偝傟傞)
+;-----------------------------------------------------------------------------
+;-----------------------------------------------------------------------------
+
+;======================================
+;#ADD004BASC PIEs#
+;============================================================================
+; edited life & power bar
+[State -2,1]
+	type = Helper
+	triggerall = !IsHelper
+	triggerall = !NumHelper(90900)
+	triggerall = !NumHelper(90901)
+	triggerall = !NumHelper(90902)
+	trigger1 = NumPartner
+	trigger1 = ID < Partner,ID
+	trigger2 = !NumPartner
+	ID = 90900 ; 90901 ; *
+	Stateno = 90900
+
+; (* 'ID = 90901' power bar off mode)
+; (* 'ID = 90901' はパワーバー非表示モード)
+;======================================
+;--------------------------------------
+; blocking/JD system helper set
+[State -2,1]
+	type = Helper
+	triggerall = !IsHelper
+	triggerall = NumHelper(90900)
+	triggerall = Helper(90900),var(22) = [2,3]
+	triggerall = !NumHelper(99997) && !NumHelper(99998)
+	triggerall = Ctrl || StateNo = 40 || StateNo = 52 || StateNo = 100
+	triggerall = StateNo != 195500
+	trigger1 = Helper(90900),var(22) = 2 && Command = "holdfwd"
+	trigger2 = Helper(90900),var(22) = 3 && Command = "holdback"
+	ID = 99997 + (Helper(90900),var(22) = 3)
+	Stateno = 99997
+	IgnoreHitPause = 1
+;--------------------------------------
+; blocking/JD succeed!
+[State -2,1]
+	type = ChangeState
+	triggerall = !IsHelper
+	triggerall = NumHelper(90900)
+	triggerall = Helper(90900),var(22) = [2,3]
+	triggerall = NumHelper(99997) || NumHelper(99998)
+	triggerall = Ctrl || StateNo = 40 || StateNo = 52 || StateNo = 100
+	triggerall = StateNo != 195500
+	trigger1 = NumHelper(99997)
+	trigger1 = Helper(99997),StateNo = 99996
+	trigger2 = NumHelper(99998)
+	trigger2 = Helper(99998),StateNo = 99996
+	value = 195500  ;; << 成功した時のステート(上書き可)
+	IgnoreHitPause = 1
+;--------------------------------------
+; muteki
+[State -2,1]
+	type = HitBy
+	triggerall = !IsHelper
+	triggerall = NumHelper(90900)
+	triggerall = Helper(90900),var(22) = [2,3]
+	trigger1 = NumHelper(99997)
+	trigger1 = Helper(99997),StateNo = [99996, 99997]
+	trigger2 = NumHelper(99998)
+	trigger2 = Helper(99998),StateNo = [99996, 99997]
+	value = SCA, NT, ST, HT
+	IgnoreHitPause = 1
+[State -2, 擇恖栚偺僀儞僩儘]
+type = ChangeState             ;擇恖栚偱傕僀儞僩儘傪嶌傞
+value = 190                    ;僀儞僩儘傊
+triggerall = RoundsExisted = 0 ;帺暘偑弶嶲愴帪
+triggerall = TeamMode = Turns  ;僞乕儞儌乕僪
+trigger1 = stateno = 5900      ;5900斣
+
+
+;偙偙偱trigger梡偵帺暘偺弶婜儔僀僼傪妋擣偟傑偡
+[State -2, 儔僀僼妋擣]
+type = VarSet
+triggerall = RoundState = [0,1] ;奐巒慜偺娫
+trigger1 = RoundNo = 1          ;堦帋崌栚
+trigger2 = TeamMode = Turns     ;5900偱僀儞僩儘傪嶌傜側偄偲 伀
+trigger2 = RoundsExisted = 0    ;偙傟偼巊偊傑偣傫
+v = 22
+value = Life   ;Var(22)偵帺暘偺儔僀僼傪曐懚
+
+[State -2, 儔僀僼庢摼儈僗懳嶔]
+type = VarSet
+triggerall = Var(22) = [0,100] ;儔僀僼偑100埲壓偲擣幆偝傟偨傜
+triggerall = Time = 1
+trigger1 = RoundNo = 1
+trigger2 = RoundsExisted = 0
+v = 22
+value = const(data.life) ;帺暘偺僨乕僞偵彂偐傟偨Life偵偡傞
+
+
+;----------------------------------------------------------------------------
+;僨僶僢僌巟墖婰弎廤
+
+; 仸 偙偺堦楢偺婰弎偼丄僉儍儔偑姰惉偟偨傜徚偡偐";"傪晅偗偰柍岠壔偟傑偟傚偆丅
+;丂丂嬐偐偵偱傕張棟偑廳偔側傞偙偲偑棟桼偱偡丅乮偪側傒偵Null偱偼僟儊偱偡乯
+
+
+;僨僶僢僌儌乕僪偵敀偄暥帤偺昞帵傪壛偊傞
+;[State -2, 僨僶僢僌昞帵]
+;type = DisplayToClipboard
+;trigger1 = 1
+;text = "V1-C=%d,V3-J=%d,V4-D=%d,V5-B=%d,V20-A=%d"
+;params = var(1),var(3),var(4),var(5),var(20)
+;ignorehitpause = 1
+
+;昞帵傪墶偵壛偊傞
+;[State -2, 僨僶僢僌昞帵偦偺2]
+;type = AppendToClipboard
+;trigger1 = 1
+;text = " V22-L=%d,V21-R=%d,Pos X=%d,Y=%d"
+;params = var(22),var(21),ceil(Pos X),floor(Pos Y)
+;ignorehitpause = 1
+
+;昞帵傪壓偵壛偊傞
+;[State -2, 僨僶僢僌昞帵偦偺3]
+;type = AppendToClipboard
+;trigger1 = 1
+;text = "\nDist X=%d,Y=%d, Vel X=%d/10,Y=%d/10 : Power=%d"
+;params = floor(P2BodyDist X),ceil(P2BodyDist Y),ceil(Vel X*10),floor(Vel Y*10),Power
+;ignorehitpause = 1
+
+
+; 仸 娭悢愢柧丗floor(1.5) = 1丄ceil(1.5) = 2偵側傝傑偡丅 彫悢傪娷傓応崌偵傛偔巊偄傑偡丅
+;丂丂彫悢傪徻偟偔尒偨偄応崌偼%d偺戙傢傝偵%f傪巊偄傑偡丅 MUGEN偵尷傜偢寢峔忢幆偱偡丅
+;丂丂Vel X*10偵懳偟丄昞婰偼Vel X=%d/10偵側偭偰偄傑偡丅 10偱妱偭偨悢抣偑栚埨偺Vel X偱偡丅
+;丂丂Pos偲Dist偼floor偲ceil偑媡偵側偭偰偄傑偡丅
+
+
+
+
+;柍恖僨僶僢僌梡乮偐側傝挿帪娫CPU偵擟偣傞僨僶僢僌朄乯
+;僂僅僢僠丄僒僶僀僶儖(ctrl+2巊梡)偺僠乕儉愴偑椙偄偲巚偆
+;[State -2, 僶僌敪惗寈曬]
+;type = VarSet
+;triggerall = RoundState = 2
+;triggerall = Var(20) >= 0
+;trigger1 = floor(Pos Y) < -5 ;傛偔偁傞僶僌偲偟偰丄拡偵晜偐傇偙偲偑嫇偘傜傟傞
+;trigger1 = stateno = [0,22]  ;拡偱棫偮丄偟傖偑傓丄曕偔
+;trigger1 = Time = 1
+;trigger2 = Anim != [5110,5120]
+;trigger2 = Ctrl = 0     ;峴摦晄擻偺傑傑
+;trigger2 = Life > 0     ;傑偩懅偑偁傝
+;trigger2 = !Lose        ;晧偗偰偄側偄偺偵
+;trigger2 = Time = 2047  ;挿帪娫屌傑傞
+;var(20)  = -4           ;忋婰僶僌偑弌傞偲僙僢僩偝傟傑偡丅
+
+;[State -2, 塱媣愴摤僨僶僢僌]
+;type = LifeAdd
+;trigger1 = TeamMode = Simul ;昁梫偵墳偠偰忦審傪曄偊傞
+;value = 20  ;HP偑尭傜側偄
+;ignorehitpause = 1
+
+[State -2, 巆憸]
+type = AfterImage
+trigger1 = Movetype = H
+time = 1
+
+[State -2,]
+type = StopSnd
+trigger1 = command != "holdfwd"
+trigger2 = Anim != 100
+channel = 6
+ignorehitpause = 1
+
+[State -2,]
+type = StopSnd
+trigger1 = Anim != 1240
+channel = 7
+ignorehitpause = 1
+
+[State -2,]
+type = StopSnd
+trigger1 = Anim != 2000
+channel = 8
+ignorehitpause = 1
+
+[State 240, 曄悢]
+type = Varset
+trigger1 = Anim = 0
+var(15) = 0
+
+[State 240, 曄悢]
+type = Varset
+trigger1 = Anim = 0
+var(16) = 0
+
+;---------------------------------------------------------------------------------
+
+[State -3,]
+type = PlaySnd
+triggerall = alive = 1
+triggerall = random <= 500
+triggerall = time = 1
+trigger1 = stateno = 5000
+trigger1 = anim = 5000 || anim = 5010
+trigger2 = stateno = 5010
+trigger2 = anim = 5020
+value = s11,1
+
+[State -3,]
+type = PlaySnd
+triggerall = alive = 1
+triggerall = random <= 500
+triggerall = time = 1
+trigger1 = stateno = 5000
+trigger1 = anim = 5002 || anim = 5012
+trigger2 = stateno = 5010
+trigger2 = anim = 5022
+value = s11,2
+
+[State -3,]
+type = PlaySnd
+triggerall = alive = 1
+triggerall = random <= 500
+triggerall = time = 1
+trigger1 = stateno = 5101
+value = s11,3
+
+;---------------------------------------------------------------------------------
+
+[State 190,僋僘埖偄]
+type = VarSet
+trigger1 = p2name = "K'" | p4name = "K'"
+trigger2 = p2name = "KUSANAGI" | p4name = "KUSANAGI"
+trigger3 = p2name = "Kyo-2" | p4name = "Kyo-2"
+trigger4 = p2name = "Kyo-1" | p4name = "Kyo-1"
+trigger5 = p2name = "Nameless" | p4name = "Nameless"
+trigger6 = p2name = "Kula Diamond" || p4name = "Kula Diamond"
+trigger7 = p2name = "whip" || p4name = "whip"
+trigger8 = p2name = "maxima" || p4name = "maxima"
+var(5) = 1
+
+[State 190,偍偟傑偄侓]
+type = VarSet
+trigger1 = p2name = "Foxy" | p4name = "Foxy"
+trigger2 = p2name = "Krizalid" | p4name = "Krizalid"
+trigger3 = p2name = "Original Zero" | p4name = "Original Zero"
+trigger4 = p2name = "IGNIZ" | p4name = "IGNIZ"
+var(5) = 2
+
+;---------------------------------------------------------------------------------
+;-----------------------------------------------------------------------------
+;---------------------[僿儖僷乕]
+[state a];僎乕僕
+type = Helper
+trigger1 = numhelper(7500) = 0
+id = 7500
+name = "power"
+sprpriority = 1
+pos = 0,0
+postype = p1
+stateno = 7500
+helpertype = normal
+pausemovetime = 99999999
+supermovetime = 99999999
+keyctrl = 0
+ownpal = 1
+
+;---------------------[僿儖僷乕]
+[state a];
+type = Helper
+trigger1 = numhelper(7200) = 0
+id = 7200
+name = "counter"
+sprpriority = 1
+pos = 0,0
+postype = p1
+stateno = 7200
+helpertype = normal
+pausemovetime = 999999
+keyctrl = 1
+ownpal = 1
+
+
+;---------------------[僿儖僷乕]
+[state a];MAX敪摦僎乕僕
+type = Helper
+trigger1 = numhelper(7550) = 0
+id = 7550
+name = "MAX"
+sprpriority = 1
+pos = 0,0
+postype = p1
+stateno = 7550
+helpertype = normal
+pausemovetime = 99999999
+supermovetime = 99999999
+keyctrl = 0
+ownpal = 1
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;MAX
+;//////////////////////////////////////////////////////////////////////////
+;---------------------[曄悢]
+[state -2 ,1];MAX敪摦帪偺僷儚乕僙僢僩
+type = varset
+trigger1 = var(20) = 900
+v = 23
+value = power
+
+[state a]
+type = varadd
+trigger1 = var(20) > 0
+v = 20
+value = -1
+
+[state a]
+type = varset
+trigger1 = var(20) < 0
+v = 20
+value = 0
+
+[state a]
+type = powerset
+trigger1 = var(20) > 0
+trigger1 = stateno != [2000,2999]
+value = var(23)
+ignorehitpause = 1
+
+;---------------------[墘弌]
+[State a];揰柵
+type = palfx
+trigger1 = var(20) > 0
+trigger1 = gametime % 2 = 0
+time = 1
+add = 126,126,0
+color = 1
+ignorehitpause = 1
+
+
+;---------------------------------------------------------------------------------
+[Statedef -3];忢帪娔帇僗僥乕僩(p2stateno側偳偱憡庤偵峴摦傪惂屼偝傟偨帪偼幚峴偟側偄)
+;---------------------------------------------------------------------------------
+
+;仸仸仸仸仸仸仸仸仸仸仸仸仸仸仸仸仸仸仸仸僴僀僕儍儞僾丒搶曽渎柌憐晽枴
+;棟榑偼娙扨
+;僴僀僕儍儞僾僐儅儞僪傪擖傟偨乽弖娫乿丄var僗僀僢僠傪侾偵偡傞丅
+;偱僴僀僕儍儞僾偺僐儅儞僪偼嵟屻偑U丄偮傑傝僕儍儞僾偡傞丅
+;偦偟偰僕儍儞僾僗僥乕僩俆侽偺帪偵var僗僀僢僠偑侾埲忋側傜veladd偱壛懍偟傑偡丅
+;var僗僀僢僠傪侽偵偡傞僩儕僈乕偼乽僗僥乕僩俆侽偺俀僼儗乕儉栚乿偱偡丅
+
+[State -3, 僐儅儞僪傪擖傟偨傜Var傪ON] 
+type = VarSet
+trigger1 = command = "jump"
+trigger1 = ctrl
+trigger1 = statetype = S
+trigger2 = prevstateno = 100
+trigger2 = command = "holdfwd"
+v = 3
+value = 1
+
+[State -3, sysvar傪堷宲偖]
+type = VarSet
+trigger1 = Var(3) = 1
+trigger1 = stateno = 40 ;僕儍儞僾偡傞慜偺僗僥乕僩
+trigger1 = AnimTime = 0 ;僕儍儞僾曽岦傪寛傔傞sysvar偑儕僙僢僩偝傟傞悺慜
+var(3) = ifelse(sysvar(1)=0, 2, ifelse(sysvar(1)=1, 3, 4))
+
+[State -3, var傪OFF偵偡傞僗僥乕僩]
+type = VarSet
+triggerall = Time = 2
+trigger1 = stateno = 50
+trigger2 = stateno != [40,59]
+v = 3
+value = 0
+
+[State -3, 慜偵儃僞儞傪墴偟偰偨傜慜偵傕壛懍]
+type = VelAdd
+trigger1 = var(3) = 3
+trigger1 = stateno = 50
+y = -0.6
+x = 1.75
+
+[State -3, 屻傠側傜屻傠偵壛懍]
+type = VelAdd
+trigger1 = var(3) = 4
+trigger1 = stateno = 50
+y = -0.6
+x = -1.5
+
+[State -3, 悅捈僕儍儞僾偵veladd傪巊偭偰忋偵壛懍]
+type = VelAdd
+trigger1 = var(3) = 2
+trigger1 = stateno = 50
+y = -1.5
+
+[State -3, 惉岟偟偨偲偒偺巆憸]
+type = AfterImage
+trigger1 = var(3) >= 1
+trigger1 = stateno = 50
+time = 25
+trans = add1
+length = 4
+timeGap = 3
+frameGap = 1
+palBright = 0, 0, 0
+palContrast = 128, 128, 128
+palAdd = 0, 0, 0
+palMul = 1, 1, 1
+
+;仸忢帪娔帇僗僥乕僩偼忢偵桳岠偵偟偨偄僗僥乕僩僐儞僩儘乕儔傪偳傫偳傫捛壛偟偰偄偒傑偡丅
+
+;------------------------------------------------------------------------------
+;忬嫷偵傛傞峴摦惂尷曇乮昁嶦媄丒僈乕僪乯
+
+;p2movetype丄p2statetype丄power丄Life側偳
+;屳偄偺忬嫷傪偍傕偵棙梡偟偨峴摦傪庢傜偣傞條偵偟偰偄傑偡丅
+
+
+[State -3, 嬻拞僈乕僪]
+type  = ChangeState
+value = 132
+triggerall = p2movetype = A          ;憡庤偑峌寕拞
+triggerall = statetype = A           ;帺暘偑嬻拞
+triggerall = var(20) = 1             ;CPU帪
+triggerall = ctrl                    ;帺桼偵摦偗傞偲偒
+triggerall = stateno != [190,194]    ;偄傠偄傠偲僶僌懳嶔側偳傪巤偟偰偍偒傑偟傚偆(椺)
+triggerall = p2statetype = A         ;憡庤偑嬻拞
+trigger1   = P2BodyDist X = [40,80]  ;墦嫍棧梡
+trigger1   = var(21) = [0,39]        ;妋棪掅偄
+trigger2   = P2BodyDist X = [-20,39] ;嬤嫍棧梡(攚屻傕娷傔偰偄傞)
+trigger2   = var(21) = [0,59]        ;妋棪崅偄
+
+[State -3, 懳抧 棫偪僈乕僪]
+type  = ChangeState
+value = 130
+triggerall = p2movetype = A
+triggerall = statetype != A
+triggerall = var(20) = 1
+triggerall = ctrl
+triggerall = stateno != [190,194]
+triggerall = p2statetype = S
+trigger1   = P2BodyDist X = [40,90]
+trigger1   = var(21) = [0,14]         ;CPU偺僈乕僪偑屌偄偲婥暘偑埆偔側偄偱偡偐丠
+trigger2   = P2BodyDist X = [-15,39]
+trigger2   = var(21) = [10,29]
+trigger3   = enemy,teammode = simul   ;憡庤偑僠乕儉儌乕僪
+trigger3   = P2BodyDist X = [-50,-16] ;屻傠傪岦偄偰偄傞偲偒偵峌寕偝傟偨応崌
+trigger3   = var(21) = [0,39]
+trigger4   = P2BodyDist X = [-15,39]
+trigger4   = enemy,hitdefattr = S, NA,SA,HA ;憡庤偑傑偝偵棫偪峌寕傪偟偨弖娫
+trigger4   = Random < 200                   ;崅妋棪偱僈乕僪
+
+[State -3, 懳嬻 棫偪僈乕僪]
+type  = ChangeState
+value = 130
+triggerall = p2movetype = A
+triggerall = statetype != A
+triggerall = var(20) = 1
+triggerall = ctrl
+triggerall = stateno != [190,194]
+triggerall = p2statetype = A
+trigger1   = P2BodyDist X = [40,90]
+trigger1   = var(21) = [0,15]
+trigger2   = P2BodyDist X = [-40,39] ;傔偔傝懳嶔傪娷傓
+trigger2   = var(21) = [0,32]
+trigger3   = P2BodyDist X = [-40,39]
+trigger3   = enemy,hitdefattr = A, NA,SA,HA ;憡庤偑傑偝偵嬻拞峌寕傪偟偨弖娫
+trigger3   = Random < 400
+
+[State -3, 偟傖偑傒僈乕僪]
+type  = ChangeState
+value = 131
+triggerall = p2movetype = A
+triggerall = statetype != A
+triggerall = var(20) = 1
+triggerall = ctrl
+triggerall = stateno != [190,194]
+trigger1   = p2statetype = C
+trigger1   = P2BodyDist X = [40,85]
+trigger1   = var(21) = [0,24]
+trigger2   = p2statetype = C
+trigger2   = P2BodyDist X = [-20,39]
+trigger2   = var(21) = [0,39]
+trigger3   = p2statetype = S         ;棫偪壓抜懳嶔乧
+trigger3   = P2BodyDist X = [-15,39]
+trigger3   = var(21) = [0,9]
+trigger4   = p2statetype = C
+trigger4   = enemy,teammode = simul
+trigger4   = P2BodyDist X = [-50,-16]
+trigger4   = var(21) = [0,39]
+trigger5   = P2BodyDist X = [-20,39]
+trigger5   = enemy,hitdefattr = C, NA,SA,HA ;憡庤偑傑偝偵孅傒峌寕傪偟偨弖娫
+trigger5   = Random < 300
+
+[State -3, 搳偘]
+type  = ChangeState
+value = 800
+triggerall = var(20) = 1
+triggerall = roundstate = 2
+triggerall = Random = [0,59]
+triggerall = statetype = S
+triggerall = ctrl
+trigger1   = P2BodyDist X = [-3,3)
+trigger1   = p2statetype != A
+trigger1   = p2statetype != L
+trigger1   = p2movetype != H
+

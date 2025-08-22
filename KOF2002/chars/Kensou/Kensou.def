@@ -1,0 +1,42 @@
+;***************************************************************************;
+;******************* Created in Fighter Factory Ultimate *******************;
+;*******************      http://www.virtualltek.com     *******************;
+;***************************************************************************;
+
+[Info]
+name ="Sie Kensou"
+displayname ="Kensou"
+versiondate =12,26,2009
+mugenversion =04,14,2001
+author ="JFCT555"
+pal.defaults =1,2,3,4,5
+
+[Files]
+sprite =Kensou.sff
+anim =Kensou.air
+sound =Kensou.snd
+cmd =Kensou.cmd
+cns =Kensou.cns
+stcommon =common1.cns
+st =Kensou.cns
+pal1=paletas\Kensou02.act
+pal2=paletas\Kensou04.act
+pal3=paletas\Kensou06.act
+pal4=paletas\Kensou01.act
+pal5=paletas\Kensou03.act
+pal6=paletas\Kensou05.act
+pal7=paletas\Kensou08.act
+pal8=paletas\Kensou10.act
+pal9=paletas\Kensou12.act
+pal10=paletas\Kensou07.act
+pal11=paletas\Kensou09.act
+pal12=paletas\Kensou11.act
+st1=Kensou-N.cns
+st2=Kensou-S.cns
+st3=Kensou-H.cns
+st4=Kensou-2-3.cns
+
+[Arcade]
+;intro.storyboard = 
+ending.storyboard =ending.def
+intro.storyboard=

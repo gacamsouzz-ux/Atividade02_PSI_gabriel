@@ -1,0 +1,31 @@
+; Character information
+[Info]
+name    = "DGeese"
+displayname = "Geese"
+author = "Deuce"
+versiondate = 01,29,2001
+mugenversion = 11,29,2000
+pal.defaults = 1,2,7,8,3,4,9,10,5,11,6,12
+
+; Files for the character
+[Files]
+;cmd      = dgeese.cmd     ;Command set
+cmd      = dgeese-capcommie.cmd ;(For those who prefer Capcom-style layouts)
+cns      = dgeese.cns     ;Constants
+st       = dgeese.cns     ;States
+st1      = dgeeseai.cns   ;AI routines
+stcommon = common1.cns    ;Common states
+sprite   = dgeese.sff     ;Sprite
+anim     = dgeese.air     ;Animation
+sound    = dgeese.snd     ;Sound
+pal1     = geese1.act     ;Red pants, white shirt             (KOF96 A)
+pal2     = geese2.act     ;Blue pants, black shirt            (KOF96 B)
+pal3     = geese3.act     ;Red pants, black shirt             (Original)
+pal4     = geese5.act     ;Brown pants, white shirt           (Original)
+pal5     = geese6.act     ;Blue pants, red shirt              (Original)
+pal6     = geese7.act     ;Green pants, blue shirt            (Original)
+pal7     = geese8.act     ;Yellow pants, white shirt          (Original)
+pal8     = geese9.act     ;Green pants, orange shirt          (Original)
+pal9    = geese10.act    ;Silver pants and shirt             (Original)
+pal10    = geese11.act    ;Green pants, red shirt             (Original)
+pal11    = geese12.act    ;Purple pants, white shirt          (Original)

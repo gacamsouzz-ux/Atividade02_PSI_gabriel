@@ -1,0 +1,42 @@
+;=====================================================================
+;  DEF File For "Yuri"               	                   Made By H"
+;                                       Ver. 1.10          
+;=====================================================================
+; Player Information
+[Info]
+name    ="Yuri Sakazaki"
+displayname ="dilara2"
+versiondate =11,04,2003
+mugenversion =04,14,2001
+author ="HÅh"
+pal.defaults=1,2,3,4,5
+
+; Files for the Player
+[Files]
+cmd     =yuri02.cmd
+cns     =yuri02-N.cns
+st      =yuri02-N.cns
+stcommon =common1.cns
+sprite  =yuri02.sff
+anim    =yuri02.air
+sound   =yuri02.snd
+pal1=act/yuri04.act
+pal2=act/yuri05.act
+pal3=act/yuri06.act
+pal4=act/yuri01.act
+pal5=act/yuri02.act
+pal6=act/yuri03.act
+pal7=act/yuri10.act
+pal8=act/yuri11.act
+pal9=act/yuri12.act
+pal10=act/yuri07.act
+pal11=act/yuri08.act
+pal12=act/yuri09.act
+st1=yuri02-S.cns
+st2=yuri02-H.cns
+
+
+; Arcade mode
+[Arcade]
+intro.storyboard = 
+ending.storyboard =kyokugen.def

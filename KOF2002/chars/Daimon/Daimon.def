@@ -1,0 +1,41 @@
+;***************************************************************************;
+;******************* Created in Fighter Factory Ultimate *******************;
+;*******************      http://www.virtualltek.com     *******************;
+;***************************************************************************;
+
+[Info]
+name ="Goro Daimon"
+displayname ="Daimon"
+versiondate =04,14,2002
+mugenversion =04,14,2002
+author ="Ahuron"
+pal.defaults =6,3,4,2
+
+[Files]
+sprite =Goro_Daimon.sff
+anim =Goro_Daimon.air
+sound =Goro_Daimon.snd
+cmd =Goro_Daimon.cmd
+cns =Goro_Daimon.cns
+stcommon =common1.cns
+st =Goro_Daimon.cns
+st3 = helper.cns
+pal1=Goro_Daimon4.act
+pal2=Goro_Daimon5.act
+pal3=Goro_Daimon6.act
+pal4=Goro_Daimon.act
+pal5=Goro_Daimon2.act
+pal6=Goro_Daimon3.act
+pal7=Goro_Daimon6.act
+pal8=Goro_Daimon5.act
+pal9=Goro_Daimon4.act
+pal10=Orochi_Goro.act
+pal11=Goro_Daimon2.act
+pal12=Goro_Daimon3.act
+st1=Goro_Daimon2.cns
+st2=helper.cns
+
+[Arcade]
+;intro.storyboard = 
+ending.storyboard =ending.def
+intro.storyboard=

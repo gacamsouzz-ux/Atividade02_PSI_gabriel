@@ -1,0 +1,25 @@
+[Info]
+Name ="Krizalid"       
+DisplayName ="Krizalid" 
+MugenVersion 
+Author ="TightRiam"        
+Pal.Defaults =1      
+versiondate=2012-10-17
+mugenversion=
+
+[Files]
+Cmd =Krizalid99.cmd   
+Cns =Krizalid99.cns  
+St =Krizalid99.cns   
+St0 = Krizalid99_Helper.cns
+StCommon =Krizalid99_common.cns
+Sprite =Krizalid99.sff   
+Anim =Krizalid99.air  
+Sound =Krizalid99.snd
+pal1=Krizalid99_01.act
+pal2=Krizalid99_02.act
+st1=Krizalid99_-2.cns
+st2=Krizalid99_AI.txt
+[Arcade]
+intro.storyboard=
+ending.storyboard=

@@ -1,0 +1,40 @@
+;***************************************************************************;
+;******************* Created in Fighter Factory Ultimate *******************;
+;*******************      http://www.virtualltek.com     *******************;
+;***************************************************************************;
+
+[Info]
+name ="May Lee"
+displayname ="May Lee"
+versiondate =05,05,2008
+mugenversion =1.0
+author ="KoopaKoot"
+pal.defaults =1
+
+[Files]
+sprite =sprite.sff
+anim =Maylee.air
+sound =sounds.snd
+cmd =Maylee.cmd
+cns =Maylee.cns
+stcommon =common1.cns
+st =Maylee.cns
+pal1=pals\mugenplayerx.act
+pal2=pals\OKOF.Act
+pal3=pals\mayanjel.act
+pal4=pals\MayDefault.act
+pal5=pals\mayleepurp.act
+pal6=pals\Kiri-Doujinshi.act
+pal7=pals\Kiri-CustomPink.act
+pal8=pals\Kiri-RedGreen.act
+pal9=pals\Kiri-Luka.act
+pal10=pals\Kiri-Artwork.act
+pal11=pals\Kiri-Heat.act
+pal12=pals\Kiri-K'.act
+st1=supermaylee.cns
+st2=config.txt
+
+[Arcade]
+;intro.storyboard = 
+ending.storyboard =ending.def
+intro.storyboard=

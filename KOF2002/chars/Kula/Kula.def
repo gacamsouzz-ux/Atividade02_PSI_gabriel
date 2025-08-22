@@ -1,0 +1,42 @@
+;***************************************************************************;
+;******************* Created in Fighter Factory Ultimate *******************;
+;*******************      http://www.virtualltek.com     *******************;
+;***************************************************************************;
+
+[Info]
+name ="Kula Diamond"
+displayname ="Kula"
+versiondate =2011-7-24
+mugenversion =1.0
+author ="KoopaKoot"
+pal.defaults =4
+
+[Files]
+sprite =Kula.sff
+anim =Kula.air
+sound =Kula.snd
+cmd =Kula.cmd
+cns =Kula.cns
+stcommon =common1.cns
+st =Kula.cns
+pal1=PalAct04.act
+pal2=PalAct02.act
+pal3=PalAct03.act
+pal4=PalAct01.act
+pal5=PalAct05.act
+pal6=PalAct06.act
+pal7=PalAct07.act
+pal8=PalAct08.act
+pal9=PalAct09.act
+pal10=PalAct10.act
+pal11=PalAct11.act
+pal12=PalAct12.act
+st1=Kula-N.cns
+st2=Kula-S.cns
+st3=Kula-H.cns
+st4=Kula-2-3.cns
+
+[Arcade]
+;intro.storyboard = 
+ending.storyboard =ending.def
+intro.storyboard=

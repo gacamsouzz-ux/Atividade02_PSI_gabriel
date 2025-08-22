@@ -1,0 +1,6035 @@
+;\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+;---------------------------------------------------------------------------
+;---------------------------------------------------------------------------
+;超必殺技
+;---------------------------------------------------------------------------
+;---------------------------------------------------------------------------
+;\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+; 禁千弐百拾壱式・八稚女
+[Statedef 2000]
+type    = S
+movetype= A
+physics = N
+velset = 0,0
+juggle = 8
+poweradd= 0
+anim = 2000
+ctrl = 0
+sprpriority = 1
+
+
+;---------------------[コマンド判定]
+[state a]
+type = varset
+trigger1 = time = 0
+v = 5
+value = 0
+
+[state a]
+type = varset
+trigger1 = time = 0
+v = 6
+value = 0
+
+[state a]
+type = varset
+trigger1 = time = 0
+trigger1 = command = "x"
+v = 5
+value = 0
+
+[state a]
+type = varset
+trigger1 = time = 0
+trigger1 = command = "y"
+v = 5
+value = 1
+
+[state a]
+type = changeanim
+trigger1 = time = 0
+trigger1 = var(5) = 1
+value = 2001
+
+;---------------------[スパキャン]
+[State a];点滅
+type = palfx
+triggerall = time <= 20
+triggerall = time % 2 = 0
+trigger1 = prevstateno = 1000
+trigger2 = prevstateno = 1100
+time = 1
+add = 256,256,256
+color = 1
+ignorehitpause = 1
+
+[State a];ゲージ
+type = poweradd
+triggerall = time = 0
+trigger1 = prevstateno = 1000
+trigger2 = prevstateno = 1100
+value = -1000
+
+;---------------------[ゲージ]
+[state a]
+type = poweradd
+trigger1 = var(20) = 0
+trigger1 = time = 0
+value = -1000
+
+[state a]
+type = varset
+trigger1 = time = 0
+v = 20
+value = 0
+
+;---------------------[無敵]
+[state a]
+type = nothitby
+trigger1 = animelem = 6,<=0
+value = SCA
+time = 1
+
+;---------------------[超必殺技演出]
+[state a]
+type = removeexplod
+trigger1 = time = 0
+id = 3000
+
+[State 2000, 2]
+type = Pause
+trigger1 = time = 1
+time = 28
+movetime = 28
+anim = -1
+darken = 0
+
+[State 1000, 5]
+type = Explod
+trigger1 = time = 3
+anim = 6000
+sprpriority = -9999
+postype = p1
+pos = 20,-115
+bindtime = 1
+under = 0
+ownpal = 1
+pausemovetime = 999
+supermovetime = 999
+
+[State 1000, 5]
+type = Explod
+trigger1 = Time = 13
+anim = 6001
+sprpriority = 3
+postype = p1
+pos = 20,-115
+bindtime = 1
+under = 0
+ownpal = 1
+pausemovetime = 999
+supermovetime = 999
+
+[State 3040, 7]
+type = EnvColor
+trigger1 = time = 1
+persistent = 0
+ignorehitpause = 1
+time = 4
+value = 255,255,255
+under = 2
+
+[State 3040, 7]
+type = EnvColor
+trigger1 = time = 5
+persistent = 0
+ignorehitpause = 1
+time = 24
+value = 0,0,0
+under = 2
+
+[State 2000, 6]
+type = PlaySnd
+trigger1 = Time = 1
+value = 3000,0
+
+;---------------------[効果音]
+[State 2000, 6];
+type = PlaySnd
+trigger1 = animelem = 3
+value = 1300,1
+
+[State 2000, 6];ダッシュ
+type = PlaySnd
+trigger1 = animelem = 6
+value = 100,0
+channel = 6
+loop = 1
+
+;---------------------[速度]
+[state a]
+type = velset
+trigger1 = animelem = 6
+x = 9
+
+;---------------------[エフェクト]
+[State 50, 4];残像
+type = AfterImage
+trigger1 = animelem = 6
+time = -1
+trans = none
+timegap = 2
+framegap = 2
+length = 5
+ignorehitpause = 1
+palbright = 3,3,64
+;palcontrast = 225,225,225
+palpostbright = 0,0,0
+paladd = 0,0,0
+palmul = 1,1,1
+
+;---------------------[エフェクト]
+[State a]
+type = EnvColor
+trigger1 = movehit
+persistent = 0
+ignorehitpause = 1
+time = 1
+value = 255,255,255
+under = 2
+
+;---------------------[演出]
+[State 210, Width];画面端の押し戻し判定
+type = Width
+trigger1 = animelem = 1
+edge = 24,0
+
+;---------------------[攻撃]
+[State 240, 2]
+type = HitDef
+trigger1 = animelem = 6
+attr = S, HA
+animtype  = hard
+damage    = 0+var(8)*19,9
+priority = 9, Hit
+getpower = 0,0
+guardflag = M
+pausetime = 0,0
+sparkno = s7007
+sparkxy = -12,-50
+hitsound   = s410,1
+guard.sparkno = s7012
+guardsound = s120,1
+ground.type = low
+ground.slidetime = 18
+ground.hittime  = 18
+ground.velocity = -2,-9
+air.velocity = -2,-9
+guard.velocity = -12
+yaccel = 0.47
+fall = 1
+fall.recover = 0
+yaccel = 0.45
+id = 200
+;nochainID = 9999
+p2facing = 1
+p1stateno = 2010
+;p2stateno = 2020
+kill = 0
+ground.cornerpush.veloff = 0
+air.cornerpush.veloff = 0
+guard.cornerpush.veloff = -12
+;airguard.cornerpush.veloff = 0
+
+
+;---------------------[]
+[state a]
+type = changestate
+trigger1 = animtime = 0
+trigger2 = moveguarded
+value = 2005
+
+;---------------------------------------------------------------------------
+; 禁千弐百拾壱式・八稚女・ストップ
+[Statedef 2005]
+type    = S
+movetype= A
+physics = N
+;velset = 0,0
+juggle = 0
+poweradd= 0
+anim = 2005 + var(5)
+ctrl = 0
+sprpriority = 1
+
+;---------------------[効果音]
+[state a]
+type = stopsnd
+trigger1 = time = 0
+channel = 6
+
+;---------------------[エフェクト]
+[State 50, 4];残像消去
+type = AfterImagetime
+trigger1 = animelem = 1
+time = 1
+
+;---------------------[速度]
+[state a]
+type = velmul
+trigger1 = 1
+x = 0.95
+
+;---------------------[]
+[State 821, 3] 
+type = changeState
+trigger1 = animtime = 0
+value = 0
+ctrl = 1
+
+
+;---------------------------------------------------------------------------
+;禁千弐百拾壱式・八稚女・掴み
+[Statedef 2010]
+type    = A
+movetype= A
+physics = N
+anim = 2010
+juggle  = 0
+velset = 0,0
+sprpriority = 2
+
+;---------------------[演出]
+[State 1];カメラ固定
+type = screenbound
+trigger1 = 1
+value = 1
+movecamera = 1
+
+;---------------------[エフェクト]
+[State a]
+type = EnvColor
+trigger1 = time = 0
+trigger2 = animelem = 6
+trigger3 = animelem = 10
+trigger4 = animelem = 17
+trigger5 = animelem = 26
+trigger6 = animelem = 32
+trigger7 = animelem = 37
+trigger8 = animelem = 44
+trigger9 = animelem = 55
+ignorehitpause = 1
+time = 1
+value = 255,0,0
+under = 2
+
+[State explod];ヒット
+type = Explod
+trigger1 = animelem = 50
+anim = 7080
+id = 3000
+sprpriority = 4
+postype = p1
+pos = 28,-78
+bindtime = 1
+supermove = 0
+ignorehitpause = 0
+under = 0
+
+[State explod];ヒット
+type = Explod
+trigger1 = animelem = 6
+trigger2 = animelem = 10
+trigger3 = animelem = 17
+trigger4 = animelem = 26
+trigger5 = animelem = 32
+trigger6 = animelem = 37
+trigger7 = animelem = 44
+anim = 7007
+id = 3000
+sprpriority = 4
+postype = p1
+pos = 52,-62
+bindtime = 1
+supermove = 0
+ignorehitpause = 0
+under = 0
+
+[State 1020, 4]
+type = EnvShake
+trigger1 = animelem = 55
+time = 15
+ampl = -6
+freq = 95
+phase = 95
+
+[State 50, 4];残像消去
+type = AfterImagetime
+trigger1 = time = 0;animtime = 0
+time = 1
+
+[State explod];炎
+type = Explod
+trigger1 = animelem = 55,>=0
+trigger1 = animelem = 56,<0
+anim = 7020+random%3
+id = 3000
+sprpriority = 10
+postype = p1
+pos = 10 + random%25,-45 - random%50
+bindtime = 1
+supermovetime = 0
+under = 0
+trans = addalpha
+alpha = 256,40
+
+[State explod];炎
+type = Explod
+trigger1 = animelem = 55,>=0
+trigger1 = animelem = 56,<0
+anim = 7020+random%3
+id = 3000
+sprpriority = 10
+postype = p1
+pos = 10 + random%25,-45 - random%50
+bindtime = 1
+supermovetime = 0
+under = 0
+trans = addalpha
+alpha = 256,40
+
+;---------------------[サウンド]
+[State 810, Grab Sound];
+type = PlaySnd
+trigger1 = animelem = 6
+trigger2 = animelem = 17
+trigger3 = animelem = 27
+trigger4 = animelem = 43
+value = 1300, 0
+
+[State 810, Grab Sound];
+type = PlaySnd
+trigger1 = animelem = 6
+trigger2 = animelem = 10
+trigger3 = animelem = 17
+trigger4 = animelem = 26
+trigger5 = animelem = 32
+trigger6 = animelem = 37
+trigger7 = animelem = 44
+value = 410, random%2
+
+[State 810, Grab Sound];
+type = PlaySnd
+trigger1 = animelem = 50
+value = 420, 1
+
+[State 810, Grab Sound];
+type = PlaySnd
+trigger1 = animelem = 55
+value = 1300, 3
+
+
+[State 810, Grab Sound];
+type = PlaySnd
+trigger1 = animelem = 50
+value = 2000, 0
+
+[State 810, Grab Sound];
+type = PlaySnd
+trigger1 = animelem = 55
+value = 2000, 1
+
+
+;---------------------[移動]
+
+;---------------------[演出]
+[State 210, Width];画面端の押し戻し判定
+type = Width
+trigger1 = time = 0
+edge = 40,0
+
+;---------------------[攻撃]
+[State 210, 2]
+type = HitDef
+trigger1 = animelem = 6
+trigger2 = animelem = 10
+trigger3 = animelem = 17
+trigger4 = animelem = 26
+trigger5 = animelem = 32
+trigger6 = animelem = 37
+trigger7 = animelem = 44
+attr = S, HA
+animtype  = hard
+damage    = 0,0;42 + var(8)*19,5
+priority = 9999, Hit
+getpower = 0,0
+hitflag = MAFLD
+guardflag = N
+pausetime = 0,1
+sparkno = s-1
+sparkxy = 0,0
+hitsound   = s-1,0
+guardsound = s-1,0
+guard.sparkno = s-1
+ground.type = low
+ground.slidetime = 18
+ground.hittime  = 18
+ground.velocity = 0,0
+air.velocity = 0,0
+ID = 200
+nochainID = 9999
+fall = 0
+fall.recover = 0
+kill = 0
+ground.cornerpush.veloff = 0
+air.cornerpush.veloff = 0
+
+;---------------------[相手制御]
+[state a]
+type = targetstate
+trigger1 = time = 0
+value = 2020
+
+[state a]
+type = null;targetstate
+trigger1 = animelem = 6
+trigger2 = animelem = 10
+trigger3 = animelem = 17
+trigger4 = animelem = 26
+trigger5 = animelem = 32
+trigger6 = animelem = 37
+trigger7 = animelem = 44
+value = 2020 + random%2
+
+[state a]
+type = targetstate
+trigger1 = animelem = 49,<0
+trigger1 = movehit = 1
+value = 2020 + random%2
+
+[state a]
+type = targetstate
+trigger1 = animelem = 49
+value = 2022
+
+
+[state a]
+type = targetbind
+trigger1 = animelem = 49,<0
+pos = 48,0
+
+[state a]
+type = targetbind
+trigger1 = animelem = 49
+pos = 32,0
+
+[state a]
+type = targetbind
+trigger1 = animelem = 50
+pos = 24,0
+
+[state a]
+type = null;hitadd
+trigger1 = animelem = 6
+trigger2 = animelem = 10
+trigger3 = animelem = 17
+trigger4 = animelem = 26
+trigger5 = animelem = 32
+trigger6 = animelem = 37
+trigger7 = animelem = 44
+value = 1
+
+
+[state a]
+type = targetlifeadd
+trigger1 = animelem = 6
+trigger2 = animelem = 10
+trigger3 = animelem = 17
+trigger4 = animelem = 26
+trigger5 = animelem = 32
+trigger6 = animelem = 37
+trigger7 = animelem = 44
+value = -10
+kill = 0
+
+[state a]
+type = targetlifeadd
+trigger1 = var(5) = 0
+trigger1 = animelem = 55
+value = floor(-538 * fvar(0));-308
+absolute = 1
+
+[state a]
+type = targetlifeadd
+trigger1 = var(5) = 1
+trigger1 = animelem = 55
+value = floor(-572 * fvar(0));-308
+absolute = 0
+
+;---------------------[ヘルパー]
+[state a];炎ヒット用ヘルパー
+type = Helper
+trigger1 = animelem = 55
+id = 7020
+name = "hit"
+pos = 55,-25
+postype = p1
+stateno = 7020
+helpertype = normal
+pausemovetime = 0
+keyctrl = 0 
+ownpal = 1
+persistent = 0
+ignorehitpause = 1
+
+;---------------------[立ちステートに戻る]
+[state a]
+type = changestate
+triggerall = power >= 1000 || var(20) > 0
+trigger1 = animelem = 55,>=1
+trigger1 = animelem = 58,<0
+trigger1 = command = "裏参百拾六式・豺華"
+value = 2300
+
+[state a]
+type = changestate
+trigger1 = animtime = 0
+value = 0
+ctrl = 1
+
+
+;---------------------------------------------------------------------------
+;(ENEMY)禁千弐百拾壱式・八稚女・掴まれ
+[Statedef 2020]
+type    = S
+movetype= H
+physics = N
+velset = 0,0
+sprpriority = -1
+
+;---------------------[演出]
+[State 820, 1]
+type = ChangeAnim2
+Trigger1 = Time = 0
+value = 2020
+
+;---------------------[移動]
+
+[State a]
+type = selfstate
+Trigger1 = animtime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+;(ENEMY)禁千弐百拾壱式・八稚女・掴まれ
+[Statedef 2021]
+type    = S
+movetype= H
+physics = N
+velset = 0,0
+sprpriority = -1
+
+;---------------------[演出]
+[State 820, 1]
+type = ChangeAnim2
+Trigger1 = Time = 0
+value = 2021
+
+;---------------------[移動]
+
+[State a]
+type = selfstate
+Trigger1 = animtime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+;(ENEMY)禁千弐百拾壱式・八稚女・掴まれ
+[Statedef 2022]
+type    = A
+movetype= H
+physics = N
+velset = 0,0
+sprpriority = 1
+
+;---------------------[演出]
+[State 700, 2];無敵の状態を作る
+type = NotHitBy
+trigger1 = 1
+value = SCA
+
+[State 820, 1]
+type = ChangeAnim2
+Trigger1 = Time = 0
+value = 2022
+
+[State 1];カメラ固定
+type = screenbound
+trigger1 = 1
+value = 1
+movecamera = 1
+
+;---------------------[ステート移行]
+[state a]
+type = changestate
+trigger1 = animtime = 0
+value = 2023
+
+;---------------------------------------------------------------------------
+;(ENEMY)燧杵・吹き飛び
+[Statedef 2023]
+type    = A
+movetype= H
+physics = N
+velset = 0,0
+sprpriority = -1
+
+;---------------------[演出]
+[State 700, 2];無敵の状態を作る
+type = null;NotHitBy
+trigger1 = 1
+value = SCA
+
+[State 820, 1]
+type = ChangeAnim
+Trigger1 = Time = 0
+value = 5050
+
+[State 1];カメラ固定
+type = screenbound
+trigger1 = 1
+value = 1
+movecamera = 1
+
+;---------------------[速度]
+[state a];28
+type = velset
+trigger1 = time = 0
+x = -7
+y = -6
+
+[state a]
+type = velmul
+trigger1 = time > 0
+trigger1 = vel x <= -4
+x = 0.95
+
+[State 821, 1];29
+type = VelAdd
+Trigger1 = time > 0
+y = .47
+
+[State a];炎上
+type = null;palfx
+trigger1 = time = 0
+time = 29
+mul = 180,120,220
+sinadd = 63,65,68,18
+add = 180,170,170
+color = 1
+ignorehitpause = 1
+
+[State a];炎上
+type = palfx
+trigger1 = time = 0
+time = 29
+mul = 180,120,220
+sinadd = 73,75,78,24
+add = 160,150,160
+color = 1
+ignorehitpause = 1
+
+;---------------------[ステート移行]
+[State 821, 3] 
+type = SelfState
+triggerall = Vel Y > 0
+trigger1 = Pos Y >= 0
+value = 5100
+
+;\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+; MAX禁千弐百拾壱式・八稚女
+[Statedef 2050]
+type    = S
+movetype= A
+physics = N
+velset = 0,0
+juggle = 8
+poweradd= -1000
+anim = 2050
+ctrl = 0
+sprpriority = -2
+
+;---------------------[スパキャン]
+[State a];点滅
+type = palfx
+triggerall = time <= 20
+triggerall = time % 2 = 0
+trigger1 = prevstateno = 1000
+trigger2 = prevstateno = 1100
+time = 1
+add = 256,256,256
+color = 1
+ignorehitpause = 1
+
+[State a];ゲージ
+type = poweradd
+triggerall = time = 0
+trigger1 = prevstateno = 1000
+trigger2 = prevstateno = 1100
+value = -1000
+
+;---------------------[ゲージ]
+[state a]
+type = poweradd
+trigger1 = var(20) = 0
+trigger1 = time = 0
+value = -2000
+
+[state a]
+type = varset
+trigger1 = time = 0
+v = 20
+value = 0
+
+;---------------------[無敵]
+[state a]
+type = nothitby
+trigger1 = animelem = 12,<=0
+value = SCA
+time = 1
+
+;---------------------[超必殺技演出]
+[state a]
+type = removeexplod
+trigger1 = time = 0
+id = 3000
+
+[State 2000, 2]
+type = Pause
+trigger1 = time = 1
+time = 28
+movetime = 28
+anim = -1
+darken = 0
+
+[State 1000, 5]
+type = Explod
+trigger1 = time = 3
+anim = 6010
+sprpriority = -9999
+postype = p1
+pos = -24,-88
+bindtime = 1
+under = 0
+ownpal = 1
+pausemovetime = 999
+supermovetime = 999
+
+[State 1000, 5]
+type = Explod
+trigger1 = Time = 13
+anim = 6011
+sprpriority = 3
+postype = p1
+pos = -24,-88
+bindtime = 1
+under = 0
+ownpal = 1
+pausemovetime = 999
+supermovetime = 999
+
+[State 3040, 7]
+type = EnvColor
+trigger1 = time = 1
+persistent = 0
+ignorehitpause = 1
+time = 4
+value = 255,255,255
+under = 2
+
+[State 3040, 7]
+type = EnvColor
+trigger1 = time = 5
+persistent = 0
+ignorehitpause = 1
+time = 24
+value = 0,0,0
+under = 2
+
+[State 2000, 6]
+type = PlaySnd
+trigger1 = Time = 1
+value = 3000,1
+
+;---------------------[効果音]
+[State 2000, 6];
+type = PlaySnd
+trigger1 = animelem = 1
+value = 2050,0
+
+[State 2000, 6];ダッシュ
+type = PlaySnd
+trigger1 = animelem = 11
+value = 100,0
+channel = 8
+loop = 1
+
+;---------------------[速度]
+[state a]
+type = velset
+trigger1 = animelem = 11
+x = 9
+
+;---------------------[エフェクト]
+[State 50, 4];残像
+type = AfterImage
+trigger1 = animelem = 6
+time = -1
+trans = none
+timegap = 2
+framegap = 2
+length = 5
+ignorehitpause = 1
+palbright = 3,3,64
+;palcontrast = 225,225,225
+palpostbright = 0,0,0
+paladd = 0,0,0
+palmul = 1,1,1
+
+;---------------------[エフェクト]
+[State a]
+type = EnvColor
+trigger1 = movehit
+persistent = 0
+ignorehitpause = 1
+time = 1
+value = 255,255,255
+under = 2
+
+;---------------------[演出]
+[State 210, Width];画面端の押し戻し判定
+type = Width
+trigger1 = animelem = 1
+edge = 24,0
+
+;---------------------[攻撃]
+[State 240, 2]
+type = HitDef
+trigger1 = animelem = 6
+attr = S, HA
+animtype  = hard
+damage    = 0+var(8)*19,9
+priority = 9, Hit
+getpower = 0,0
+guardflag = M
+pausetime = 0,0
+sparkno = s7007
+sparkxy = -12,-50
+hitsound   = s410,1
+guard.sparkno = s7012
+guardsound = s120,1
+ground.type = low
+ground.slidetime = 18
+ground.hittime  = 18
+ground.velocity = -7
+air.velocity = -2,-9
+guard.velocity = -12
+yaccel = 0.47
+fall = 0
+fall.recover = 0
+yaccel = 0.45
+id = 200
+;nochainID = 9999
+p2facing = 1
+p1stateno = 2060
+;p2stateno = 2070
+kill = 0
+ground.cornerpush.veloff = 0
+air.cornerpush.veloff = 0
+guard.cornerpush.veloff = -12
+;airguard.cornerpush.veloff = 0
+
+
+;---------------------[]
+[state a]
+type = changestate
+trigger1 = animtime = 0
+trigger2 = moveguarded
+value = 2005
+
+;---------------------------------------------------------------------------
+;MAX禁千弐百拾壱式・八稚女・掴み
+[Statedef 2060]
+type    = A
+movetype= A
+physics = N
+anim = 2060
+juggle  = 8
+velset = 0,0
+sprpriority = 2
+
+;---------------------[演出]
+[State 1];カメラ固定
+type = screenbound
+trigger1 = 1
+value = 1
+movecamera = 1
+
+;---------------------[エフェクト]
+[State a]
+type = EnvColor
+triggerall = numtarget
+trigger1 = time = 0
+trigger2 = animelem = 4
+trigger3 = animelem = 8
+trigger4 = animelem = 12
+trigger5 = animelem = 16
+trigger6 = animelem = 20
+trigger7 = animelem = 25
+trigger8 = animelem = 44
+trigger9 = animelem = 52
+trigger10= animelem = 60
+ignorehitpause = 1
+time = 1
+value = 255,0,0
+under = 2
+
+[State explod];ヒット
+type = Explod
+triggerall = numtarget
+trigger1 = animelem = 4
+anim = 7007
+id = 3000
+sprpriority = 4
+postype = p1
+pos = 30,-69
+bindtime = 1
+supermove = 0
+ignorehitpause = 0
+under = 0
+
+[State explod];ヒット
+type = Explod
+trigger1 = animelem = 8
+trigger2 = animelem = 16
+anim = 7007
+id = 3000
+sprpriority = 4
+postype = p1
+pos = 24,-32
+bindtime = 1
+supermove = 0
+ignorehitpause = 0
+under = 0
+
+[State explod];ヒット
+type = Explod
+trigger1 = animelem = 12
+trigger2 = animelem = 20
+anim = 7007
+id = 3000
+sprpriority = 4
+postype = p1
+pos = -28,-32
+bindtime = 1
+supermove = 0
+ignorehitpause = 0
+under = 0
+
+[State explod];ヒット
+type = Explod
+trigger1 = animelem = 25
+anim = 7007
+id = 3000
+sprpriority = 4
+postype = p1
+pos = 24,-36
+bindtime = 1
+supermove = 0
+ignorehitpause = 0
+under = 0
+
+[State explod];ヒット
+type = Explod
+trigger1 = animelem = 25
+anim = 7007
+id = 3000
+sprpriority = 4
+postype = p1
+pos = -30,-20
+bindtime = 1
+supermove = 0
+ignorehitpause = 0
+under = 0
+
+[State a]
+type = Explod
+trigger1 = animelem = 44
+trigger2 = animelem = 52
+trigger3 = animelem = 60
+anim = 7050
+id = 3000
+sprpriority = 10
+postype = p1
+pos = 0,-5
+bindtime = -1
+removetime = 18
+under = 0
+trans = addalpha
+alpha = 215,200
+ownpal = 1
+scale = 1.2,1.2
+
+[State a]
+type = Explod
+trigger1 = animelem = 44
+trigger2 = animelem = 52
+trigger3 = animelem = 60
+anim = 7051
+id = 3000
+sprpriority = -10
+postype = p1
+pos = 0,-5
+bindtime = -1
+removetime = 18
+under = 0
+trans = addalpha
+alpha = 215,200
+ownpal = 1
+scale = 1.2,1.2
+
+[State 1020, 4]
+type = EnvShake
+trigger1 = animelem = 44
+trigger2 = animelem = 52
+trigger3 = animelem = 60
+time = 15
+ampl = -6
+freq = 95
+phase = 95
+
+[State 50, 4];残像消去
+type = AfterImagetime
+trigger1 = time = 0;animtime = 0
+time = 1
+
+[State explod];炎
+type = null;Explod
+trigger1 = animelem = 55,>=0
+trigger1 = animelem = 56,<0
+anim = 7020+random%3
+id = 3000
+sprpriority = 10
+postype = p1
+pos = 10 + random%25,-45 - random%50
+bindtime = 1
+supermovetime = 0
+under = 0
+trans = addalpha
+alpha = 256,40
+
+[State explod];炎
+type = null;Explod
+trigger1 = animelem = 55,>=0
+trigger1 = animelem = 56,<0
+anim = 7020+random%3
+id = 3000
+sprpriority = 10
+postype = p1
+pos = 10 + random%25,-45 - random%50
+bindtime = 1
+supermovetime = 0
+under = 0
+trans = addalpha
+alpha = 256,40
+
+;---------------------[サウンド]
+[State 810, Grab Sound];
+type = PlaySnd
+trigger1 = animelem = 4
+value = 300, 1
+
+[State 810, Grab Sound];
+type = PlaySnd
+triggerall = numtarget
+trigger1 = animelem = 4
+trigger2 = animelem = 8
+trigger3 = animelem = 12
+trigger4 = animelem = 16
+trigger5 = animelem = 20
+trigger6 = animelem = 25
+trigger7 = animelemtime(25) = 2
+value = 410, 1
+
+[State 810, Grab Sound];
+type = PlaySnd
+trigger1 = animelem = 44
+trigger2 = animelem = 52
+trigger3 = animelem = 60
+value = 850, 0
+
+[State 810, Grab Sound];
+type = PlaySnd
+trigger1 = animelem = 60
+value = 1300, 3
+
+[State 810, Grab Sound];
+type = PlaySnd
+trigger1 = animelem = 10
+value = 2050, 1
+
+[State 810, Grab Sound];
+type = PlaySnd
+trigger1 = animelem = 12
+value = 2050, 2
+
+[State 810, Grab Sound];
+type = PlaySnd
+trigger1 = animelem = 30
+value = 2050, 3
+
+[State 810, Grab Sound];
+type = PlaySnd
+trigger1 = animelem = 56
+value = 2050, 4
+
+
+
+
+;---------------------[移動]
+
+;---------------------[演出]
+[State 210, Width];画面端の押し戻し判定
+type = Width
+trigger1 = time = 0
+edge = 40,0
+
+;---------------------[変数]
+
+;---------------------[相手制御]
+[state a]
+type = targetstate
+trigger1 = time = 0
+value = 2070
+
+[state a]
+type = targetbind
+trigger1 = time = 0
+pos = 20,0
+
+[state a]
+type = targetbind
+trigger1 = animelem = 4
+pos = 0,0
+
+
+[state a]
+type = targetstate
+trigger1 = animelem = 8
+trigger2 = animelem = 12
+trigger3 = animelem = 16
+trigger4 = animelem = 20
+trigger5 = animelem = 25
+trigger6 = animelem = 44
+trigger7 = animelem = 52
+value = 2071
+
+[state a]
+type = targetstate
+trigger1 = animelem = 60
+value = 2072
+
+
+
+[state a]
+type = targetlifeadd
+trigger1 = animelem = 8
+trigger2 = animelem = 16
+trigger3 = animelem = 25
+trigger4 = animelem = 44
+value = floor(-69 * fvar(0))
+kill = 0
+
+[state a]
+type = targetlifeadd
+trigger1 = animelem = 12
+trigger2 = animelem = 20
+trigger3 = animelem = 52
+value = floor(-59 * fvar(0))
+kill = 0
+
+[state a]
+type = targetlifeadd
+trigger1 = animelem = 60
+value = floor(-128 * fvar(0))
+
+;581
+
+;---------------------[ヘルパー]
+[state a];炎ヒット用ヘルパー
+type = Helper
+trigger1 = animelem = 60
+id = 7020
+name = "hit"
+pos = 0,-25
+postype = p2
+stateno = 7020
+helpertype = normal
+pausemovetime = 0
+keyctrl = 0 
+ownpal = 1
+persistent = 0
+ignorehitpause = 1
+
+;---------------------[立ちステートに戻る]
+[state a]
+type = changestate
+triggerall = numtarget = 0
+trigger1 = animelem = 7
+value = 2080
+
+[state a]
+type = changestate
+trigger1 = animtime = 0
+value = 0
+ctrl = 1
+
+
+;---------------------------------------------------------------------------
+;(ENEMY)MAX禁千弐百拾壱式・八稚女・掴まれ
+[Statedef 2070]
+type    = S
+movetype= H
+physics = N
+velset = 0,0
+sprpriority = -5
+
+;---------------------[演出]
+[State 820, 1]
+type = ChangeAnim2
+Trigger1 = Time = 0
+value = 2070
+
+[state a]
+type = turn
+trigger1 = animelem = 3
+
+;---------------------[移動]
+[State a]
+type = selfstate
+Trigger1 = time = 180
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+;(ENEMY)MAX禁千弐百拾壱式・八稚女・裂かれ
+[Statedef 2071]
+type    = S
+movetype= H
+physics = N
+velset = 0,0
+sprpriority = -5
+
+;---------------------[演出]
+[State 820, 1]
+type = ChangeAnim2
+Trigger1 = Time = 0
+value = 2071
+
+;---------------------[移動]
+[State a]
+type = selfstate
+Trigger1 = time = 180
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+;(ENEMY)燧杵・吹き飛び
+[Statedef 2072]
+type    = A
+movetype= H
+physics = N
+velset = 0,0
+sprpriority = -1
+
+;---------------------[演出]
+[State 700, 2];無敵の状態を作る
+type = null;NotHitBy
+trigger1 = 1
+value = SCA
+
+[State 820, 1]
+type = ChangeAnim
+Trigger1 = Time = 0
+value = 5050
+
+[State 1];カメラ固定
+type = screenbound
+trigger1 = 1
+value = 1
+movecamera = 1
+
+;---------------------[速度]
+[state a]
+type = posset
+trigger1 = time = 0
+y = 10
+
+[state a];28
+type = velset
+trigger1 = time = 0
+x = 5
+y = -5
+
+[state a]
+type = velmul
+trigger1 = time > 0
+trigger1 = vel x <= -3
+x = 0.95
+
+[State 821, 1];29
+type = VelAdd
+Trigger1 = time > 0
+y = .47
+
+[State a];炎上
+type = palfx
+trigger1 = time = 0
+time = 19
+mul = 180,120,220
+sinadd = 73,75,78,24
+add = 160,150,160
+color = 1
+ignorehitpause = 1
+;---------------------[ステート移行]
+[State 821, 3] 
+type = SelfState
+triggerall = Vel Y > 0
+trigger1 = Pos Y >= 0
+value = 5100
+
+
+;\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+;熱闘禁千弐百拾壱式・八稚女・掴み
+[Statedef 2080]
+type    = A
+movetype= A
+physics = N
+anim = 2080
+juggle  = 0
+velset = 0,0
+sprpriority = 2
+
+;---------------------[演出]
+[State 1];カメラ固定
+type = screenbound
+trigger1 = 1
+value = 1
+movecamera = 1
+
+;---------------------[エフェクト]
+[State a]
+type = EnvColor
+trigger1 = movehit = 1
+ignorehitpause = 1
+time = 1
+value = 255,0,0
+under = 2
+
+[State a]
+type = Explod
+trigger1 = facing = 1
+trigger1 = animelem = 6
+anim = 2090
+id = 3000
+sprpriority = 10
+postype = p1
+pos = -16,-64
+bindtime = 1
+under = 0
+ownpal = 1
+scale = 1.5,1.5
+
+[State a]
+type = Explod
+trigger1 = facing = -1
+trigger1 = animelem = 6
+anim = 2090
+id = 3000
+sprpriority = 10
+postype = p1
+pos = -16,-64
+bindtime = 1
+under = 0
+ownpal = 1
+facing = -1
+scale = 1.5,1.5
+
+[State 1020, 4]
+type = EnvShake
+trigger1 = animelem = 19
+trigger2 = animelem = 27
+trigger3 = animelem = 35
+trigger4 = animelem = 43
+trigger5 = animelem = 51
+trigger6 = animelem = 59
+trigger7 = animelem = 67
+trigger8 = animelem = 75
+time = 3
+ampl = -3
+freq = 95
+phase = 95
+
+;---------------------[サウンド]
+[State 810, Grab Sound];
+type = PlaySnd
+trigger1 = animelem = 5
+value = 2080, 0
+
+[State 810, Grab Sound];
+type = PlaySnd
+trigger1 = animelem = 19
+trigger2 = animelem = 27
+trigger3 = animelem = 35
+trigger4 = animelem = 43
+trigger5 = animelem = 51
+trigger6 = animelem = 59
+trigger7 = animelem = 67
+trigger8 = animelem = 75
+value = 850, 0
+
+;---------------------[移動]
+
+;---------------------[演出]
+[State 210, Width];画面端の押し戻し判定
+type = Width
+trigger1 = time = 0
+edge = 40,0
+
+;---------------------[変数]
+
+;---------------------[相手制御]
+[state a]
+type = targetbind
+trigger1 = animelem = 76,<0
+pos = 0,0
+
+;---------------------[攻撃]
+[State 240, 2]
+type = HitDef
+trigger1 = animelem = 19
+trigger2 = animelem = 27
+trigger3 = animelem = 35
+trigger4 = animelem = 43
+trigger5 = animelem = 51
+trigger6 = animelem = 59
+trigger7 = animelem = 67
+attr = A, HA
+affectteam = B
+animtype  = hard
+damage    = 100,9
+priority = 9, Hit
+getpower = 0,0
+guardflag = N
+pausetime = 0,0
+sparkno = s7001
+sparkxy = -12,0
+hitsound   = s400,4
+guard.sparkno = s7012
+guardsound = s120,1
+ground.type = low
+ground.slidetime = 18
+ground.hittime  = 18
+ground.velocity = -2,-9
+air.velocity = -2,-9
+guard.velocity = -12
+yaccel = 0.47
+fall = 0
+fall.recover = 0
+yaccel = 0.45
+id = 200
+;nochainID = 9999
+p2facing = 1
+p2stateno = 2085
+kill = 0
+ground.cornerpush.veloff = 0
+air.cornerpush.veloff = 0
+guard.cornerpush.veloff = -12
+;airguard.cornerpush.veloff = 0
+
+
+[State 240, 2]
+type = HitDef
+trigger1 = animelem = 75
+attr = A, HA
+affectteam = B
+animtype  = hard
+damage    = 100,9
+priority = 9, Hit
+getpower = 0,0
+guardflag = N
+pausetime = 0,0
+sparkno = s7001
+sparkxy = -12,0
+hitsound   = s400,4
+guard.sparkno = s7012
+guardsound = s120,1
+ground.type = low
+ground.slidetime = 18
+ground.hittime  = 18
+ground.velocity = -2,-9
+air.velocity = -2,-9
+guard.velocity = -12
+yaccel = 0.47
+fall = 0
+fall.recover = 0
+yaccel = 0.45
+id = 200
+;nochainID = 9999
+p2facing = 1
+p2stateno = 2023
+ground.cornerpush.veloff = 0
+air.cornerpush.veloff = 0
+guard.cornerpush.veloff = -12
+;airguard.cornerpush.veloff = 0
+
+;---------------------[立ちステートに戻る]
+[state a]
+type = changestate
+trigger1 = animtime = 0
+value = 0
+ctrl = 1
+
+
+;---------------------------------------------------------------------------
+;(ENEMY)熱闘禁千弐百拾壱式・八稚女・裂かれ
+[Statedef 2085]
+type    = S
+movetype= H
+physics = N
+velset = 0,0
+sprpriority = -5
+
+;---------------------[演出]
+[State 820, 1]
+type = ChangeAnim2
+Trigger1 = Time = 0
+value = 2085
+
+;---------------------[移動]
+[State a]
+type = selfstate
+Trigger1 = time = 180
+value = 0
+ctrl = 1
+
+
+
+
+;\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+; 裏百八式・八酒杯
+[Statedef 2100]
+type    = S
+movetype= A
+physics = N
+velset = 0,0
+juggle = 8
+poweradd= 0
+anim = 2100
+ctrl = 0
+sprpriority = 1
+
+
+;---------------------[コマンド判定]
+[state a]
+type = varset
+trigger1 = time = 0
+v = 5
+value = 0
+
+[state a]
+type = varset
+trigger1 = time = 0
+v = 6
+value = 0
+
+;---------------------[スパキャン]
+[State a];点滅
+type = palfx
+triggerall = time <= 20
+triggerall = time % 2 = 0
+trigger1 = prevstateno = 1000
+trigger2 = prevstateno = 1100
+time = 1
+add = 256,256,256
+color = 1
+ignorehitpause = 1
+
+[State a];ゲージ
+type = poweradd
+triggerall = time = 0
+trigger1 = prevstateno = 1000
+trigger2 = prevstateno = 1100
+value = -1000
+
+;---------------------[ゲージ]
+[state a]
+type = poweradd
+trigger1 = var(20) = 0
+trigger1 = time = 0
+value = -1000
+
+[state a]
+type = varset
+trigger1 = time = 0
+v = 20
+value = 0
+
+;---------------------[無敵]
+[state a]
+type = nothitby
+trigger1 = animelem = 3,<=0
+value = SCA
+time = 1
+
+;---------------------[超必殺技演出]
+[state a]
+type = removeexplod
+trigger1 = time = 0
+id = 3000
+
+[State 2000, 2]
+type = Pause
+trigger1 = time = 1
+time = 28
+movetime = 28
+anim = -1
+darken = 0
+
+[State 1000, 5]
+type = Explod
+trigger1 = time = 3
+anim = 6000
+sprpriority = -9999
+postype = p1
+pos = -13,-92
+bindtime = 1
+under = 0
+ownpal = 1
+pausemovetime = 999
+supermovetime = 999
+
+[State 1000, 5]
+type = Explod
+trigger1 = Time = 13
+anim = 6001
+sprpriority = 3
+postype = p1
+pos = -13,-92
+bindtime = 1
+under = 0
+ownpal = 1
+pausemovetime = 999
+supermovetime = 999
+
+[State 3040, 7]
+type = EnvColor
+trigger1 = time = 1
+persistent = 0
+ignorehitpause = 1
+time = 4
+value = 255,255,255
+under = 2
+
+[State 3040, 7]
+type = EnvColor
+trigger1 = time = 5
+persistent = 0
+ignorehitpause = 1
+time = 24
+value = 0,0,0
+under = 2
+
+[State 2000, 6]
+type = PlaySnd
+trigger1 = Time = 1
+value = 3000,0
+
+;---------------------[効果音]
+[State 2000, 6];
+type = PlaySnd
+trigger1 = animelem = 1
+value = 1300,1
+
+[State 2000, 6];
+type = PlaySnd
+trigger1 = animelemtime(3) = 1
+value = 2100,0
+channel = 7
+
+;---------------------[エフェクト]
+[State explod];
+type = Explod
+trigger1 = animelem = 2
+anim = 2106
+id = 3000
+sprpriority = 5
+postype = p1
+pos = 0,0
+removetime = -1
+bindtime = -1
+pausemovetime = 999
+supermovetime = 999
+under = 0
+trans = addalpha
+alpha = 245,150
+ownpal = 1
+
+;---------------------[]
+[state a]
+type = changestate
+trigger1 = animelem = 3,>=0
+trigger1 = (command != "おしっぱなしx") && (command != "おしっぱなしy")
+trigger2 = animelemtime(3) >= 180
+value = 2105
+
+
+
+;---------------------------------------------------------------------------
+; 裏百八式・八酒杯・闇払い
+[Statedef 2105]
+type    = S
+movetype= A
+physics = N
+juggle  = 7
+poweradd= 0
+velset = 0,0
+anim = 2105
+sprpriority = 1
+ctrl = 0
+
+;---------------------[どこキャン]
+[State a];点滅
+type = palfx
+triggerall = var(20) > 0
+triggerall = time <= 5
+trigger1 = prevstateno = 230
+trigger2 = prevstateno = 240
+trigger3 = prevstateno = 430
+trigger4 = prevstateno = 440
+time = 1
+add = 256,256,256
+color = 1
+ignorehitpause = 1
+
+[State a];MAXゲージ
+type = varadd
+triggerall = var(20) > 0
+triggerall = time = 0
+trigger1 = prevstateno = 230
+trigger2 = prevstateno = 240
+trigger3 = prevstateno = 430
+trigger4 = prevstateno = 440
+v = 20
+value = -150
+
+;---------------------[コマンド判定]
+[state a]
+type = varset
+trigger1 = time = 0
+v = 5
+value = 0
+
+[state a]
+type = varset
+trigger1 = time = 0
+v = 6
+value = 0
+
+[state a]
+type = varset
+trigger1 = time = 0
+trigger1 = command = "x"
+v = 5
+value = 0
+
+[state a]
+type = varset
+trigger1 = time = 0
+trigger1 = command = "y"
+v = 5
+value = 1
+
+;---------------------[サウンド]
+[State a];
+type = stopSnd
+trigger1 = time = 0
+channel = 7
+
+[State a];
+type = PlaySnd
+trigger1 = animelem = 2
+value = 1000, random%2
+
+[State a];
+type = PlaySnd
+trigger1 = animelem = 4
+value = 1000, 2
+
+;---------------------[エフェクト]
+[state a]
+type = removeexplod
+trigger1 = time = 0
+id = 3000
+
+[State explod];
+type = Explod
+trigger1 = time = 0
+anim = 2107
+id = 3000
+sprpriority = 5
+postype = p1
+pos = 0,0
+bindtime = -1
+pausemovetime = 999
+supermovetime = 999
+under = 0
+trans = addalpha
+alpha = 245,150
+ownpal = 1
+
+[State explod];
+type = Explod
+trigger1 = animelemtime(3) = 1
+anim = 1005
+id = 3000
+sprpriority = 5
+postype = p1
+pos = 0,0
+bindtime = -1
+supermove = 0
+under = 0
+trans = addalpha
+alpha = 245,150
+ownpal = 1
+
+;---------------------[ヘルパー]
+[state a];ヘルパー
+type = Helper
+trigger1 = animelemtime(4) = 3
+id = 2110
+name = "hit"
+pos = 48,0
+postype = p1
+stateno = 2110
+helpertype = normal
+pausemovetime = 0
+keyctrl = 0 
+ownpal = 1
+persistent = 0
+ignorehitpause = 1
+
+;---------------------[立ちステートに戻る]
+[state a]
+type = changestate
+trigger1 = animtime = 0
+value = 0
+ctrl = 1
+
+
+;----------------------------------------------------------------------------
+;(HELPER)火柱発射用ヘルパー
+[Statedef 2110]
+type = A
+ctrl = 0
+anim = 8000;2110
+velset = 0,0
+movetype = I
+physics = N
+sprpriority = 10
+
+[state a]
+type = AssertSpecial
+trigger1 = 1
+flag = noshadow
+flag2 = invisible
+
+[state a]
+type = velset
+trigger1 = time = 1
+x = 3.2
+
+;---------------------[ヘルパー]
+[state a];ヘルパー
+type = Helper
+trigger1 = time % 11 = 0
+id = 2111
+name = "hit"
+pos = 0,0
+postype = p1
+stateno = 2111
+helpertype = normal
+pausemovetime = 0
+keyctrl = 0 
+ownpal = 1
+
+;---------------------[ステート移行]
+[state a]
+type = destroyself
+trigger1 = frontedgedist <= -100
+trigger2 = time = 300
+
+;----------------------------------------------------------------------------
+;(HELPER)火柱
+[Statedef 2111]
+type = A
+ctrl = 0
+anim = 2111
+velset = 0,0
+movetype = A
+physics = N
+sprpriority = 10
+
+[state a]
+type = AssertSpecial
+trigger1 = 1
+flag = noshadow
+flag2 = invisible
+
+;---------------------[効果音]
+[State 2000, 6];
+type = PlaySnd
+trigger1 = time = 0
+value = 2100,1
+
+;---------------------[エフェクト]
+[State explod];
+type = Explod
+trigger1 = time = 0
+anim = 2120
+id = 3000
+sprpriority = 5
+postype = p1
+pos = 0,0
+bindtime = 1
+under = 0
+trans = addalpha
+alpha = 245,150
+ownpal = 1
+
+[State 1020, 4]
+type = EnvShake
+trigger1 = time = 0
+time = 20
+ampl = -6
+freq = 95
+phase = 95
+
+;---------------------[攻撃]
+[State 240, 2]
+type = HitDef
+trigger1 = enemy,stateno != [2140,2142]
+trigger1 = animelem = 2
+attr = S, HP
+animtype  = hard
+damage    = 0,0
+priority = 7, Hit
+getpower = 0,0
+hitflag = MA
+guardflag = M
+pausetime = 12,13
+sparkno = s-1;7002
+sparkxy = 0,0
+hitsound   = s400,1
+guard.sparkno = s-1;7012
+guardsound = s120,1
+ground.type = low
+ground.slidetime = 18
+ground.hittime  = 18
+ground.velocity = -1.5,-11.
+air.velocity = -1.5,-11.
+guard.velocity = -12
+yaccel = 0.52;41
+air.fall = 1
+fall.recover = 0
+yaccel = 0.45
+id = 9999
+nochainID = 9999
+kill = 0
+
+[state a]
+type = targetstate
+trigger1 = movehit
+value = 2140
+persistent = 0
+ignorehitpause = 1
+
+;---------------------[ヘルパー]
+[state a];炎ヒット用ヘルパー
+type = Helper
+trigger1 = movehit
+id = 7020
+name = "hit"
+pos = 0,0
+postype = p2
+stateno = 7020
+helpertype = normal
+pausemovetime = 0
+keyctrl = 0 
+ownpal = 1
+persistent = 0
+ignorehitpause = 1
+
+;---------------------[ステート移行]
+[state a]
+type = changestate
+trigger1 = movehit
+value = 2125
+
+[state a]
+type = destroyself
+trigger1 = animtime = 0
+
+;----------------------------------------------------------------------------
+;(HELPER)火柱・ヒット
+[Statedef 2125]
+type = A
+ctrl = 0
+anim = 2125
+velset = 0,0
+movetype = A
+physics = N
+sprpriority = -5
+
+[state a]
+type = posset
+trigger1 = anim = 2125
+trigger1 = numtarget
+trigger1 = time > 0
+x = target,pos x
+y = 0
+
+[state a]
+type = AssertSpecial
+trigger1 = 1
+flag = noshadow
+
+;---------------------[変数]
+[state a]
+type = varset
+trigger1 = time = 0
+v = 1
+value = 0
+
+[state a]
+type = varadd
+trigger1 = 1
+v = 1
+value = 1
+
+[state a]
+type = varadd
+trigger1 = target,stateno = 2142
+v = 1
+value = 30
+
+[state a]
+type = targetstate
+trigger1 = var(1) >= 450
+value = 811
+
+;---------------------[ステート移行]
+[state a]
+type = changestate
+trigger1 = var(1) >= 450
+trigger2 = target,stateno != [2140,2142]
+value = 2126
+
+;----------------------------------------------------------------------------
+;(HELPER)火柱・消滅
+[Statedef 2126]
+type = A
+ctrl = 0
+anim = 2126
+velset = 0,0
+movetype = A
+physics = N
+sprpriority = -5
+
+[state a]
+type = AssertSpecial
+trigger1 = 1
+flag = noshadow
+
+;---------------------[変数]
+
+;---------------------[ステート移行]
+[state a]
+type = destroyself
+trigger1 = animtime = 0
+
+;---------------------------------------------------------------------------
+;(ENEMY)裏百八式・八酒杯・ヒット硬直
+[Statedef 2140]
+type    = A
+movetype= H
+physics = N
+velset = 0,0
+sprpriority = -1
+
+[state a]
+type = statetypeset
+trigger1 = pos y < 0
+value = A
+
+[state a]
+type = statetypeset
+trigger1 = pos y = 0
+value = S
+
+;---------------------[演出]
+[State 820, 1]
+type = ChangeAnim2
+Trigger1 = Time = 0
+value = 2140
+
+[State 1];カメラ固定
+type = screenbound
+trigger1 = 1
+value = 1
+movecamera = 1
+
+[State a];炎上
+type = palfx
+trigger1 = time = 0
+time = 24
+mul = 180,120,220
+sinadd = 73,75,78,24
+add = 160,150,160
+color = 1
+ignorehitpause = 1
+
+;---------------------[ステート移行]
+[state a]
+type = changestate
+trigger1 = animtime = 0
+value = 2141
+
+;---------------------------------------------------------------------------
+;(ENEMY)裏百八式・八酒杯・ヒット硬直2
+[Statedef 2141]
+type    = A
+movetype= H
+physics = N
+velset = 0,0
+sprpriority = -1
+
+[state a]
+type = statetypeset
+trigger1 = pos y < 0
+value = A
+
+[state a]
+type = statetypeset
+trigger1 = pos y = 0
+value = S
+
+;---------------------[演出]
+[State 820, 1]
+type = ChangeAnim2
+Trigger1 = Time = 0
+value = 2141
+
+[State 1];カメラ固定
+type = screenbound
+trigger1 = 1
+value = 1
+movecamera = 1
+
+[state a]
+type = lifeadd
+trigger1 = time % 6 = 0
+value = -3
+
+
+[State a];炎上
+type = palfx
+trigger1 = time % 12 = 0
+time = 12
+mul = 180,120,220
+sinadd = 73,75,78,24
+add = 160,150,160
+color = 1
+ignorehitpause = 1
+
+;---------------------[ステート移行]
+[state a]
+type = changestate
+triggerall = time > 5
+trigger1 = command = "F"
+trigger2 = command = "B"
+trigger3 = command = "U"
+trigger4 = command = "D"
+value = 2142
+
+;---------------------[ステート移行]
+[state a]
+type = changestate
+trigger1 = life = 0
+value = 811
+
+;---------------------------------------------------------------------------
+;(ENEMY)裏百八式・八酒杯・ヒット硬直3
+[Statedef 2142]
+type    = A
+movetype= H
+physics = N
+velset = 0,0
+sprpriority = -1
+
+[state a]
+type = statetypeset
+trigger1 = pos y < 0
+value = A
+
+[state a]
+type = statetypeset
+trigger1 = pos y = 0
+value = S
+
+;---------------------[演出]
+[State 820, 1]
+type = ChangeAnim2
+Trigger1 = Time = 0
+value = 2142
+
+[State 1];カメラ固定
+type = screenbound
+trigger1 = 1
+value = 1
+movecamera = 1
+
+;---------------------[ステート移行]
+[state a]
+type = changestate
+trigger1 = animtime = 0
+value = 2141
+
+
+;\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+; 裏参百拾壱式・析爪櫛
+[Statedef 2200]
+type    = S
+movetype= A
+physics = N
+velset = 0,0
+juggle = 8
+poweradd= 0
+anim = 2200
+ctrl = 0
+sprpriority = 1
+
+
+;---------------------[コマンド判定]
+[state a]
+type = varset
+trigger1 = time = 0
+v = 5
+value = 0
+
+[state a]
+type = varset
+trigger1 = time = 0
+v = 6
+value = 0
+
+[state a]
+type = varset
+trigger1 = time = 0
+trigger1 = command = "a"
+v = 5
+value = 0
+
+[state a]
+type = varset
+trigger1 = time = 0
+trigger1 = command = "b"
+v = 5
+value = 1
+
+[state a]
+type = changeanim
+trigger1 = time = 0
+trigger1 = var(5) = 1
+value = 2201
+
+;---------------------[スパキャン]
+[State a];点滅
+type = palfx
+triggerall = time <= 20
+triggerall = time % 2 = 0
+trigger1 = prevstateno = 1000
+trigger2 = prevstateno = 1100
+time = 1
+add = 256,256,256
+color = 1
+ignorehitpause = 1
+
+[State a];ゲージ
+type = poweradd
+triggerall = time = 0
+trigger1 = prevstateno = 1000
+trigger2 = prevstateno = 1100
+value = -1000
+
+;---------------------[ゲージ]
+[state a]
+type = poweradd
+trigger1 = var(20) = 0
+trigger1 = time = 0
+value = -1000
+
+[state a]
+type = varset
+trigger1 = time = 0
+v = 20
+value = 0
+
+;---------------------[無敵]
+[state a]
+type = nothitby
+trigger1 = animelem = 6,<=0
+value = SCA
+time = 1
+
+;---------------------[超必殺技演出]
+[state a]
+type = removeexplod
+trigger1 = time = 0
+id = 3000
+
+[State 2000, 2]
+type = Pause
+trigger1 = time = 2
+time = 28
+movetime = 28
+anim = -1
+darken = 0
+
+[State 1000, 5]
+type = Explod
+trigger1 = time = 5
+anim = 6000
+sprpriority = -9999
+postype = p1
+pos = 8,-80
+bindtime = 1
+under = 0
+ownpal = 1
+pausemovetime = 999
+supermovetime = 999
+
+[State 1000, 5]
+type = Explod
+trigger1 = Time = 15
+anim = 6001
+sprpriority = 3
+postype = p1
+pos = 8,-80
+bindtime = 1
+under = 0
+ownpal = 1
+pausemovetime = 999
+supermovetime = 999
+
+[State 3040, 7]
+type = EnvColor
+trigger1 = time = 3
+persistent = 0
+ignorehitpause = 1
+time = 4
+value = 255,255,255
+under = 2
+
+[State 3040, 7]
+type = EnvColor
+trigger1 = time = 7
+persistent = 0
+ignorehitpause = 1
+time = 24
+value = 0,0,0
+under = 2
+
+[State 2000, 6]
+type = PlaySnd
+trigger1 = Time = 3
+value = 3000,0
+
+;---------------------[効果音]
+[State 2000, 6];
+type = PlaySnd
+trigger1 = animelem = 2
+value = 1300,2
+
+[State 2000, 6];
+type = PlaySnd
+trigger1 = animelem = 6
+value = 1500,0
+
+[State 2000, 6];
+type = PlaySnd
+trigger1 = animelem = 10
+value = 1500,1
+
+
+;---------------------[無敵]
+[state a]
+type = nothitby
+trigger1 = animelem = 5,<0
+value = SCA
+
+;---------------------[速度]
+[state a]
+type = posadd
+trigger1 = animelem = 3
+trigger2 = animelem = 4
+trigger3 = animelem = 5
+x = 16
+
+[state a]
+type = statetypeset
+trigger1 = animelem = 7
+value = A
+
+[state a]
+type = velset
+trigger1 = var(5) = 0
+trigger1 = animelem = 7
+x = 6
+y = -4
+
+[state a]
+type = velset
+trigger1 = var(5) = 1
+trigger1 = animelem = 7
+x = 8
+y = -6
+
+
+[state a];16
+type = veladd
+trigger1 = var(5) = 0
+trigger1 = animelem = 7,>=0
+y = 0.48
+
+[state a];24
+type = veladd
+trigger1 = var(5) = 1
+trigger1 = animelem = 7,>=0
+y = 0.48
+
+
+;---------------------[エフェクト]
+[State a]
+type = EnvColor
+trigger1 = animelem = 11,>=0
+trigger1 = movehit = 1
+persistent = 0
+ignorehitpause = 1
+time = 1
+value = 255,0,0
+under = 2
+
+[State explod];炎
+type = Explod
+trigger1 = animelem = 11
+anim = 1510
+id = 1500
+sprpriority = 5
+postype = p1
+pos = 0,0
+bindtime = 1
+supermove = 0
+under = 0
+trans = addalpha
+alpha = 245,150
+ownpal = 1
+
+;---------------------[演出]
+
+
+;---------------------[攻撃]
+[state a];打撃防御
+type = reversaldef
+trigger1 = animelem = 11,<0
+reversal.attr = SCA,NA,SA,HA,NP,SP,HP
+pausetime = 6,7
+sparkno = s-1;7012
+sparkxy = 15,0
+hitsound = s120,1
+numhits = 0
+
+[State 240, 2]
+type = HitDef
+trigger1 = animelem = 11
+attr = A, HA
+animtype  = hard
+damage    = 0+var(8)*19,9
+priority = 9, Hit
+getpower = 0,0
+guardflag = H
+pausetime = 0,0
+sparkno = s7001
+sparkxy = -12,-50
+hitsound   = s400,1
+guard.sparkno = s7012
+guardsound = s120,1
+ground.type = low
+ground.slidetime = 18
+ground.hittime  = 18
+ground.velocity = -2,-9
+air.velocity = -2,-9
+guard.velocity = -12
+yaccel = 0.47
+fall = 1
+fall.recover = 0
+yaccel = 0.45
+id = 200
+;nochainID = 9999
+p2facing = 1
+p1stateno = 2210
+;p2stateno = 2220
+kill = 0
+ground.cornerpush.veloff = 0
+air.cornerpush.veloff = 0
+guard.cornerpush.veloff = -12
+;airguard.cornerpush.veloff = 0
+
+;---------------------[ヘルパー]
+[state a];炎ヒット用ヘルパー
+type = Helper
+trigger1 = animelem = 11,>=0
+trigger1 = movehit = 1
+id = 7020
+name = "hit"
+pos = 0,0
+postype = p2
+stateno = 7020
+helpertype = normal
+pausemovetime = 0
+keyctrl = 0 
+ownpal = 1
+persistent = 0
+ignorehitpause = 1
+
+;---------------------[]
+[state a]
+type = changestate
+trigger1 = vel y > 0
+trigger1 = pos y >= 0
+value = 2205
+
+;---------------------------------------------------------------------------
+; 裏参百拾壱式・析爪櫛・着地
+[Statedef 2205]
+type    = S
+movetype= I
+physics = N
+juggle  = 7
+poweradd= 0
+velset = 0,0
+anim = 2205 + var(5)
+sprpriority = 1
+ctrl = 0
+
+;---------------------[サウンド]
+[State a];着地
+type = PlaySnd
+trigger1 = time = 0
+value = 41,0
+
+;---------------------[エフェクト]
+[state a]
+type = removeexplod
+trigger1 = time = 0
+id = 3000
+
+;---------------------[移動]
+[state a]
+type = posset
+trigger1 = time = 0
+y = 0
+
+[state a]
+type = posadd
+trigger1 = animelem = 3
+x = 16
+
+[state a]
+type = posadd
+trigger1 = animelem = 4
+x = 8
+
+;---------------------[立ちステートに戻る]
+[state a]
+type = changestate
+trigger1 = animtime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+;裏参百拾壱式・析爪櫛・掴み
+[Statedef 2210]
+type    = A
+movetype= A
+physics = N
+anim = 2210
+juggle  = 0
+velset = 0,0
+sprpriority = 2
+
+;---------------------[演出]
+[State 1];カメラ固定
+type = screenbound
+trigger1 = 1
+value = 1
+movecamera = 1
+
+;---------------------[エフェクト]
+[State a]
+type = EnvColor
+trigger1 = time = 0
+persistent = 0
+ignorehitpause = 1
+time = 1
+value = 255,0,0
+under = 2
+
+[State a]
+type = Explod
+trigger1 = animelem = 4
+anim = 7050
+id = 3000
+sprpriority = 10
+postype = p1
+pos = 54,0
+bindtime = -1
+removetime = 18
+under = 0
+trans = addalpha
+alpha = 215,200
+ownpal = 1
+
+[State a]
+type = Explod
+trigger1 = animelem = 4
+anim = 7051
+id = 3000
+sprpriority = -10
+postype = p1
+pos = 54,0
+bindtime = -1
+removetime = 18
+under = 0
+trans = addalpha
+alpha = 215,200
+ownpal = 1
+
+[State a]
+type = EnvColor
+trigger1 = movehit
+trigger1 = animelem = 19,>=0
+trigger1 = animelem = 21,<0
+persistent = 0
+ignorehitpause = 1
+time = 1
+value = 255,0,0
+under = 2
+
+[State a]
+type = EnvColor
+trigger1 = movehit
+trigger1 = animelem = 21,>=0
+trigger1 = animelem = 23,<0
+persistent = 0
+ignorehitpause = 1
+time = 1
+value = 255,0,0
+under = 2
+
+[State a]
+type = EnvColor
+trigger1 = movehit
+trigger1 = animelem = 23,>=0
+trigger1 = animelem = 25,<0
+persistent = 0
+ignorehitpause = 1
+time = 1
+value = 255,0,0
+under = 2
+
+[State a]
+type = EnvColor
+trigger1 = movehit
+trigger1 = animelem = 25,>=0
+trigger1 = animelem = 27,<0
+persistent = 0
+ignorehitpause = 1
+time = 1
+value = 255,0,0
+under = 2
+
+[State a]
+type = EnvColor
+trigger1 = movehit
+trigger1 = animelem = 27,>=0
+trigger1 = animelem = 29,<0
+persistent = 0
+ignorehitpause = 1
+time = 1
+value = 255,0,0
+under = 2
+
+[State a]
+type = EnvColor
+trigger1 = movehit
+trigger1 = animelem = 29,>=0
+persistent = 0
+ignorehitpause = 1
+time = 1
+value = 255,0,0
+under = 2
+
+
+
+[State explod];ヒット
+type = null;Explod
+trigger1 = animelem = 50
+anim = 7080
+id = 3000
+sprpriority = 4
+postype = p1
+pos = 28,-78
+bindtime = 1
+supermove = 0
+ignorehitpause = 0
+under = 0
+
+[State explod];ヒット
+type = null;Explod
+trigger1 = animelem = 6
+anim = 7007
+id = 3000
+sprpriority = 4
+postype = p1
+pos = 52,-62
+bindtime = 1
+supermove = 0
+ignorehitpause = 0
+under = 0
+
+[State 1020, 4]
+type = EnvShake
+trigger1 = animelem = 4
+time = 15
+ampl = -6
+freq = 95
+phase = 95
+
+[State explod];炎
+type = Explod
+trigger1 = animelem = 19
+trigger2 = animelem = 26
+anim = 1110
+id = 1100
+sprpriority = 5
+postype = p1
+pos = 0,0
+bindtime = 1
+supermove = 0
+under = 0
+trans = addalpha
+alpha = 245,150
+ownpal = 1
+
+[State explod];炎
+type = Explod
+trigger1 = animelem = 23
+trigger2 = animelem = 30
+anim = 1120
+id = 1100
+sprpriority = 5
+postype = p1
+pos = 0,0
+bindtime = 1
+supermove = 0
+under = 0
+trans = addalpha
+alpha = 245,150
+ownpal = 1
+
+
+;---------------------[サウンド]
+[State 810, Grab Sound];
+type = PlaySnd
+trigger1 = animelem = 4
+value = 850, 0
+
+[State 810, Grab Sound];
+type = PlaySnd
+trigger1 = animelem = 12
+value = 40, 1
+
+[State 810, Grab Sound];
+type = PlaySnd
+trigger1 = animelem = 19
+trigger2 = animelem = 26
+value = 1100, 2
+
+[State 810, Grab Sound];
+type = PlaySnd
+trigger1 = animelem = 7
+value = 2300, 1
+
+;---------------------[演出]
+[State 210, Width];画面端の押し戻し判定
+type = Width
+trigger1 = 1
+edge = 60,0
+
+
+;---------------------[移動]
+[state a]
+type = posset
+trigger1 = time = 0
+y = 0
+
+[state a]
+type = posadd
+trigger1 = animelem = 2
+trigger2 = animelem = 3
+trigger3 = animelem = 4
+trigger4 = animelem = 10
+trigger5 = animelem = 11
+x = 16
+
+[state a]
+type = posadd
+trigger1 = animelem = 5
+x = 8
+
+[state a]
+type = statetypeset
+trigger1 = animelem = 12
+value = A
+
+[state a]
+type = velset
+trigger1 = animelem = 12
+y = -6
+
+[state a];
+type = veladd
+trigger1 = animelem = 20,>0;12,>0
+y = 0.3
+
+;---------------------[相手制御]
+[state a]
+type = targetstate
+trigger1 = time = 0
+value = 2220
+
+[state a]
+type = targetbind
+trigger1 = time = 0
+pos = 44,0
+
+[state a]
+type = targetbind
+trigger1 = animelem = 2
+pos = 64,-34
+
+[state a]
+type = targetbind
+trigger1 = animelem = 3
+pos = 58,-12
+
+[state a]
+type = targetbind
+trigger1 = animelem = 4
+pos = 54,-3
+
+[state a]
+type = targetbind
+trigger1 = animelem = 5
+pos = 42,-3
+
+[state a]
+type = targetbind
+trigger1 = animelem = 7
+pos = 35,-4
+
+[state a]
+type = targetbind
+trigger1 = animelem = 8
+pos = 26,-4
+
+[state a]
+type = targetbind
+trigger1 = animelem = 9
+pos = 13,-4
+
+[state a]
+type = targetbind
+trigger1 = animelem = 10
+pos = 23,-40
+
+[state a]
+type = targetbind
+trigger1 = animelem = 11
+pos = 26,-68
+
+[state a]
+type = targetbind
+trigger1 = animelem = 12
+pos = 25,-98
+
+[state a]
+type = targetbind
+trigger1 = animelem = 13
+pos = 21,-98
+
+[state a]
+type = targetbind
+trigger1 = animelem = 14
+pos = -4,-103
+
+[state a]
+type = targetbind
+trigger1 = animelem = 15
+pos = -16,-93
+
+[state a]
+type = targetbind
+trigger1 = animelem = 16
+pos = -20,-88
+
+[state a]
+type = targetbind
+trigger1 = animelem = 17
+pos = -5,-89
+
+[state a]
+type = targetbind
+trigger1 = animelem = 18
+pos = 28,-85
+
+[state a]
+type = targetbind
+trigger1 = animelem = 19
+pos = 28,-40
+
+
+[state a]
+type = targetlifeadd
+trigger1 = animelem = 4
+value = -48
+kill = 0
+
+
+;---------------------[攻撃]
+[State 240, 2]
+type = HitDef
+trigger1 = animelem = 19
+trigger2 = animelem = 21
+trigger3 = animelem = 23
+trigger4 = animelem = 25
+trigger5 = animelem = 27
+attr = A, HA
+animtype  = hard
+damage    = 59+var(8)*19,9
+priority = 7, Hit
+getpower = 0,0
+guardflag = N
+pausetime = 9,10
+sparkno = s7002
+sparkxy = -22,-87
+hitsound   = s400,1
+guard.sparkno = s7012
+guardsound = s120,1
+ground.type = low
+ground.slidetime = 18
+ground.hittime  = 18
+ground.velocity = -2.5,-6.
+air.velocity = -2.5,-6.
+guard.velocity = -12
+yaccel = 0.52;41
+fall = 1
+fall.recover = 0
+yaccel = 0.45
+id = 200
+nochainID = 9999
+palfx.time = 60
+palfx.mul = 180,120,220
+palfx.sinadd = 73,75,78,24
+palfx.add = 160,150,160
+palfx.color = 1
+kill = 0
+
+[State 240, 2]
+type = HitDef
+trigger1 = animelem = 29
+attr = A, HA
+animtype  = up
+damage    = 199+var(8)*19,9
+priority = 7, Hit
+getpower = 0,0
+guardflag = N
+pausetime = 13,14
+sparkno = s7002
+sparkxy = -22,-87
+hitsound   = s400,1
+guard.sparkno = s7012
+guardsound = s120,1
+ground.type = low
+ground.slidetime = 18
+ground.hittime  = 18
+ground.velocity = -4.5,-7.
+air.velocity = -4.5,-7.
+guard.velocity = -12
+yaccel = 0.52;41
+fall = 1
+fall.recover = 0
+yaccel = 0.45
+id = 9999
+nochainID = 9999
+palfx.time = 60
+palfx.mul = 180,120,220
+palfx.sinadd = 73,75,78,24
+palfx.add = 160,150,160
+palfx.color = 1
+
+;---------------------[ヘルパー]
+[state a];炎ヒット用ヘルパー
+type = Helper
+trigger1 = movehit = 1
+trigger1 = animelem = 19,>=0
+trigger1 = animelem = 21,<0
+id = 7020
+name = "hit"
+pos = 55,-25
+postype = p1
+stateno = 7020
+helpertype = normal
+pausemovetime = 0
+keyctrl = 0 
+ownpal = 1
+persistent = 0
+ignorehitpause = 1
+
+[state a];炎ヒット用ヘルパー
+type = Helper
+trigger1 = movehit = 1
+trigger1 = animelem = 21,>=0
+trigger1 = animelem = 23,<0
+id = 7020
+name = "hit"
+pos = 55,-25
+postype = p1
+stateno = 7020
+helpertype = normal
+pausemovetime = 0
+keyctrl = 0 
+ownpal = 1
+persistent = 0
+ignorehitpause = 1
+
+[state a];炎ヒット用ヘルパー
+type = Helper
+trigger1 = movehit = 1
+trigger1 = animelem = 23,>=0
+trigger1 = animelem = 25,<0
+id = 7020
+name = "hit"
+pos = 55,-25
+postype = p1
+stateno = 7020
+helpertype = normal
+pausemovetime = 0
+keyctrl = 0 
+ownpal = 1
+persistent = 0
+ignorehitpause = 1
+
+[state a];炎ヒット用ヘルパー
+type = Helper
+trigger1 = movehit = 1
+trigger1 = animelem = 25,>=0
+trigger1 = animelem = 27,<0
+id = 7020
+name = "hit"
+pos = 55,-25
+postype = p1
+stateno = 7020
+helpertype = normal
+pausemovetime = 0
+keyctrl = 0 
+ownpal = 1
+persistent = 0
+ignorehitpause = 1
+
+[state a];炎ヒット用ヘルパー
+type = Helper
+trigger1 = movehit = 1
+trigger1 = animelem = 27,>=0
+trigger1 = animelem = 29,<0
+id = 7020
+name = "hit"
+pos = 55,-25
+postype = p1
+stateno = 7020
+helpertype = normal
+pausemovetime = 0
+keyctrl = 0 
+ownpal = 1
+persistent = 0
+ignorehitpause = 1
+
+[state a];炎ヒット用ヘルパー
+type = Helper
+trigger1 = movehit = 1
+trigger1 = animelem = 29,>=0
+id = 7020
+name = "hit"
+pos = 55,-25
+postype = p1
+stateno = 7020
+helpertype = normal
+pausemovetime = 0
+keyctrl = 0 
+ownpal = 1
+persistent = 0
+ignorehitpause = 1
+
+;---------------------[立ちステートに戻る]
+[state a]
+type = changestate
+trigger1 = vel y > 0
+trigger1 = pos y >= 0
+value = 2215
+
+;---------------------------------------------------------------------------
+; 裏参百拾壱式・析爪櫛・着地
+[Statedef 2215]
+type    = S
+movetype= I
+physics = N
+juggle  = 0
+poweradd= 0
+velset = 0,0
+anim = 2215
+sprpriority = 1
+ctrl = 0
+
+;---------------------[サウンド]
+[State a];着地
+type = PlaySnd
+trigger1 = time = 0
+value = 41,0
+
+;---------------------[エフェクト]
+[state a]
+type = removeexplod
+trigger1 = time = 0
+id = 3000
+
+;---------------------[移動]
+[state a]
+type = posset
+trigger1 = time = 0
+y = 0
+
+;---------------------[立ちステートに戻る]
+[state a]
+type = changestate
+trigger1 = animtime = 0
+value = 0
+ctrl = 1
+
+
+
+;---------------------------------------------------------------------------
+;(ENEMY)裏参百拾壱式・析爪櫛・掴まれ
+[Statedef 2220]
+type    = S
+movetype= H
+physics = N
+velset = 0,0
+sprpriority = 4
+
+;---------------------[演出]
+[State 820, 1]
+type = ChangeAnim2
+Trigger1 = Time = 0
+value = 2220
+
+[State a]
+type = sprpriority
+Trigger1 = animelem = 12
+value = -4
+
+[State a]
+type = sprpriority
+Trigger1 = animelem = 16
+value = 4
+
+;---------------------[移動]
+
+[State a]
+type = selfstate
+Trigger1 = animtime = 0
+value = 0
+ctrl = 1
+
+;\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+; 裏参百拾六式・豺華
+[Statedef 2300]
+type    = S
+movetype= A
+physics = N
+velset = 0,0
+juggle = 0
+poweradd= 0
+anim = 2300
+ctrl = 0
+sprpriority = 1
+
+;---------------------[コマンド判定]
+[state a]
+type = varset
+trigger1 = time = 0
+v = 5
+value = 0
+
+[state a]
+type = varset
+trigger1 = time = 0
+v = 6
+value = 0
+
+;---------------------[ゲージ]
+[state a]
+type = poweradd
+trigger1 = var(20) = 0
+trigger1 = time = 0
+value = -1000
+
+[state a]
+type = varset
+trigger1 = time = 0
+v = 20
+value = 0
+
+;---------------------[無敵]
+[state a]
+type = nothitby
+trigger1 = 1
+value = SCA
+time = 1
+
+;---------------------[超必殺技演出]
+[state a]
+type = removeexplod
+trigger1 = time = 0
+id = 3000
+
+[State 2000, 2]
+type = Pause
+trigger1 = time = 1
+time = 28
+movetime = 28
+anim = -1
+darken = 0
+
+[State 1000, 5]
+type = Explod
+trigger1 = time = 3
+anim = 6010
+sprpriority = -9999
+postype = p1
+pos = 40,-110
+bindtime = 1
+under = 0
+ownpal = 1
+pausemovetime = 999
+supermovetime = 999
+
+[State 1000, 5]
+type = Explod
+trigger1 = Time = 13
+anim = 6011
+sprpriority = 3
+postype = p1
+pos = 40,-110
+bindtime = 1
+under = 0
+ownpal = 1
+pausemovetime = 999
+supermovetime = 999
+
+[State 3040, 7]
+type = EnvColor
+trigger1 = time = 1
+persistent = 0
+ignorehitpause = 1
+time = 4
+value = 255,255,255
+under = 2
+
+[State 3040, 7]
+type = EnvColor
+trigger1 = time = 5
+persistent = 0
+ignorehitpause = 1
+time = 24
+value = 0,0,0
+under = 2
+
+[State 2000, 6]
+type = PlaySnd
+trigger1 = Time = 1
+value = 3000,1
+
+;---------------------[効果音]
+[State 2000, 6];
+type = PlaySnd
+trigger1 = animelem = 1
+value = 2300,0
+
+[State 2000, 6];
+type = PlaySnd
+trigger1 = animelem = 5
+value = 1200,2
+
+;---------------------[エフェクト]
+[State a]
+type = EnvColor
+trigger1 = movehit
+persistent = 0
+ignorehitpause = 1
+time = 1
+value = 255,0,0
+under = 2
+
+;---------------------[演出]
+[State 210, Width];画面端の押し戻し判定
+type = Width
+trigger1 = animelem = 1
+edge = 60,0
+
+;---------------------[攻撃]
+[State 240, 2]
+type = HitDef
+trigger1 = animelem = 4
+attr = S, HA
+animtype  = hard
+damage    = 20+var(8)*19,9
+priority = 7, Hit
+getpower = 0,0
+guardflag = N
+pausetime = 26,36
+sparkno = s7007
+sparkxy = -15,-72
+hitsound   = s410,1
+guard.sparkno = s7012
+guardsound = s120,1
+ground.type = high
+ground.slidetime = 18
+ground.hittime  = 18
+ground.velocity = -4.5,-7.
+air.velocity = -4.5,-7.
+guard.velocity = -12
+yaccel = 0.52;41
+fall = 1
+fall.recover = 0
+yaccel = 0.45
+id = 200
+nochainID = 9999
+ground.cornerpush.veloff = 0
+air.cornerpush.veloff = 0
+guard.cornerpush.veloff = 0
+airguard.cornerpush.veloff = 0
+kill = 0
+
+;---------------------[]
+[state a]
+type = changestate
+trigger1 = movehit
+value = 2310
+
+[state a]
+type = changestate
+trigger1 = animtime = 0
+value = 0
+ctrl = 1
+
+
+;---------------------------------------------------------------------------
+; 裏参百拾六式・豺華・追加攻撃
+[Statedef 2310]
+type    = S
+movetype= A
+physics = N
+velset = 0,0
+juggle = 0
+poweradd= 0
+anim = 2310
+ctrl = 0
+sprpriority = 1
+
+;---------------------[コマンド判定]
+[state a]
+type = varset
+trigger1 = time = 0
+v = 5
+value = 0
+
+[state a]
+type = varset
+trigger1 = time = 0
+v = 4
+value = 30
+
+;---------------------[無敵]
+[state a]
+type = nothitby
+trigger1 = 1
+value = SCA
+time = 1
+
+;---------------------[効果音]
+[State 2000, 6];
+type = PlaySnd
+trigger1 = animelem = 11
+value = 2300,1
+
+[State 2000, 6];
+type = PlaySnd
+trigger1 = animelem = 3
+value = 1200,2
+
+[State 2000, 6];
+type = PlaySnd
+trigger1 = animelem = 23
+value = 1300,3
+
+;---------------------[エフェクト]
+[State explod];目
+type = Explod
+trigger1 = animelem = 12
+anim = 2311
+id = 2311
+sprpriority = 20
+postype = p1
+pos = 0,0
+bindtime = 1
+supermovetime = 0
+under = 0
+trans = addalpha
+alpha = 256,40
+
+[State 1020, 4]
+type = EnvShake
+trigger1 = animelem = 23
+time = 34
+ampl = -6
+freq = 95
+phase = 95
+
+[State explod];火柱
+type = Explod
+trigger1 = animelem = 23
+anim = 2321
+id = 2321
+sprpriority = 20
+postype = p1
+pos = 0,0
+bindtime = 1
+supermovetime = 0
+under = 0
+trans = addalpha
+alpha = 256,40
+scale = 1,1.2
+
+;---------------------[移動]
+[state a]
+type = posadd
+trigger1 = animelem = 7
+x = 8
+
+;---------------------[ヘルパー]
+[state a];攻撃判定用ヘルパー
+type = Helper
+trigger1 = animelem = 3
+id = 2315
+name = "hit"
+pos = 82,-114
+postype = p1
+stateno = 2315
+helpertype = normal
+pausemovetime = 0
+keyctrl = 0 
+ownpal = 1
+persistent = 0
+ignorehitpause = 1
+
+[state a];火柱用ヘルパー
+type = Helper
+trigger1 = animelem = 23
+id = 2320
+name = "hit"
+pos = 0,0
+postype = p1
+stateno = 2320
+helpertype = normal
+pausemovetime = 0
+keyctrl = 0 
+ownpal = 1
+persistent = 0
+ignorehitpause = 1
+
+;---------------------[演出]
+[State 210, Width];画面端の押し戻し判定
+type = Width
+trigger1 = animelem = 1
+edge = 60,0
+
+[state a]
+type = changestate
+trigger1 = animtime = 0
+value = 0
+ctrl = 1
+
+;----------------------------------------------------------------------------
+;(HELPER)攻撃判定
+[Statedef 2315]
+type = A
+ctrl = 0
+anim = 2315
+velset = 0,0
+movetype = A
+physics = N
+sprpriority = 10
+
+[state a]
+type = AssertSpecial
+trigger1 = 1
+flag = noshadow
+flag2 = invisible
+
+;---------------------[エフェクト]
+[State a]
+type = EnvColor
+trigger1 = movehit = 1
+;persistent = 0
+;ignorehitpause = 1
+time = 1
+value = 255,0,0
+under = 2
+
+
+
+;---------------------[移動]
+[state a]
+type = posset
+trigger1 = 1
+y = enemy,pos y
+
+;---------------------[攻撃]
+[State 240, 2]
+type = HitDef
+trigger1 = animelem = 1
+trigger2 = animelem = 2
+trigger3 = animelem = 3
+trigger4 = animelem = 4
+attr = A, HP
+animtype  = hard
+damage    = 10,10
+priority = 7, Hit
+getpower = 0,0
+guardflag = N
+pausetime = 4,1
+sparkno = s7007
+sparkxy = -15,-40
+hitsound   = s410,1
+guard.sparkno = s7012
+guardsound = s120,1
+ground.type = high
+ground.slidetime = 18
+ground.hittime  = 18
+ground.velocity = -2.5,-10.
+air.velocity = -2.5,-10.
+guard.velocity = -12
+yaccel = 0.52;41
+fall = 1
+fall.recover = 0
+yaccel = 0.45
+id = 200
+nochainID = 9999
+kill = 0
+
+[State 240, 2]
+type = HitDef
+trigger1 = animelem = 5
+attr = A, HP
+animtype  = up
+damage    = 15+var(8)*19,9
+priority = 7, Hit
+getpower = 0,0
+guardflag = M
+pausetime = 12,13
+sparkno = s7002
+sparkxy = -22,0
+hitsound   = s400,1
+guard.sparkno = s7012
+guardsound = s120,1
+ground.type = low
+ground.slidetime = 18
+ground.hittime  = 18
+ground.velocity = 0,-13.
+air.velocity = 0,-13.
+guard.velocity = -12
+yaccel = 0.52;41
+fall = 1
+fall.recover = 0
+yaccel = 0.56
+id = 9999
+nochainID = 9999
+palfx.time = 60
+palfx.mul = 180,120,220
+palfx.sinadd = 73,75,78,24
+palfx.add = 160,150,160
+palfx.color = 1
+kill = 0
+
+;---------------------[ヘルパー]
+[state a];炎ヒット用ヘルパー
+type = Helper
+trigger1 = animelem = 5,>=0
+trigger1 = movehit = 1
+id = 7020
+name = "hit"
+pos = 0,0
+postype = p2
+stateno = 7020
+helpertype = normal
+pausemovetime = 0
+keyctrl = 0 
+ownpal = 1
+persistent = 0
+ignorehitpause = 1
+
+;---------------------[ステート移行]
+[state a]
+type = destroyself
+trigger1 = animtime = 0
+
+;----------------------------------------------------------------------------
+;(HELPER)火柱
+[Statedef 2320]
+type = S
+ctrl = 0
+anim = 2320
+velset = 0,0
+movetype = A
+physics = N
+sprpriority = 10
+
+[state a]
+type = AssertSpecial
+trigger1 = 1
+flag = noshadow
+flag2 = invisible
+
+;---------------------[エフェクト]
+
+;---------------------[攻撃]
+[State 240, 2]
+type = HitDef
+trigger1 = 1
+attr = S, HP
+animtype  = hard
+damage    = 99+var(8)*19,9
+priority = 7, Hit
+getpower = 0,0
+hitflag = MAFLD
+guardflag = N
+pausetime = 0,0
+sparkno = s-1;7002
+sparkxy = 0,0
+hitsound   = s400,1
+guard.sparkno = s-1;7012
+guardsound = s120,1
+ground.type = low
+ground.slidetime = 18
+ground.hittime  = 18
+ground.velocity = -1.5,-11.
+air.velocity = -1.5,-11.
+guard.velocity = -12
+yaccel = 0.52;41
+air.fall = 1
+fall.recover = 0
+yaccel = 0.45
+palfx.time = 70
+palfx.mul = 180,140,220
+palfx.sinadd = 63,65,68,18
+;palfx.add = 220,130,114
+palfx.add = 180,170,170
+id = 9999
+
+[state a]
+type = targetstate
+trigger1 = movehit
+value = 2325
+persistent = 0
+ignorehitpause = 1
+
+;---------------------[ヘルパー]
+[state a];炎ヒット用ヘルパー
+type = Helper
+trigger1 = movehit
+id = 7020
+name = "hit"
+pos = 0,0
+postype = p2
+stateno = 7020
+helpertype = normal
+pausemovetime = 0
+keyctrl = 0 
+ownpal = 1
+persistent = 0
+ignorehitpause = 1
+
+;---------------------[ステート移行]
+[state a]
+type = destroyself
+trigger1 = animtime = 0
+
+
+
+;---------------------------------------------------------------------------
+;(ENEMY)MAXАнкоку Жигоку Гокураку Отоши・吹き飛び
+[Statedef 2325]
+type    = A
+movetype= H
+physics = N
+velset = 0,0
+sprpriority = -1
+
+;---------------------[演出]
+[State 700, 2];無敵の状態を作る
+type = NotHitBy
+trigger1 = 1
+value = SCA
+
+[State 820, 1]
+type = ChangeAnim2
+Trigger1 = Time = 0
+value = 2325
+
+[State 1];カメラ固定
+type = screenbound
+trigger1 = 1
+value = 1
+movecamera = 1
+
+;---------------------[速度]
+[state a]
+type = velset
+trigger1 = time = 0
+x = -1
+y = -15
+
+[State 821, 1]
+type = VelAdd
+Trigger1 = 1
+y = .5
+
+[State a];炎上
+type = palfx
+trigger1 = time = 0
+time = 999
+mul = 180,120,220
+sinadd = 73,75,78,24
+add = 160,150,160
+color = 1
+ignorehitpause = 1
+
+[State a];炎上
+type = palfx
+trigger1 = vel y > 0
+trigger1 = pos y >= 0
+time = 1
+mul = 180,120,220
+sinadd = 73,75,78,24
+add = 160,150,160
+color = 1
+ignorehitpause = 1
+
+;---------------------[ステート移行]
+[State 821, 3] 
+type = SelfState
+triggerall = Vel Y > 0
+trigger1 = Pos Y >= 0
+value = 5100
+
+;\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+; 名称不明
+[Statedef 2500]
+type    = S
+movetype= A
+physics = N
+velset = 0,0
+juggle = 8
+poweradd= -1000
+anim = 2500
+ctrl = 0
+sprpriority = -2
+
+;---------------------[スパキャン]
+[State a];点滅
+type = palfx
+triggerall = time <= 20
+triggerall = time % 2 = 0
+trigger1 = prevstateno = 1000
+trigger2 = prevstateno = 1100
+time = 1
+add = 256,256,256
+color = 1
+ignorehitpause = 1
+
+[State a];ゲージ
+type = poweradd
+triggerall = time = 0
+trigger1 = prevstateno = 1000
+trigger2 = prevstateno = 1100
+value = -1000
+
+;---------------------[ゲージ]
+[state a]
+type = poweradd
+trigger1 = var(20) = 0
+trigger1 = time = 0
+value = -2000
+
+[state a]
+type = varset
+trigger1 = time = 0
+v = 20
+value = 0
+
+;---------------------[無敵]
+[state a]
+type = nothitby
+trigger1 = animelem = 8,<=0
+value = SCA
+time = 1
+
+;---------------------[超必殺技演出]
+[state a]
+type = removeexplod
+trigger1 = time = 0
+id = 3000
+
+[State 2000, 2]
+type = Pause
+trigger1 = time = 1
+time = 28
+movetime = 28
+anim = -1
+darken = 0
+
+[State 1000, 5]
+type = Explod
+trigger1 = time = 3
+anim = 6010
+sprpriority = -9999
+postype = p1
+pos = -20,-80
+bindtime = 1
+under = 0
+ownpal = 1
+pausemovetime = 999
+supermovetime = 999
+
+[State 1000, 5]
+type = Explod
+trigger1 = Time = 13
+anim = 6011
+sprpriority = 3
+postype = p1
+pos = -20,-80
+bindtime = 1
+under = 0
+ownpal = 1
+pausemovetime = 999
+supermovetime = 999
+
+[State 3040, 7]
+type = EnvColor
+trigger1 = time = 1
+persistent = 0
+ignorehitpause = 1
+time = 4
+value = 255,255,255
+under = 2
+
+[State 3040, 7]
+type = EnvColor
+trigger1 = time = 5
+persistent = 0
+ignorehitpause = 1
+time = 24
+value = 0,0,0
+under = 2
+
+[State 2000, 6]
+type = PlaySnd
+trigger1 = Time = 1
+value = 3000,1
+
+;---------------------[効果音]
+[State 2000, 6];
+type = PlaySnd
+trigger1 = animelem = 1
+value = 2500,0
+
+[State 2000, 6];ダッシュ
+type = PlaySnd
+trigger1 = animelem = 8
+value = 100,0
+channel = 9
+loop = 1
+
+;---------------------[エフェクト]
+[State 50, 4];残像
+type = AfterImage
+trigger1 = animelem = 6
+time = -1
+trans = none
+timegap = 2
+framegap = 2
+length = 5
+ignorehitpause = 1
+palbright = 3,3,64
+;palcontrast = 225,225,225
+palpostbright = 0,0,0
+paladd = 0,0,0
+palmul = 1,1,1
+
+;---------------------[移動]
+[state a]
+type = velset
+trigger1 = animelem = 8
+x = 9
+
+;---------------------[立ちステートに戻る]
+[state a]
+type = changestate
+trigger1 = animelem = 8,>=0
+trigger1 = p2dist x <= 80
+value = 2505
+
+[state a]
+type = changestate
+trigger1 = time = 60
+value = 1301
+
+;---------------------------------------------------------------------------
+; 名称不明・肘打ち
+[Statedef 2505]
+type    = S
+movetype= A
+physics = N
+juggle  = 7
+poweradd= 0
+velset = 9.0,0
+anim = 2505
+sprpriority = 1
+ctrl = 0
+
+;---------------------[サウンド]
+[State a];
+type = PlaySnd
+trigger1 = animelem = 4
+value = 300, 1
+
+[State 50, 4];残像消去
+type = AfterImagetime
+trigger1 = animtime = 0
+time = 1
+
+;---------------------[移動]
+[state a]
+type = velmul
+trigger1 = 1
+x = 0.95
+
+;---------------------[攻撃]
+[State 240, 2]
+type = HitDef
+trigger1 = animelem = 5
+attr = S, SA
+animtype  = hard
+damage    = 99+var(8)*19,9
+priority = 7, Hit
+getpower = 46,46
+guardflag = M
+pausetime = 4,3
+sparkno = s7002
+sparkxy = -22,-62
+hitsound   = s400,1
+guard.sparkno = s7012
+guardsound = s120,1
+ground.type = low
+ground.slidetime = 18
+ground.hittime  = 18
+ground.velocity = -8
+air.velocity = -4.5,-7.
+guard.velocity = -4
+yaccel = 0.52;41
+air.fall = 1
+fall.recover = 0
+yaccel = 0.45
+id = 200
+nochainID = 9999
+p2facing = 1
+kill = 0
+
+;---------------------[立ちステートに戻る]
+[state a]
+type = changestate
+trigger1 = movehit
+value = 2510
+
+[state a]
+type = changestate
+trigger1 = animtime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+;名称不明・掴み
+[Statedef 2510]
+type    = A
+movetype= A
+physics = N
+anim = 2510
+juggle  = 8
+velset = 0,0
+sprpriority = 2
+
+;---------------------[演出]
+[State 1];カメラ固定
+type = screenbound
+trigger1 = 1
+value = 1
+movecamera = 1
+
+;---------------------[エフェクト]
+[State a]
+type = EnvColor
+trigger1 = time = 0
+trigger2 = animelem = 5
+trigger3 = animelem = 10
+trigger4 = animelem = 15
+;trigger5 = animtime = 0
+ignorehitpause = 1
+time = 1
+value = 255,0,0
+under = 2
+
+[State explod];ヒット
+type = Explod
+trigger1 = animelem = 5
+trigger2 = animelem = 10
+trigger3 = animelem = 15
+;trigger4 = animtime = 0
+anim = 7007
+id = 3000
+sprpriority = 4
+postype = p1
+pos = 52,-62
+bindtime = 1
+supermove = 0
+ignorehitpause = 0
+under = 0
+
+[State 50, 4];残像消去
+type = AfterImagetime
+trigger1 = time = 0
+time = 1
+
+;---------------------[サウンド]
+[State 810, Grab Sound];
+type = PlaySnd
+trigger1 = animelem = 3
+value = 2500, 1
+
+[State 810, Grab Sound];
+type = PlaySnd
+trigger1 = animelem = 5
+trigger2 = animelem = 10
+trigger3 = animelem = 15
+;trigger4 = animtime = 0
+value = 410, 1;random%2
+
+;---------------------[移動]
+
+;---------------------[演出]
+[State 210, Width];画面端の押し戻し判定
+type = Width
+trigger1 = time = 0
+edge = 40,0
+
+;---------------------[攻撃]
+[State 210, 2]
+type = HitDef
+trigger1 = animelem = 5
+trigger2 = animelem = 10
+trigger3 = animelem = 15
+;trigger4 = animtime = 0
+attr = S, HA
+animtype  = hard
+damage    = 0,0;42 + var(8)*19,5
+priority = 9999, Hit
+getpower = 0,0
+hitflag = MAFLD
+guardflag = N
+pausetime = 0,1
+sparkno = s-1
+sparkxy = 0,0
+hitsound   = s-1,0
+guardsound = s-1,0
+guard.sparkno = s-1
+ground.type = low
+ground.slidetime = 18
+ground.hittime  = 18
+ground.velocity = 0,0
+air.velocity = 0,0
+ID = 200
+nochainID = 9999
+fall = 0
+fall.recover = 0
+kill = 0
+ground.cornerpush.veloff = 0
+air.cornerpush.veloff = 0
+
+;---------------------[相手制御]
+[state a]
+type = targetstate
+trigger1 = time = 0
+value = 2020
+
+[state a]
+type = targetstate
+;trigger1 = animelem = 4
+;trigger2 = animtime = 0
+triggerall = movehit = 1
+trigger1 = animelem = 6,<0
+;trigger2 = animtime = 0
+value = 2021
+
+[state a]
+type = targetstate
+;trigger1 = animelem = 10
+;trigger2 = animelem = 15
+triggerall = movehit = 1
+trigger1 = animelem = 10,>=0
+trigger1 = animelem = 16,<=0
+value = 2020
+
+[state a]
+type = targetbind
+trigger1 = 1
+pos = 48,0
+
+[state a]
+type = null;hitadd
+trigger1 = animelem = 4
+trigger2 = animelem = 10
+trigger3 = animelem = 15
+trigger4 = animtime = 0
+value = 1
+
+
+[state a]
+type = targetlifeadd
+trigger1 = animelem = 5
+trigger2 = animelem = 10
+trigger3 = animelem = 15
+;trigger4 = animtime = 0
+value = -15
+kill = 0
+
+
+;---------------------[ヘルパー]
+[state a];炎ヒット用ヘルパー
+type = null;Helper
+trigger1 = animelem = 55
+id = 7020
+name = "hit"
+pos = 55,-25
+postype = p1
+stateno = 7020
+helpertype = normal
+pausemovetime = 0
+keyctrl = 0 
+ownpal = 1
+persistent = 0
+ignorehitpause = 1
+
+;---------------------[立ちステートに戻る]
+[state a]
+type = changestate
+trigger1 = time = 132
+value = 2511
+
+;---------------------------------------------------------------------------
+;名称不明・掴み2
+[Statedef 2511]
+type    = A
+movetype= A
+physics = N
+anim = 2511
+juggle  = 8
+velset = 0,0
+sprpriority = 2
+
+;---------------------[演出]
+[State 1];カメラ固定
+type = screenbound
+trigger1 = 1
+value = 1
+movecamera = 1
+
+;---------------------[エフェクト]
+[State a]
+type = EnvColor
+trigger1 = animelem = 3
+trigger2 = animelem = 6
+trigger3 = animelem = 9
+trigger4 = animelem = 12
+trigger5 = animelemtime(17) = 36
+ignorehitpause = 1
+time = 1
+value = 255,0,0
+under = 2
+
+[State 1020, 4]
+type = EnvShake
+trigger1 = animelem = 3
+trigger2 = animelem = 6
+trigger3 = animelem = 9
+trigger4 = animelem = 12
+time = 5
+ampl = -3
+freq = 95
+phase = 95
+
+[State a]
+type = Explod
+trigger1 = animelem = 3
+trigger2 = animelem = 6
+trigger3 = animelem = 9
+trigger4 = animelem = 12
+anim = 7050
+id = 3000
+sprpriority = 10
+postype = p1
+pos = 78,0
+bindtime = -1
+removetime = 18
+under = 0
+trans = addalpha
+alpha = 215,200
+ownpal = 1
+
+[State a]
+type = Explod
+trigger1 = animelem = 3
+trigger2 = animelem = 6
+trigger3 = animelem = 9
+trigger4 = animelem = 12
+anim = 7051
+id = 3000
+sprpriority = -10
+postype = p1
+pos = 78,0
+bindtime = -1
+removetime = 18
+under = 0
+trans = addalpha
+alpha = 215,200
+ownpal = 1
+
+
+[State 1020, 4]
+type = EnvShake
+trigger1 = animelemtime(17) = 36
+time = 20
+ampl = -8
+freq = 95
+phase = 95
+
+[State explod];火柱
+type = Explod
+trigger1 = animelemtime(17) = 36
+anim = 2321
+id = 2321
+sprpriority = 20
+postype = p1
+pos = 25,0
+bindtime = 1
+supermovetime = 0
+under = 0
+trans = addalpha
+alpha = 256,40
+scale = 1,1.2
+
+;---------------------[サウンド]
+[State 810, Grab Sound];
+type = PlaySnd
+trigger1 = animelem = 12
+trigger2 = animelem = 14
+trigger3 = animelem = 16
+value = 2000, 0
+
+[State 810, Grab Sound];
+type = PlaySnd
+trigger1 = animelemtime(17) = 36
+value = 2000, 1
+
+[State 810, Grab Sound];
+type = PlaySnd
+trigger1 = animelem = 3
+trigger2 = animelem = 6
+trigger3 = animelem = 9
+trigger4 = animelem = 12
+value = 850, 0
+
+[State a]
+type = PlaySnd
+trigger1 = animelemtime(17) = 36
+value = 1300, 3
+
+;---------------------[移動]
+[state a]
+type = posadd
+trigger1 = animelem = 18
+x = 16
+
+
+;---------------------[演出]
+[State 210, Width];画面端の押し戻し判定
+type = Width
+trigger1 = time = 0
+edge = 80,0
+
+;---------------------[相手制御]
+[state a]
+type = targetstate
+trigger1 = animelem = 2
+trigger2 = animelem = 5
+trigger3 = animelem = 8
+trigger4 = animelem = 11
+value = 2520
+
+
+[state a]
+type = targetstate
+trigger1 = animelem = 5
+value = 2520
+
+
+[state a]
+type = targetbind
+trigger1 = animelem = 2
+trigger2 = animelem = 5
+trigger3 = animelem = 8
+trigger4 = animelem = 11
+pos = 83,-55
+
+[state a]
+type = targetbind
+trigger1 = animelem = 3
+trigger2 = animelem = 6
+trigger3 = animelem = 9
+trigger4 = animelem = 12
+pos = 80,-3
+
+
+[state a]
+type = hitadd
+trigger1 = animelem = 2
+trigger2 = animelem = 5
+trigger3 = animelem = 8
+trigger4 = animelem = 11
+value = 1
+
+[state a]
+type = targetlifeadd
+trigger1 = animelem = 2
+trigger2 = animelem = 5
+trigger3 = animelem = 8
+trigger4 = animelem = 11
+value = floor(-20 * fvar(0))
+kill = 0
+
+[state a]
+type = targetlifeadd
+trigger1 = animelemtime(17) = 36
+value = floor(-490 * fvar(0))
+
+;569
+
+[state a]
+type = targetstate
+trigger1 = animelemtime(17) = 36
+value = 2325;2023
+
+[State 801, 2]
+type = TargetBind
+trigger1 = animelemtime(17) = 36
+pos = 74,-6
+
+
+
+;---------------------[ヘルパー]
+[state a];炎ヒット用ヘルパー
+type = Helper
+trigger1 = animelemtime(17) = 36
+id = 7020
+name = "hit"
+pos = 65,-20
+postype = p1
+stateno = 7020
+helpertype = normal
+pausemovetime = 0
+keyctrl = 0 
+ownpal = 1
+persistent = 0
+ignorehitpause = 1
+
+;---------------------[立ちステートに戻る]
+[state a]
+type = changestate
+trigger1 = animtime = 0
+value = 0
+ctrl = 1
+
+
+;---------------------------------------------------------------------------
+;(ENEMY)名称不明・掴まれ
+[Statedef 2520]
+type    = S
+movetype= H
+physics = N
+velset = 0,0
+sprpriority = 5
+
+;---------------------[演出]
+[State 820, 1]
+type = ChangeAnim2
+Trigger1 = Time = 0
+value = 2520
+
+;---------------------[移動]
+
+[State a]
+type = selfstate
+Trigger1 = animtime = 0
+value = 0
+ctrl = 1
+
+
+;\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+; 血の暴走
+[Statedef 2600]
+type    = S
+movetype= A
+physics = N
+velset = 0,0
+juggle = 8
+poweradd= -1000
+anim = 2600
+ctrl = 0
+sprpriority = 2
+
+;---------------------[スパキャン]
+[State a];点滅
+type = palfx
+triggerall = time <= 20
+triggerall = time % 2 = 0
+trigger1 = prevstateno = 1000
+trigger2 = prevstateno = 1100
+time = 1
+add = 256,256,256
+color = 1
+ignorehitpause = 1
+
+[State a];ゲージ
+type = poweradd
+triggerall = time = 0
+trigger1 = prevstateno = 1000
+trigger2 = prevstateno = 1100
+value = -1000
+
+;---------------------[ゲージ]
+[state a]
+type = poweradd
+trigger1 = var(20) = 0
+trigger1 = time = 0
+value = -2000
+
+[state a]
+type = varset
+trigger1 = time = 0
+v = 20
+value = 0
+
+;---------------------[無敵]
+[state a]
+type = nothitby
+trigger1 = animelem = 32,<=0
+value = SCA
+time = 1
+
+;---------------------[超必殺技演出]
+[state a]
+type = removeexplod
+trigger1 = time = 0
+id = 3000
+
+[State 2000, 2]
+type = Pause
+trigger1 = time = 1
+time = 28
+movetime = 28
+anim = -1
+darken = 0
+
+[State 1000, 5]
+type = Explod
+trigger1 = time = 3
+anim = 6010
+sprpriority = -9999
+postype = p1
+pos = 11,-66
+bindtime = 1
+under = 0
+ownpal = 1
+pausemovetime = 999
+supermovetime = 999
+
+[State 1000, 5]
+type = Explod
+trigger1 = Time = 13
+anim = 6011
+sprpriority = 3
+postype = p1
+pos = 11,-66
+bindtime = 1
+under = 0
+ownpal = 1
+pausemovetime = 999
+supermovetime = 999
+
+[State 3040, 7]
+type = EnvColor
+trigger1 = time = 1
+persistent = 0
+ignorehitpause = 1
+time = 4
+value = 255,255,255
+under = 2
+
+[State 3040, 7]
+type = EnvColor
+trigger1 = time = 5
+persistent = 0
+ignorehitpause = 1
+time = 24
+value = 0,0,0
+under = 2
+
+[State 2000, 6]
+type = PlaySnd
+trigger1 = Time = 1
+value = 3000,1
+
+;---------------------[効果音]
+[State 2000, 6];
+type = PlaySnd
+trigger1 = animelem = 1
+value = 2600,0
+channel = 10
+
+[state a]
+type = stopsnd
+trigger1 = animtime = 0
+channel = 10
+
+
+[State 2000, 6];
+type = PlaySnd
+trigger1 = animelem = 1
+value = 2600,3
+loop = 1
+channel = 4
+
+[state a]
+type = stopsnd
+trigger1 = animtime = 0
+channel = 4
+
+
+;---------------------[当身]
+[state a];打撃防御
+type = reversaldef
+trigger1 = 1
+reversal.attr = SCA,NA,SA,HA
+pausetime = 0,0
+sparkno = s-1;7012
+sparkxy = 15,0
+hitsound = s-1,0
+numhits = 0
+p2facing = 1
+p1stateno = 2610
+p2stateno = 2620
+
+;---------------------[立ちステートに戻る]
+[state a]
+type = changestate
+trigger1 = animtime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+;血の暴走・投げ
+[Statedef 2610]
+type    = S
+movetype= A
+physics = N
+anim = 2610
+juggle  = 8
+sprpriority = 5
+
+;---------------------[演出]
+[State a]
+type = null;sprpriority
+trigger1 = animelem = 5
+value = -2
+
+;---------------------[サウンド]
+[state a]
+type = stopsnd
+trigger1 = time = 0
+channel = 10
+
+[state a]
+type = stopsnd
+trigger1 = time = 0
+channel = 4
+
+[State 2000, 6];
+type = PlaySnd
+trigger1 = animelem = 1
+value = 2600,3
+loop = 1
+channel = 4
+
+;---------------------[エフェクト]
+[state a]
+type = varset
+trigger1 = time = 0
+v = 5
+value = 0
+
+[state a]
+type = varadd
+trigger1 = 1
+v = 5
+value = -16
+
+[state a]
+type = allpalfx
+trigger1 = 1
+time = 1
+add = var(5),var(5),var(5)
+
+
+;---------------------[演出]
+[State 210, Width];画面端の押し戻し判定
+type = Width
+trigger1 = 1
+edge = 50,0
+
+;---------------------[相手制御]
+[State 801, 2]
+type = TargetBind
+trigger1 = animelem = 1
+pos = 12,0
+
+;---------------------[ステート移行]
+[State 821, 3] 
+type = changeState
+trigger1 = time = 32
+value = 2615
+
+;---------------------------------------------------------------------------
+;血の暴走・切り裂き１
+[Statedef 2615]
+type    = S
+movetype= A
+physics = N
+anim = 2615
+juggle  = 8
+sprpriority = 5
+
+;---------------------[演出]
+[State a]
+type = null;sprpriority
+trigger1 = animelem = 5
+value = -2
+
+;---------------------[サウンド]
+[State a];
+type = PlaySnd
+trigger1 = animelem = 2
+value = 2600, 1
+
+[State a];
+type = PlaySnd
+trigger1 = animelem = 2
+value = 410, 1
+
+;---------------------[エフェクト]
+[state a]
+type = varset
+trigger1 = time = 0
+v = 5
+value = 0
+
+[state a]
+type = varadd
+trigger1 = animelem = 2,>0
+v = 5
+value = -16
+
+[state a]
+type = allpalfx
+trigger1 = 1
+time = 1
+add = var(5),var(5),var(5)
+
+;---------------------[ヘルパー]
+[state a];暗転用ヘルパー
+type = Helper
+trigger1 = time = 0
+id = 2630
+name = "hit"
+pos = 0,0
+postype = p1
+stateno = 2630
+helpertype = normal
+pausemovetime = 0
+keyctrl = 0 
+ownpal = 1
+
+;---------------------[演出]
+[State a]
+type = posset
+trigger1 = 1
+x = 0
+y = 0
+
+;---------------------[相手制御]
+[state a]
+type = targetstate
+trigger1 = time = 0
+value = 2621
+
+[State 801, 2]
+type = TargetBind
+trigger1 = animelem = 1
+pos = 56,0
+
+[state a]
+type = targetlifeadd
+trigger1 = animelem = 2
+value = -120
+kill = 0
+
+;---------------------[ステート移行]
+[State 821, 3] 
+type = changeState
+trigger1 = time = 24
+value = 2616
+
+;---------------------------------------------------------------------------
+;血の暴走・切り裂き２
+[Statedef 2616]
+type    = S
+movetype= A
+physics = N
+anim = 2616
+juggle  = 8
+sprpriority = 5
+
+;---------------------[演出]
+[State a]
+type = null;sprpriority
+trigger1 = animelem = 5
+value = -2
+
+;---------------------[サウンド]
+[State a];
+type = PlaySnd
+trigger1 = animelem = 2
+value = 410, 1
+
+;---------------------[エフェクト]
+[state a]
+type = varset
+trigger1 = time = 0
+v = 5
+value = 0
+
+[state a]
+type = varadd
+trigger1 = animelem = 2,>0
+v = 5
+value = -16
+
+[state a]
+type = allpalfx
+trigger1 = 1
+time = 1
+add = var(5),var(5),var(5)
+
+;---------------------[演出]
+[State a]
+type = posset
+trigger1 = 1
+x = 0
+y = 0
+
+;---------------------[相手制御]
+[state a]
+type = targetstate
+trigger1 = time = 0
+value = 2622
+
+[State 801, 2]
+type = TargetBind
+trigger1 = animelem = 1
+pos = -65,0
+
+[state a]
+type = targetlifeadd
+trigger1 = animelem = 2
+value = -120
+kill = 0
+
+;---------------------[ステート移行]
+[State 821, 3] 
+type = changeState
+trigger1 = time = 24
+value = 2617
+
+;---------------------------------------------------------------------------
+;血の暴走・切り裂き３
+[Statedef 2617]
+type    = S
+movetype= A
+physics = N
+anim = 2617
+juggle  = 8
+sprpriority = 5
+
+;---------------------[演出]
+[State a]
+type = null;sprpriority
+trigger1 = animelem = 5
+value = -2
+
+;---------------------[サウンド]
+[State a];
+type = PlaySnd
+trigger1 = animelem = 2
+value = 410, 1
+
+;---------------------[エフェクト]
+[state a]
+type = varset
+trigger1 = time = 0
+v = 5
+value = 0
+
+[state a]
+type = varadd
+trigger1 = animelem = 2,>0
+v = 5
+value = -16
+
+[state a]
+type = allpalfx
+trigger1 = 1
+time = 1
+add = var(5),var(5),var(5)
+
+;---------------------[演出]
+[State a]
+type = posset
+trigger1 = 1
+x = 0
+y = 0
+
+;---------------------[相手制御]
+[state a]
+type = targetstate
+trigger1 = time = 0
+value = 2623
+
+[State 801, 2]
+type = TargetBind
+trigger1 = animelem = 1
+pos = 54,0
+
+[state a]
+type = targetlifeadd
+trigger1 = animelem = 2
+value = -120
+kill = 0
+
+;---------------------[ステート移行]
+[State 821, 3] 
+type = changeState
+trigger1 = time = 36
+value = 2618
+
+;---------------------------------------------------------------------------
+;血の暴走・フィニッシュ
+[Statedef 2618]
+type    = S
+movetype= A
+physics = N
+anim = 2618
+juggle  = 8
+sprpriority = 1
+
+;---------------------[演出]
+[State a]
+type = null;sprpriority
+trigger1 = animelem = 5
+value = -2
+
+;---------------------[演出]
+[State a]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+time = 1
+
+;---------------------[サウンド]
+[State a];
+type = PlaySnd
+trigger1 = animelem = 5
+value = 2600, 2
+
+
+[state a]
+type = stopsnd
+trigger1 = time = 0
+channel = 4
+
+
+;---------------------[エフェクト]
+[state a]
+type = varset
+trigger1 = time = 0
+v = 5
+value = -256
+
+[state a]
+type = varadd
+trigger1 = time < 16
+v = 5
+value = 16
+
+[state a]
+type = allpalfx
+trigger1 = time < 16
+time = 1
+add = var(5),var(5),var(5)
+
+[State 1020, 4]
+type = EnvShake
+trigger1 = animelem = 1
+time = 40
+ampl = -4
+freq = 95
+phase = 95
+
+;---------------------[演出]
+[State a]
+type = posset
+trigger1 = 1
+x = 0
+y = 0
+
+;---------------------[相手制御]
+[state a]
+type = targetstate
+trigger1 = time = 0
+value = 2624
+
+
+[state a]
+type = targetlifeadd
+trigger1 = animelem = 5
+value = -100
+
+
+[State 801, 2]
+type = TargetBind
+trigger1 = animelem = 1
+pos = 54,0
+
+;---------------------[ステート移行]
+[State 821, 3] 
+type = changeState
+trigger1 = animtime = 0
+value = 0
+ctrl = 1
+
+
+
+
+;---------------------------------------------------------------------------
+;(ENEMY)血の暴走・掴まれ
+[Statedef 2620]
+type    = A
+movetype= H
+physics = N
+velset = 0,0
+sprpriority = 1
+
+;---------------------[演出]
+[State 700, 2];無敵の状態を作る
+type = NotHitBy
+trigger1 = 1
+value = SCA
+
+[State 820, 1]
+type = ChangeAnim2
+Trigger1 = Time = 0
+value = 2620
+
+[State 1];カメラ固定
+type = screenbound
+trigger1 = 1
+value = 1
+movecamera = 1
+
+;---------------------[ステート移行]
+[state a]
+type = selfstate
+trigger1 = time = 180
+value = 0
+ctrl = 1
+
+
+;---------------------------------------------------------------------------
+;(ENEMY)血の暴走・裂かれ１
+[Statedef 2621]
+type    = A
+movetype= H
+physics = N
+velset = 0,0
+sprpriority = 4
+
+;---------------------[演出]
+[State 700, 2];無敵の状態を作る
+type = NotHitBy
+trigger1 = 1
+value = SCA
+
+[State 820, 1]
+type = ChangeAnim2
+Trigger1 = Time = 0
+value = 2621
+
+[State 1];カメラ固定
+type = screenbound
+trigger1 = 1
+value = 1
+movecamera = 1
+
+[state a]
+type = palfx
+trigger1 = 1
+time = 1
+add = -255,-255,-255
+
+;---------------------[ステート移行]
+[state a]
+type = selfstate
+trigger1 = time = 180
+value = 0
+ctrl = 1
+
+
+;---------------------------------------------------------------------------
+;(ENEMY)血の暴走・裂かれ２
+[Statedef 2622]
+type    = A
+movetype= H
+physics = N
+velset = 0,0
+sprpriority = 4
+
+[state a]
+type = turn
+trigger1 = time = 0
+
+;---------------------[演出]
+[State 700, 2];無敵の状態を作る
+type = NotHitBy
+trigger1 = 1
+value = SCA
+
+[State 820, 1]
+type = ChangeAnim2
+Trigger1 = Time = 0
+value = 2622
+
+[State 1];カメラ固定
+type = screenbound
+trigger1 = 1
+value = 1
+movecamera = 1
+
+[state a]
+type = palfx
+trigger1 = 1
+time = 1
+add = -255,-255,-255
+
+;---------------------[ステート移行]
+[state a]
+type = selfstate
+trigger1 = time = 180
+value = 0
+ctrl = 1
+
+
+;---------------------------------------------------------------------------
+;(ENEMY)血の暴走・裂かれ３
+[Statedef 2623]
+type    = A
+movetype= H
+physics = N
+velset = 0,0
+sprpriority = 4
+
+[state a]
+type = turn
+trigger1 = time = 0
+
+;---------------------[演出]
+[State 700, 2];無敵の状態を作る
+type = NotHitBy
+trigger1 = 1
+value = SCA
+
+[State 820, 1]
+type = ChangeAnim2
+Trigger1 = Time = 0
+value = 2623
+
+[State 1];カメラ固定
+type = screenbound
+trigger1 = 1
+value = 1
+movecamera = 1
+
+[state a]
+type = palfx
+trigger1 = 1
+time = 1
+add = -255,-255,-255
+
+
+;---------------------[ステート移行]
+[state a]
+type = selfstate
+trigger1 = time = 180
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+;(ENEMY)血の暴走・ダウン
+[Statedef 2624]
+type    = A
+movetype= H
+physics = N
+velset = 0,0
+sprpriority = 4
+
+;---------------------[演出]
+[State 700, 2];無敵の状態を作る
+type = NotHitBy
+trigger1 = 1
+value = SCA
+
+[State 820, 1]
+type = ChangeAnim2
+Trigger1 = Time = 0
+value = 2624
+
+[State 1];カメラ固定
+type = screenbound
+trigger1 = 1
+value = 1
+movecamera = 1
+
+;---------------------[ステート移行]
+[state a]
+type = selfstate
+trigger1 = life = 0
+trigger1 = animtime = 0
+value = 5150
+
+[state a]
+type = selfstate
+trigger1 = animtime = 0
+value = 5120
+
+
+
+;----------------------------------------------------------------------------
+;(HELPER)暗転
+[Statedef 2630]
+type = A
+ctrl = 0
+anim = 2630
+velset = 0,0
+movetype = I
+physics = N
+sprpriority = 2
+
+;---------------------[]
+[state a]
+type = angledraw
+trigger1 = 1
+scale = 9999,9999
+
+[state a]
+type = palfx
+trigger1 = 1
+time = 1
+add = 256,-256,-256
+
+;---------------------[]
+[State 200, 7]
+type = destroyself
+trigger1 = root,stateno = 2618
+trigger2 = root,movetype = H
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+;\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+;---------------------------------------------------------------------------
+;---------------------------------------------------------------------------
+;MAX2
+;---------------------------------------------------------------------------
+;---------------------------------------------------------------------------
+;\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+;---------------------------------------------------------------------------
+;---------------------------------------------------------------------------
+;???!
+[Statedef 2900]
+type    = S
+movetype= A
+physics = N
+velset = 0,0
+juggle = 8
+poweradd= -1000
+anim = 2900
+ctrl = 0
+
+;---------------------[スパキャン]
+[State a];点滅
+type = palfx
+triggerall = time <= 20
+triggerall = time % 2 = 0
+trigger1 = prevstateno = 1000
+trigger2 = prevstateno = 1100
+time = 1
+add = 256,256,256
+color = 1
+ignorehitpause = 1
+
+[State a];ゲージ
+type = poweradd
+triggerall = time = 0
+trigger1 = prevstateno = 1000
+trigger2 = prevstateno = 1100
+value = -1000
+
+
+;---------------------[ゲージ]
+[state a]
+type = poweradd
+trigger1 = var(20) = 0
+trigger1 = time = 0
+value = -2000
+
+[state a]
+type = varset
+trigger1 = time = 0
+v = 20
+value = 0
+
+;---------------------[超必殺技演出]
+[state a]
+type = removeexplod
+trigger1 = time = 0
+id = 3000
+
+[State 1];無敵の状態を作る
+type = NotHitBy 
+trigger1 = animelem = 5,<=0
+value = SCA
+
+[State 2000, 2]
+type = Pause
+trigger1 = time = 1
+time = 28
+movetime = 28
+anim = -1
+darken = 0
+
+[State 1000, 5]
+type = Explod
+trigger1 = time = 3
+anim = 6020
+sprpriority = -9999
+postype = p1
+pos = -10,-66
+bindtime = 1
+under = 0
+ownpal = 1
+pausemovetime = 999
+supermovetime = 999
+
+[State 1000, 5]
+type = Explod
+trigger1 = Time = 13
+anim = 6021
+sprpriority = 3
+postype = p1
+pos = -10,-66
+bindtime = 1
+under = 0
+ownpal = 1
+pausemovetime = 999
+supermovetime = 999
+
+[State 3040, 7]
+type = EnvColor
+trigger1 = time = 1
+persistent = 0
+ignorehitpause = 1
+time = 4
+value = 255,255,255
+under = 2
+
+[State 3040, 7]
+type = EnvColor
+trigger1 = time = 5
+persistent = 0
+ignorehitpause = 1
+time = 24
+value = 0,0,0
+under = 2
+
+[State 2000, 6]
+type = PlaySnd
+trigger1 = Time = 1
+value = 3000,2
+
+;---------------------[演出]
+[State 1];カメラ固定
+type = screenbound
+trigger1 = 1
+value = 1
+movecamera = 1
+
+;---------------------[無敵]
+;---------------------[効果音]
+[State a];
+type = null;PlaySnd
+trigger1 = animelem = 6
+value = 300,1
+
+;---------------------[エフェクト]
+
+;---------------------[攻撃]
+[State a]
+type = AttackDist
+trigger1 = enemy,stateno != [120,159]
+value = 0
+
+[State 800, 1]
+type = HitDef
+Trigger1 = p2stateno != [120,159]
+attr = S, HT
+hitflag = M
+priority = 5, miss
+sparkno = -1
+p2facing = 1
+p1stateno = 2910
+p2stateno = 2920
+;hitsound = S800,0
+fall = 1
+nochainID = 9999
+;---------------------[立ちステートに戻る]
+[state a]
+type = changestate
+trigger1 = animtime = 0
+value = 0
+ctrl = 1
+
+
+
+
+
+;---------------------------------------------------------------------------
+;???!・掴み
+[Statedef 2910]
+type    = S
+movetype= A
+physics = N
+anim = 2910
+juggle  = 8
+velset = 0,0
+sprpriority = 2
+
+;---------------------[超必殺技演出]
+[state a]
+type = removeexplod
+trigger1 = time = 0
+id = 3000
+
+[State 1];無敵の状態を作る
+type = NotHitBy 
+trigger1 = animelem = 5,<=0
+value = SCA
+
+[State 2000, 2]
+type = Pause
+trigger1 = time = 1
+time = 28
+movetime = 28
+anim = -1
+darken = 0
+
+[State 1000, 5]
+type = Explod
+trigger1 = time = 3
+anim = 6020
+sprpriority = -9999
+postype = p1
+pos = -10,-66
+bindtime = 1
+under = 0
+ownpal = 1
+pausemovetime = 999
+supermovetime = 999
+
+[State 1000, 5]
+type = Explod
+trigger1 = Time = 13
+anim = 6021
+sprpriority = 3
+postype = p1
+pos = -10,-66
+bindtime = 1
+under = 0
+ownpal = 1
+pausemovetime = 999
+supermovetime = 999
+
+[State 3040, 7]
+type = EnvColor
+trigger1 = time = 1
+persistent = 0
+ignorehitpause = 1
+time = 4
+value = 255,255,255
+under = 2
+
+[State 3040, 7]
+type = EnvColor
+trigger1 = time = 5
+persistent = 0
+ignorehitpause = 1
+time = 24
+value = 0,0,0
+under = 2
+
+[State 2000, 6]
+type = PlaySnd
+trigger1 = Time = 1
+value = 3000,2
+
+
+;---------------------[ヘルパー]
+[state a];MAX2
+type = Helper
+trigger1 = time = 29
+id = 8000
+name = "MAX2"
+pos = 0,0
+postype = p2
+stateno = 8000
+helpertype = normal
+pausemovetime = 0
+keyctrl = 0 
+ownpal = 1
+
+;---------------------[ヘルパー]
+[state a];カットイン
+type = Helper
+trigger1 = time = 1
+id = 8100
+name = "cut"
+pos = 0 , 0
+postype = p1
+stateno = 8100
+pausemovetime = 999
+supermovetime = 999
+helpertype = normal
+persistent = 0
+ignorehitpause = 1
+keyctrl = 0 
+ownpal = 1
+
+;---------------------[演出]
+[State 1];カメラ固定
+type = null;screenbound
+trigger1 = 1
+value = 1
+movecamera = 1
+
+[state a]
+type = allpalfx
+trigger1 = animelem = 11
+trigger2 = animelem = 53
+time = 1
+add = 255,255,255
+
+[state a]
+type = null;bgpalfx
+trigger1 = animelem = 11,>0
+trigger1 = animelem = 53,<0
+time = 1
+add = 20,-200,-200
+color = 256
+
+;---------------------[エフェクト]
+[state a]
+type = removeexplod
+trigger1 = animelem = 1
+trigger2 = animelem = 53
+id = 3000
+
+[State explod];炎
+type = Explod
+trigger1 = animelem = 10
+anim = 2911
+id = 3000
+sprpriority = 10
+postype = p1
+pos = 94,0
+bindtime = 1
+supermovetime = 0
+under = 0
+trans = addalpha
+;alpha = 256,40
+alpha = 186,226
+
+
+[State explod];炎
+type = Explod
+trigger1 = animelem = 13
+anim = 2915
+id = 3000
+sprpriority = 9
+postype = p1
+pos = 64,0
+removetime = -1
+bindtime = 1
+supermovetime = 0
+under = 0
+trans = addalpha
+alpha = 186,226
+scale = 1.2,1.2
+
+[State explod];炎
+type = Explod
+trigger1 = animelem = 53
+anim = 2916
+id = 3000
+sprpriority = 9
+postype = p1
+pos = 64,0
+bindtime = 1
+supermovetime = 0
+under = 0
+trans = addalpha
+alpha = 186,226
+scale = 1.2,1.2
+
+[State a]
+type = null;allpalfx
+trigger1 = animelem = 20
+trigger2 = animelem = 23
+trigger3 = animelem = 26
+trigger4 = animelem = 29
+trigger5 = animelem = 32
+trigger6 = animelem = 35
+trigger7 = animelem = 38
+trigger8 = animelem = 41
+trigger9 = animelem = 44
+trigger10= animelem = 47
+trigger11= animelem = 50
+time = 1
+add = 255,-255,-255
+
+[State a]
+type = null;EnvColor
+trigger1 = animelem = 20
+trigger2 = animelem = 23
+trigger3 = animelem = 26
+trigger4 = animelem = 29
+trigger5 = animelem = 32
+trigger6 = animelem = 35
+trigger7 = animelem = 38
+trigger8 = animelem = 41
+trigger9 = animelem = 44
+trigger10= animelem = 47
+trigger11= animelem = 50
+time = 1
+value = 255,0,0
+
+[State a]
+type = EnvColor
+trigger1 = time % 6 = 0
+trigger1 = animelem = 20,>=0
+trigger1 = animelem = 53,<0
+time = 1
+value = 255,0,0
+
+[State 1020, 4]
+type = EnvShake
+trigger1 = animelem = 20
+time = 99
+ampl = -4
+freq = 95
+phase = 95
+
+[State 1020, 4]
+type = EnvShake
+trigger1 = animelem = 53
+time = 12
+ampl = -6
+freq = 95
+phase = 95
+
+
+;---------------------[サウンド]
+[State 810, Grab Sound];
+type = PlaySnd
+trigger1 = animelem = 10
+value = 850, 0
+
+[State 810, Grab Sound];
+type = PlaySnd
+trigger1 = animelem = 11
+value = 2900, 2
+
+[State 810, Grab Sound];
+type = PlaySnd
+trigger1 = animelem = 12
+value = 2900, 0
+
+[State 810, Grab Sound];
+type = PlaySnd
+trigger1 = animelem = 53
+value = 2900, 1
+
+[State 810, Grab Sound];
+type = PlaySnd
+trigger1 = animelem = 53
+value = 2900, 3
+
+;---------------------[移動]
+[state a]
+type = posadd
+trigger1 = animelem = 3
+x = 12
+
+[state a]
+type = posadd
+trigger1 = animelem = 12
+x = 40
+
+;---------------------[演出]
+[State 210, Width];画面端の押し戻し判定
+type = Width
+trigger1 = 1
+edge = 60,0
+
+;---------------------[変数]
+[state a]
+type = null;varset
+trigger1 = animelem = 24
+v = 4
+value = 20
+
+;---------------------[相手制御]
+[state a]
+type = targetbind
+trigger1 = animelem = 9,<0
+pos = 36,0
+
+[state a]
+type = targetbind
+trigger1 = animelem = 9
+pos = 83,-56
+
+[state a]
+type = targetbind
+trigger1 = animelem = 10
+pos = 78,-3
+
+[state a]
+type = targetbind
+trigger1 = animelem = 12
+pos = 48,-3
+
+[state a]
+type = targetbind
+trigger1 = animelem = 13
+pos = 52,-30
+
+[state a]
+type = targetbind
+trigger1 = animelem = 14
+pos = 52,-52
+
+[state a]
+type = targetbind
+trigger1 = animelem = 15
+pos = 52,-74
+
+[state a]
+type = targetbind
+trigger1 = animelem = 16
+pos = 54,-87
+
+[state a]
+type = targetbind
+trigger1 = animelem = 17
+pos = 60,-111
+
+[state a]
+type = targetbind
+trigger1 = animelem = 18
+pos = 58,-111
+
+[state a]
+type = targetbind
+trigger1 = animelem = 19
+pos = 58,-117
+
+
+[state a]
+type = targetbind
+trigger1 = animelem = 53
+pos = 76,-22
+
+[state a]
+type = targetstate
+trigger1 = animelem = 53
+value = 2921
+
+
+[state a]
+type = targetlifeadd
+trigger1 = animelem = 53
+value = -514
+
+;---------------------[ヘルパー]
+[state a];炎ヒット用ヘルパー
+type = Helper
+trigger1 = animelem = 53
+id = 7020
+name = "hit"
+pos = -30,20
+postype = p2
+stateno = 7020
+helpertype = normal
+pausemovetime = 0
+keyctrl = 0 
+ownpal = 1
+persistent = 0
+ignorehitpause = 1
+
+;---------------------[立ちステートに戻る]
+[state a]
+type = changestate
+trigger1 = animtime = 0
+value = 0
+ctrl = 1
+
+
+
+;---------------------------------------------------------------------------
+;(ENEMY)???!・掴まれ
+[Statedef 2920]
+type    = S
+movetype= H
+physics = N
+velset = 0,0
+sprpriority = -1
+
+[state a]
+type = posset
+trigger1 = time = 0
+y = 0
+
+;---------------------[演出]
+[State 820, 1]
+type = ChangeAnim2
+Trigger1 = Time = 0
+value = 2920
+
+[State 1];カメラ固定
+type = screenbound
+trigger1 = 1
+value = 1
+movecamera = 1
+
+[state a]
+type = lifeadd
+trigger1 = animelem = 13,>=0
+value = -1
+kill = 0
+
+;---------------------[移動]
+[State a]
+type = selfstate
+Trigger1 = time = 300
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+;(ENEMY)???!・フィニッシュ
+[Statedef 2921]
+type    = A
+movetype= H
+physics = N
+velset = -6,-9.5
+sprpriority = 1
+
+
+[State 700, 2];無敵の状態を作る
+type = NotHitBy
+trigger1 = 1
+value = SCA
+
+[State 820, 1]
+type = ChangeAnim
+Trigger1 = Time = 0
+value = 5050
+
+[state a]
+type = changeanim
+trigger1 = time= 0
+trigger1 = SelfAnimExist(5052) = 1
+value = 5052
+
+[state a]
+type = changeanim
+trigger1 = anim = 5050
+trigger1 = vel y > 0
+trigger1 = SelfAnimExist(5060) = 1
+value = 5060
+
+[state a]
+type = changeanim
+trigger1 = anim = 5052
+trigger1 = vel y > 0
+trigger1 = SelfAnimExist(5062) = 1
+value = 5062
+
+
+[State a];炎上
+type = palfx
+trigger1 = time = 0
+time = 46
+mul = 180,120,220
+sinadd = 73,75,78,24
+add = 160,150,160
+color = 1
+ignorehitpause = 1
+
+
+[State 1];カメラ固定
+type = screenbound
+trigger1 = 1
+value = 1
+movecamera = 1
+
+
+[State 821, 1]
+type = VelAdd
+Trigger1 = 1
+y = .41
+
+[State 821, 3] 
+type = SelfState
+triggerall = Vel Y > 0
+trigger1 = Pos Y >= 0
+value = 5100 

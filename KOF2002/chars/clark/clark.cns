@@ -1,0 +1,70 @@
+[data]
+life			=1000
+power			=5000
+attack			=100
+defence			=100
+fall.defence_up		=0
+liedown.time		=30
+airjuggle		=1
+sparkno			=-1
+guard.sparkno		=-1
+ko.echo			=0
+volume			=0
+intpersistindex		=0
+floatpersistindex	=0
+
+[size]
+xscale		=1
+yscale		=1
+ground.front	=15
+ground.back	=27
+air.front	=11
+air.back	=28
+height		=59
+attack.dist	=160
+proj.attack.dist=90
+proj.doscale	=1
+mid.pos		=-13,-59
+head.pos	=-8,-92
+shadowoffset	=0
+draw.offset	=0,0
+
+[velocity]
+walk.fwd	=2.66
+walk.back	=-2.66
+run.fwd		=5.63,0
+run.back	=-7.98,-5.76
+jump.neu	=0,-9.92
+jump.fwd	=2.66
+jump.back	=-2.66
+runjump.fwd	=4.2225,-9.92
+runjump.back	=-4.2225,-9.92
+airjump.neu	=0,-9.92
+airjump.fwd	=2.66
+airjump.back	=-2.66
+
+[movement]
+airjump.num	=0
+airjump.height	=35
+yaccel		=0.64
+stand.friction	=0.85
+crouch.friction	=0.82
+
+;var(0) :チートスイッチ
+;var(1) :MAX発動ゲージ
+;var(2) :MAX発動中のゲージ固定
+;var(3) :カウンターヒットフラグ
+;var(4) :スパキャン点滅制御
+;var(5) :ハイジャンプ
+;var(6) :小ジャンプ
+;var(7) :技封印1
+;var(8) :技封印2
+;var(9) :追撃不可フラグ
+;var(10):汎用
+	;810,860=投げ抜け制御
+	;3110=ランニングスリー回数カウント
+	;4010=ロアリングスフィア先行入力
+;var(11):キャンセル関連
+;var(59):AI
+
+;fvar(0):クイックMAX発動補正

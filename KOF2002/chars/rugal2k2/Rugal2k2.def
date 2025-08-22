@@ -1,0 +1,35 @@
+[Info]
+name ="RUGAL"
+displayname ="Rugal"
+versiondate =2008/1/28
+mugenversion 
+author ="fxm508"
+pal.defaults =1,2,3,4,5,6
+mugenversion=
+
+
+[Files]
+cmd =Rugal.cmd
+cns =Rugal.cns
+st =Rugal.cns
+st0 = Rugal_-2.cns
+stcommon =Rugal_Common1.cns
+sprite =Rugal.sff
+anim =Rugal.air
+sound =Rugal.snd
+pal1=Rugal_01.act
+pal2=Rugal_02.act
+pal3=Rugal_01.act
+pal4=Rugal_02.act
+pal5=Rugal_01.act
+pal6=Rugal_02.act
+pal7=Rugal_01.act
+pal8=Rugal_02.act
+pal9=Rugal_01.act
+pal10=Rugal_02.act
+pal11=Rugal_01.act
+pal12=Rugal_02.act
+st1=Rugal_AI.txt
+[Arcade]
+intro.storyboard=
+ending.storyboard=

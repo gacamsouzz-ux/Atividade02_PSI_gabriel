@@ -1,0 +1,25 @@
+[Info]
+Name ="Igniz"       
+DisplayName ="Igniz"
+MugenVersion 
+Author ="TightRiam"        
+Pal.Defaults =1      
+versiondate=2012-10-17
+mugenversion=
+
+[Files]
+Cmd =Igniz2k1.cmd   
+Cns =Igniz2k1.cns  
+St =Igniz2k1.cns   
+St0 = Igniz2k1_Helper.cns
+StCommon =Igniz2k1_common.cns
+Sprite =Igniz2k1.sff   
+Anim =Igniz2k1.air  
+Sound =Igniz2k1.snd  
+pal1=Igniz2k1_01.act
+pal2=Igniz2k1_02.act
+st1=Igniz2k1_-2.cns
+st2=Igniz2k1_AI.txt
+[Arcade]
+intro.storyboard=
+ending.storyboard=

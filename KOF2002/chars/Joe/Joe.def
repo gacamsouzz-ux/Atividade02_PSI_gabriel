@@ -1,0 +1,42 @@
+;***************************************************************************;
+;******************* Created in Fighter Factory Ultimate *******************;
+;*******************      http://www.virtualltek.com     *******************;
+;***************************************************************************;
+
+[Info]
+name ="Joe Higashi"
+displayname ="Joe"
+versiondate =06,2,2008
+mugenversion =06,14,2003
+author ="K.O.D"
+pal.defaults =4
+
+[Files]
+sprite =Joe.sff
+anim =Joe.air
+sound =Joe.snd
+cmd =Joe.cmd
+cns =Joe.cns
+stcommon =common1.cns
+st =Joe.cns
+pal1=act\Classic.act
+pal2=act\Orange.act
+pal3=act\Nigga.act
+pal4=act\RBFFSpecial.act
+pal5=act\Grey.act
+pal6=act\White.act
+pal7=act\Classic.act
+pal8=act\Orange.act
+pal9=act\Nigga.act
+pal10=act\RBFFSpecial.act
+pal11=act\Grey.act
+pal12=act\White.act
+st1=Joe-N.cns
+st2=Joe-S.cns
+st3=Joe-H.cns
+st4=Joe-2-3.cns
+
+[Arcade]
+;intro.storyboard = 
+ending.storyboard =ending.def
+intro.storyboard=

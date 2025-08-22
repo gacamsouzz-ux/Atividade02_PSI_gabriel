@@ -1,0 +1,34 @@
+; Definition file for Kung Fu Man
+; Contains all the filenames needed for the character
+
+; Player information
+[Info]
+name ="Orochi Leona"
+displayname ="Leona"
+versiondate =04,14,2002
+mugenversion =04,14,2002
+author ="Ahuron"
+pal.defaults =6,3,4,2
+
+; Files for the player
+[Files]
+cmd     =Orochi_Leona.cmd
+cns     =Orochi_Leona.cns
+st      =Orochi_Leona.cns
+stcommon =common1.cns
+sprite  =Orochi_Leona.sff
+anim    =Orochi_Leona.air
+sound   =Orochi_Leona.snd
+pal1=Orochi_Leona.act
+pal2=Orochi_Leona6.act
+pal3=Orochi_Leona3.act
+pal4=Orochi_Leona4.act
+pal5=Orochi_Leona5.act
+pal6=ROSA.act
+st1=Orochi_Leona2.cns
+st2=helper.cns
+st3=helper.cns
+st4=helper2.cns
+[Arcade]
+intro.storyboard=
+ending.storyboard=

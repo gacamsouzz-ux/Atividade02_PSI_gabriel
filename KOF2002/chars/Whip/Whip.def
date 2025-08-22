@@ -1,0 +1,35 @@
+;***************************************************************************;
+;******************* Created in Fighter Factory Ultimate *******************;
+;*******************      http://www.virtualltek.com     *******************;
+;***************************************************************************;
+
+[Info]
+name ="Whip"
+displayname ="Whip"
+versiondate =21,01,2011
+mugenversion =1.0
+author ="Joahie & MDK"
+pal.defaults =1,2,3,4,5,6
+
+[Files]
+sprite =Whip.sff
+anim =Whip.air
+sound =Whip.snd
+cmd =Whip.cmd
+cns =Whip.cns
+stcommon =common1.cns
+st =Whip.cns
+pal1=act\JM_Whip.act
+pal2=act\JM_Whip-02.act
+pal3=act\JM_Whip-03.act
+pal4=act\JM_Whip-04.act
+pal5=act\JM_Whip-05.act
+pal6=act\JM_Whip-06.act
+st1=Whip-n.cns
+st2=Whip-S.cns
+st3=Whip-h.cns
+st4=Whip-2-3.cns
+
+[Arcade]
+intro.storyboard = 
+ending.storyboard =ending.def
